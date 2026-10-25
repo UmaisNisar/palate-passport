@@ -12,6 +12,12 @@ void fetch("/api/health", { credentials: "include" }).catch(() => {})
 
 // Installable app: catch the browser's install offer early, and serve the shell offline.
 listenForInstall()
+// An app doesn't pinch-zoom its own chrome. Safari ignores user-scalable=no, so stop its pinch
+// gesture directly (maps still zoom: they read touches, not this gesture). Phones only.
+if (matchMedia("(pointer: coarse)").matches) {
+  const stop = (e: Event) => e.preventDefault()
+  for (const type of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(type, stop, { passive: false })
+}
 if (import.meta.env.PROD && "serviceWorker" in navigator)
   window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => {}))
 

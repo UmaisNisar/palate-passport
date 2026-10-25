@@ -1,14 +1,15 @@
-import { Suspense, useLayoutEffect, useRef, useState } from "react"
-import { NavLink, Outlet, useLocation as useRoute } from "react-router"
+import { Suspense, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { NavLink, Outlet, useLocation as useRoute, useNavigate } from "react-router"
 import { animate, motion, useMotionValue, useTransform, useVelocity } from "motion/react"
 import { Compass, NotebookPen, Search } from "lucide-react"
 import { Link } from "react-router"
 import { Emblem } from "@/components/layout/Brand"
 import { SyncBar, WakingPill } from "@/components/layout/AppShell"
-import { useKeyboardOpen, useReducedMotion } from "@/lib/hooks"
+import { haptic, useKeyboardOpen, useReducedMotion } from "@/lib/hooks"
 import { useMe } from "@/lib/queries"
 import { useScrollMemory } from "@/lib/scroll"
 import { cn } from "@/lib/utils"
+import { canRefract, Refraction, useElementSize, useToneBeneath } from "./glass"
 
 /** Screens that push over the tabs, with their own back button and action bar. */
 export const isDetailRoute = (path: string) => path.startsWith("/r/") || path.startsWith("/cuisine/")
@@ -63,13 +64,18 @@ const TABS = [
 const tabIndex = (path: string) => TABS.findIndex((t) => ("end" in t ? path === t.to : path === t.to || path.startsWith(`${t.to}/`)))
 
 /**
- * The tab bar is a pill of glass floating over the page. A lens slides to the page you're on,
- * stretching a little with its speed and settling like liquid. The bar steps below the screen
- * edge on detail pages (they carry their own action bar) and while the keyboard is up, and at
- * no other time: it never hides on scroll, so it is always where the thumb left it.
+ * The tab bar is a capsule of liquid glass floating over the page. A lens sits under the page
+ * you're on and slides to the next one on a spring, stretching with its speed. Press the bar and
+ * the lens lifts into a clear drop under your finger; drag along the bar and it follows, ticking
+ * at each tab, and lets go onto the tab you release on, as on iOS.
+ *
+ * The bar steps below the screen edge on detail pages (they carry their own action bar) and while
+ * the keyboard is up, and at no other time: it never hides on scroll, so it is always where the
+ * thumb left it. Its glass goes dark over photographs and light over the page.
  */
 function TabBar({ away }: { away: boolean }) {
   const route = useRoute()
+  const navigate = useNavigate()
   const reduced = useReducedMotion()
   const keyboard = useKeyboardOpen()
   const hidden = away || keyboard
@@ -77,8 +83,12 @@ function TabBar({ away }: { away: boolean }) {
   const initial = (me?.isGuest ? "G" : (me?.displayName ?? "?")).slice(0, 1).toUpperCase()
   const index = tabIndex(route.pathname)
 
+  const bar = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const emblem = useRef<HTMLSpanElement>(null)
+  const size = useElementSize(bar)
+  const tone = useToneBeneath(bar, !hidden)
+  const [refract] = useState(canRefract)
   const [slot, setSlot] = useState(0)
   useLayoutEffect(() => {
     const el = track.current
@@ -90,11 +100,15 @@ function TabBar({ away }: { away: boolean }) {
     return () => ro.disconnect()
   }, [])
 
-  // The lens moves on a spring; its speed stretches it sideways and thins it a touch.
+  // The lens moves on a spring; its speed stretches it sideways and thins it a touch, and a press
+  // lifts it (a little wider, taller than the bar) until the finger lets go.
   const x = useMotionValue(0)
+  const lift = useMotionValue(0)
   const speed = useVelocity(x)
-  const stretch = useTransform(speed, [-2600, 0, 2600], [1.2, 1, 1.2])
-  const thin = useTransform(speed, [-2600, 0, 2600], [0.9, 1, 0.9])
+  const stretch = useTransform(speed, [-2600, 0, 2600], [0.2, 0, 0.2])
+  const scaleX = useTransform(() => 1 + (reduced ? 0 : stretch.get()) + lift.get() * 0.14)
+  const scaleY = useTransform(() => 1 - (reduced ? 0 : stretch.get() / 2) + lift.get() * 0.24)
+  const glide = { type: "spring", stiffness: 520, damping: 38, mass: 0.9 } as const
   const placed = useRef({ slot: 0, index: -1 })
   useLayoutEffect(() => {
     if (!slot || index < 0) return
@@ -106,47 +120,130 @@ function TabBar({ away }: { away: boolean }) {
       return
     }
     if (last.index === index) return
-    const glide = animate(x, index * slot, { type: "spring", stiffness: 520, damping: 38, mass: 0.9 })
+    const run = animate(x, index * slot, glide)
     // The crest settles as if pressed, once, when the passport is opened from the bar.
     if (TABS[index].to === "/passport" && emblem.current)
       animate(emblem.current, { rotate: [-12, 0], scale: [0.86, 1] }, { type: "spring", stiffness: 420, damping: 18 })
-    return () => glide.stop()
+    return () => run.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, slot, reduced, hidden, x])
 
+  // Press and drag. A tap is left to the link (so keyboards and screen readers work the same);
+  // once the finger travels, the bar captures it and navigates on release.
+  const [hover, setHover] = useState<number | null>(null)
+  const press = useRef<{ id: number; x0: number; dragging: boolean; at: number } | null>(null)
+  const swallowClick = useRef(false)
+  const centreAt = (clientX: number) => {
+    const r = track.current!.getBoundingClientRect()
+    return Math.min(Math.max(clientX - r.left - slot / 2, 0), slot * (TABS.length - 1))
+  }
+  const settle = (to: number) => {
+    animate(lift, 0, reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 32 })
+    animate(x, to * slot, reduced ? { duration: 0 } : glide)
+    setHover(null)
+  }
+
   return (
-    <nav aria-label="Main" className="pp-nav" data-hidden={hidden} aria-hidden={hidden || undefined} inert={hidden || undefined}>
+    <nav
+      ref={bar}
+      aria-label="Main"
+      className="pp-glass pp-float pp-nav"
+      data-tone={tone}
+      data-hidden={hidden}
+      data-lifted={hover !== null}
+      aria-hidden={hidden || undefined}
+      inert={hidden || undefined}
+      style={refract ? ({ "--g-filter": "url(#pp-nav-glass)", "--lens-filter": "url(#pp-lens-glass)" } as CSSProperties) : undefined}
+      onPointerDown={(e) => {
+        if (e.button !== 0 || !slot || hidden) return
+        const at = Math.round(centreAt(e.clientX) / slot)
+        press.current = { id: e.pointerId, x0: e.clientX, dragging: false, at }
+        animate(lift, 1, reduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 30 })
+        animate(x, centreAt(e.clientX), reduced ? { duration: 0 } : { type: "spring", stiffness: 700, damping: 44 })
+        setHover(at)
+      }}
+      onPointerMove={(e) => {
+        const p = press.current
+        if (!p || p.id !== e.pointerId) return
+        if (!p.dragging) {
+          if (Math.abs(e.clientX - p.x0) < 8) return
+          p.dragging = true
+          x.stop()
+          bar.current?.setPointerCapture?.(e.pointerId)
+        }
+        const c = centreAt(e.clientX)
+        x.set(c)
+        const at = Math.round(c / slot)
+        if (at !== p.at) {
+          p.at = at
+          haptic(6)
+          setHover(at)
+        }
+      }}
+      onPointerUp={(e) => {
+        const p = press.current
+        if (!p || p.id !== e.pointerId) return
+        press.current = null
+        settle(p.at)
+        if (p.dragging) {
+          // The click that follows a drag isn't a tap on whatever ended up under the finger.
+          swallowClick.current = true
+          window.setTimeout(() => (swallowClick.current = false), 60)
+          if (p.at !== index) navigate(TABS[p.at].to)
+        }
+      }}
+      onPointerCancel={() => {
+        press.current = null
+        settle(index)
+      }}
+      onClickCapture={(e) => {
+        if (swallowClick.current) {
+          e.preventDefault()
+          e.stopPropagation()
+          swallowClick.current = false
+        }
+      }}
+    >
+      {refract && (
+        <>
+          <Refraction id="pp-nav-glass" w={size.w} h={size.h} bezel={18} depth={12} blur={4} />
+          <Refraction id="pp-lens-glass" w={slot} h={size.h - 8} bezel={12} depth={3} zoom={1.18} blur={0} saturate={1.2} />
+        </>
+      )}
       <div ref={track} className="absolute inset-y-0 right-1 left-1 grid grid-cols-5">
         <motion.span
           className="pp-nav-lens"
-          style={{ width: slot, x, scaleX: reduced ? 1 : stretch, scaleY: reduced ? 1 : thin, opacity: index < 0 || !slot ? 0 : 1 }}
+          data-lifted={hover !== null}
+          style={{ width: slot, x, scaleX, scaleY, opacity: index < 0 || !slot ? 0 : 1 }}
           aria-hidden
         />
-        {TABS.map((t, i) => (
-          <NavLink
-            key={t.to}
-            to={t.to}
-            end={"end" in t}
-            className="pp-nav-tab"
-            onClick={(e) => {
-              // Tapping the page you're on takes you to its top, as native tab bars do.
-              if (i === index && route.pathname === t.to) {
-                e.preventDefault()
-                window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
-              }
-            }}
-          >
-            {({ isActive }) => (
-              <>
-                <span className="pp-nav-icon">
-                  <span className="grid place-items-center" ref={t.to === "/passport" ? emblem : undefined}>
-                    <TabIcon tab={t.to} active={isActive} initial={initial} />
-                  </span>
+        {TABS.map((t, i) => {
+          const on = hover !== null ? i === hover : i === index
+          return (
+            <NavLink
+              key={t.to}
+              to={t.to}
+              end={"end" in t}
+              className="pp-nav-tab"
+              data-on={on}
+              draggable={false}
+              onClick={(e) => {
+                // Tapping the page you're on takes you to its top, as native tab bars do.
+                if (i === index && route.pathname === t.to) {
+                  e.preventDefault()
+                  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+                }
+              }}
+            >
+              <span className="pp-nav-icon">
+                <span className="grid place-items-center" ref={t.to === "/passport" ? emblem : undefined}>
+                  <TabIcon tab={t.to} active={on} initial={initial} />
                 </span>
-                <span className="text-[11px] leading-none font-medium tracking-[0.01em]">{t.label}</span>
-              </>
-            )}
-          </NavLink>
-        ))}
+              </span>
+              <span className="text-[11px] leading-none font-medium tracking-[0.01em]">{t.label}</span>
+            </NavLink>
+          )
+        })}
       </div>
     </nav>
   )

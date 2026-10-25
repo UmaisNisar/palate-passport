@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { useNavigate } from "react-router"
 import { Dialog } from "radix-ui"
 import { motion, useMotionValue, useTransform, animate } from "motion/react"
@@ -10,6 +10,7 @@ import { pickPhoto, sized, type CuisinePhoto } from "@/lib/photos"
 import { useCatalog } from "@/lib/queries"
 import type { Tradition } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { canRefract, Refraction, useElementSize, useToneBeneath } from "./glass"
 
 // ── Photography ─────────────────────────────────────────────────────────────
 
@@ -179,7 +180,8 @@ export function FloatButton({ onClick, label, children, pressed, className }: { 
       onClick={onClick}
       aria-label={label}
       aria-pressed={pressed}
-      className={cn("press grid size-11 place-items-center rounded-full bg-[rgb(12_18_30/0.42)] text-[#f6f1e6] backdrop-blur-md transition-colors", className)}
+      data-tone="dark"
+      className={cn("press relative grid size-11 place-items-center rounded-full text-[#f6f1e6]", className ?? "pp-glass")}
     >
       {children}
     </button>
@@ -192,25 +194,34 @@ export function useBack(fallback = "/") {
 }
 
 /**
- * The slim action bar for detail screens. It takes the tab bar's place (the tab bar steps aside
- * on these screens) so the page never carries two bars, and it hides while typing.
+ * The action bar for detail screens: the same floating glass as the tab bar, in its place (the
+ * tab bar steps aside on these screens) so the page never carries two bars. It steps away while
+ * typing.
  */
 export function ActionBar({ children }: { children: ReactNode }) {
   const keyboard = useKeyboardOpen()
-  if (keyboard) return null
+  const bar = useRef<HTMLDivElement>(null)
+  const size = useElementSize(bar)
+  const tone = useToneBeneath(bar, !keyboard)
+  const [refract] = useState(canRefract)
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper/94 px-4 pt-2.5 backdrop-blur-md"
-      style={{ paddingBottom: "max(10px, env(safe-area-inset-bottom))" }}
+      ref={bar}
+      data-tone={tone}
+      data-hidden={keyboard}
+      inert={keyboard || undefined}
+      className="pp-glass pp-float fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full p-1.5 [&_[data-slot=button]]:rounded-full"
+      style={{ bottom: "var(--nav-gap)", width: "min(calc(100% - 24px), 440px)", ...(refract ? { "--g-filter": "url(#pp-bar-glass)" } : null) } as CSSProperties}
     >
-      <div className="mx-auto flex max-w-xl items-center gap-2.5">{children}</div>
+      {refract && <Refraction id="pp-bar-glass" w={size.w} h={size.h} bezel={16} depth={10} />}
+      {children}
     </div>
   )
 }
 
-/** Space at the end of a page so the last content clears the fixed bar below it. */
+/** Space at the end of a page so the last content clears the floating bar below it. */
 export function BarSpacer() {
-  return <div aria-hidden style={{ height: "calc(76px + env(safe-area-inset-bottom))" }} />
+  return <div aria-hidden style={{ height: "calc(var(--nav-clear) + 16px)" }} />
 }
 
 export function SectionTitle({ eyebrow, title, action, className }: { eyebrow?: ReactNode; title?: ReactNode; action?: ReactNode; className?: string }) {
