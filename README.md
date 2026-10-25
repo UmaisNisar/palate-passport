@@ -2,7 +2,7 @@
 
 **Eat your way around the world, one stamp at a time.** A location-aware restaurant discovery app with a collectible culinary passport and a private food journal. It syncs across every device you sign in on.
 
-Live: **https://palatepassport.vercel.app**
+Live: **https://palate-passport-app.vercel.app**
 
 It grew out of the *Toronto Food Passport* page (kept in [`reference/`](reference/toronto-food-passport.html)). Its 47 hand-checked Toronto restaurants, their pork-free orders and halal notes are the editor's picks here.
 
@@ -89,7 +89,7 @@ cd web && npm test
 
 # End-to-end (Playwright, bundled headless Chromium). Starts the API and web if they aren't running.
 cd web && npx playwright test
-E2E_BASE_URL=https://palatepassport.vercel.app npx playwright test   # against a deployment
+E2E_BASE_URL=https://palate-passport-app.vercel.app npx playwright test   # against a deployment
 ```
 
 The integration tests cover:
@@ -118,7 +118,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the backend tes
 
 | Piece | Where |
 |---|---|
-| Web | Vercel project `palate-passport` → https://palatepassport.vercel.app (also `palate-passport-lac.vercel.app`). Deploy with `cd web && vercel deploy --prod`. |
+| Web | Vercel project `palate-passport` → https://palate-passport-app.vercel.app (also `palate-passport-lac.vercel.app`). Deploy with `cd web && vercel deploy --prod`. |
 | API | Render web service `palate-passport-api` (Docker, free plan, Ohio) → https://palate-passport-api.onrender.com. Auto-deploys on push to `main`. Health: `/health`, `/api/health`. |
 | Database | Neon project `palate-passport` (`soft-haze-04007117`, us-east-2). Branches: `main` (production), `dev`, `test`. Migrations run automatically on API start. |
 
@@ -128,7 +128,7 @@ Environment variables are documented in [`.env.example`](.env.example).
 
 ## Needs external configuration
 
-- **Google sign-in:** create an OAuth 2.0 *Web application* client in Google Cloud Console, add `https://palatepassport.vercel.app` to *Authorized JavaScript origins*, and set `Google__ClientId` on the API. The button appears automatically once it's set.
+- **Google sign-in:** create an OAuth 2.0 *Web application* client in Google Cloud Console, add `https://palate-passport-app.vercel.app` to *Authorized JavaScript origins*, and set `Google__ClientId` on the API. The button appears automatically once it's set.
 - **Password-reset email:** set `Email__SmtpHost`, `Email__SmtpUser`, `Email__SmtpPassword` and `Email__From` (any SMTP provider). Until then the sign-in page hides "Forgot your password?" and the reset endpoint says it's unavailable.
 
 ## Known limitations
