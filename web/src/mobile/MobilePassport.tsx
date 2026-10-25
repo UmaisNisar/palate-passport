@@ -45,7 +45,7 @@ export function MobilePassport() {
     <div className="mx-auto max-w-2xl">
       <Cover name={me?.isGuest ? "Guest traveller" : (me?.displayName ?? "")} id={me?.id ?? ""} stamped={passport?.stamped} total={passport?.total ?? cat?.traditions.length} countries={passport?.countries} regions={passport?.regions} recent={passport?.entries} />
 
-      <div className="sticky top-0 z-20 border-b border-rule bg-paper/95 px-4 pt-3 pb-3 backdrop-blur-md" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
+      <div className="sticky top-0 z-20 border-b border-rule bg-paper px-4 pt-3 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
         {searching ? (
           <label className="flex h-11 items-center gap-2.5 rounded-full border border-terracotta bg-ivory px-4">
             <Search className="size-4 shrink-0 text-ink-3" />

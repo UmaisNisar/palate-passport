@@ -38,7 +38,7 @@ function DesktopPassport() {
     <div className="mx-auto max-w-[1160px] px-4 pt-6 sm:px-6 lg:px-10 lg:pt-12">
       {me && passport && cat ? <HolderPage me={me} passport={passport} regions={cat.regions} traditions={cat.traditions} entries={entries} /> : <Shimmer className="h-[300px] rounded-2xl" />}
 
-      <div className="sticky top-14 z-20 -mx-4 mt-10 border-b border-rule bg-paper/92 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10">
+      <div className="sticky top-14 z-20 -mx-4 mt-10 border-b border-rule bg-paper px-4 py-3 sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10">
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex rounded-full border border-rule-strong p-0.5" role="tablist" aria-label="Show">
             {(

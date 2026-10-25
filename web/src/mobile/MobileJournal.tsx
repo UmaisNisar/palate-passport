@@ -79,7 +79,7 @@ export function MobileJournal() {
         )}
       </header>
 
-      <div className="sticky top-0 z-20 mt-4 border-b border-rule bg-paper/95 px-4 pb-3 backdrop-blur-md" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
+      <div className="sticky top-0 z-20 mt-4 border-b border-rule bg-paper px-4 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
         <div className="flex gap-2">
           <label className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-rule-strong bg-ivory px-4 focus-within:border-terracotta">
             <Search className="size-4 shrink-0 text-ink-3" />

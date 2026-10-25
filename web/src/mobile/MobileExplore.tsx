@@ -73,7 +73,7 @@ export function MobileExplore() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div ref={header} className="sticky top-0 z-30 border-b border-rule/80 bg-paper/95 backdrop-blur-md" style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}>
+      <div ref={header} className="sticky top-0 z-30 border-b border-rule/80 bg-paper" style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}>
         <div className="flex gap-2 px-4">
           <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-rule-strong bg-ivory px-4 focus-within:border-terracotta">
             <Search className="size-[18px] shrink-0 text-ink-3" />
