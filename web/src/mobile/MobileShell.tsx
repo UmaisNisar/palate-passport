@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { NavLink, Outlet, useLocation as useRoute, useNavigate } from "react-router"
-import { animate, motion, useMotionValue, useTransform, useVelocity } from "motion/react"
+import { animate, motion, motionValue, useMotionValue, useTransform, useVelocity } from "motion/react"
 import { Compass, NotebookPen, Search } from "lucide-react"
 import { Link } from "react-router"
 import { Emblem } from "@/components/layout/Brand"
@@ -16,28 +16,124 @@ export const isDetailRoute = (path: string) => path.startsWith("/r/") || path.st
 
 export function MobileShell() {
   const route = useRoute()
+  const navigate = useNavigate()
   useScrollMemory()
   const detail = isDetailRoute(route.pathname)
   const reduced = useReducedMotion()
+  const index = tabIndex(route.pathname)
+  // Which way we moved between tabs, so the new page slides in from that side.
+  const [travel, setTravel] = useState({ path: route.pathname, index, dir: 0 })
+  if (travel.path !== route.pathname)
+    setTravel({ path: route.pathname, index, dir: index >= 0 && travel.index >= 0 ? Math.sign(index - travel.index) : 0 })
+  // The map view is a fixed layer; a transform on the page would carry it along mid-slide.
+  const mapView = route.pathname === "/explore" && new URLSearchParams(route.search).get("view") === "map"
+  const swiping = useTabSwipe({ enabled: !detail && index >= 0 && !mapView, index, reduced, onSwitch: (to) => navigate(TABS[to].to) })
   return (
     <div className="min-h-dvh">
       {!detail && <GuestLine />}
       <SyncBar />
-      <motion.main
-        key={route.pathname}
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
-        style={{ paddingBottom: detail ? 0 : "calc(var(--nav-clear) + 24px)" }}
-      >
-        <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
-          <Outlet />
-        </Suspense>
-      </motion.main>
+      <motion.div style={{ x: swiping.x }} className="touch-pan-y" {...swiping.handlers}>
+        <motion.main
+          key={route.pathname}
+          initial={reduced ? false : { opacity: 0, x: mapView ? 0 : travel.dir * 32 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}
+          style={{ paddingBottom: detail ? 0 : "calc(var(--nav-clear) + 24px)" }}
+        >
+          <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+            <Outlet />
+          </Suspense>
+        </motion.main>
+      </motion.div>
       <TabBar away={detail} />
       <WakingPill />
     </div>
   )
+}
+
+// How far a swipe across the page has dragged towards the next tab (−1…1), shared with the tab
+// bar so its lens travels with the finger. Only read while a swipe is live.
+const swipe = motionValue(0)
+const swipeLive = { on: false }
+
+/** Things that own a sideways drag themselves: fields, sliders, the map, anything that scrolls sideways. */
+function ownsSidewaysDrag(target: EventTarget | null) {
+  for (let e = target instanceof Element ? target : null; e && e !== document.body; e = e.parentElement) {
+    if (e.matches("input, textarea, select, [contenteditable='true'], [role='slider'], .maplibregl-map, [data-no-swipe]")) return true
+    const s = getComputedStyle(e)
+    if ((s.overflowX === "auto" || s.overflowX === "scroll") && e.scrollWidth > e.clientWidth + 1) return true
+  }
+  return false
+}
+
+/**
+ * Swipe sideways across a tab's page to reach the neighbouring tab, as in native tabbed apps. The
+ * page follows the finger with some resistance (more at the first and last tab, where there's
+ * nowhere to go) and the tab bar's lens travels along; letting go past about a quarter of the
+ * screen, or with a flick, switches. Vertical scrolling, sideways rails, the map and the phone's
+ * own edge-swipe gestures keep priority: the page only claims a drag that is clearly horizontal,
+ * starts away from the screen edges, and touches nothing that drags sideways itself.
+ */
+function useTabSwipe({ enabled, index, reduced, onSwitch }: { enabled: boolean; index: number; reduced: boolean; onSwitch: (to: number) => void }) {
+  const x = useMotionValue(0)
+  const g = useRef<{ id: number; x0: number; y0: number; t0: number; horizontal: boolean } | null>(null)
+  const settle = () => {
+    const spring = reduced ? { duration: 0 } : ({ type: "spring", stiffness: 520, damping: 42 } as const)
+    animate(x, 0, spring)
+    animate(swipe, 0, { ...spring, onComplete: () => (swipeLive.on = false) })
+  }
+  const handlers = {
+    onPointerDown: (e: React.PointerEvent) => {
+      if (!enabled || e.pointerType !== "touch" || !e.isPrimary) return
+      if (e.clientX < 24 || e.clientX > window.innerWidth - 24) return
+      if (document.querySelector('[role="dialog"]') || ownsSidewaysDrag(e.target)) return
+      g.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, horizontal: false }
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const s = g.current
+      if (!s || s.id !== e.pointerId) return
+      const dx = e.clientX - s.x0
+      const dy = e.clientY - s.y0
+      if (!s.horizontal) {
+        if (Math.hypot(dx, dy) < 10) return
+        if (Math.abs(dx) < Math.abs(dy) * 1.4) {
+          g.current = null
+          return
+        }
+        s.horizontal = true
+        swipeLive.on = true
+      }
+      const end = (dx > 0 && index === 0) || (dx < 0 && index === TABS.length - 1)
+      x.set(dx * (end ? 0.12 : 0.35))
+      if (!end) swipe.set(Math.max(-1, Math.min(1, -dx / window.innerWidth)))
+    },
+    onPointerUp: (e: React.PointerEvent) => {
+      const s = g.current
+      if (!s || s.id !== e.pointerId) return
+      g.current = null
+      if (!s.horizontal) return
+      const dx = e.clientX - s.x0
+      const speed = Math.abs(dx) / Math.max(1, e.timeStamp - s.t0)
+      const to = index + (dx < 0 ? 1 : -1)
+      const far = Math.abs(dx) > window.innerWidth * 0.26 || (Math.abs(dx) > 48 && speed > 0.45)
+      if (far && to >= 0 && to < TABS.length) {
+        haptic(8)
+        // Hand the lens to the tab bar as it is, mid-drag; it glides on to the new tab from there.
+        swipeLive.on = false
+        swipe.jump(0)
+        x.jump(0)
+        onSwitch(to)
+      } else settle()
+    },
+    // The browser took the gesture (a sideways rail, a scroll): put everything back.
+    onPointerCancel: () => {
+      if (!g.current) return
+      const was = g.current.horizontal
+      g.current = null
+      if (was) settle()
+    },
+  }
+  return { x, handlers }
 }
 
 function GuestLine() {
@@ -131,6 +227,15 @@ function TabBar({ away }: { away: boolean }) {
     return () => run.stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, slot, reduced, hidden, x])
+
+  // A swipe across the page carries the lens along with it.
+  useEffect(
+    () =>
+      swipe.on("change", (v) => {
+        if (swipeLive.on && slot && index >= 0) x.set((index + v) * slot)
+      }),
+    [index, slot, x],
+  )
 
   // Press and drag. A tap is left to the link (so keyboards and screen readers work the same);
   // once the finger travels, the bar captures it and navigates on release.

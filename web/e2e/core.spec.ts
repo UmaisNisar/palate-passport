@@ -161,6 +161,18 @@ test("on a phone: hold to stamp, a quick stepped review, and filters that surviv
   await expect(tabs.getByRole("link", { name: "Journal" })).toHaveAttribute("aria-current", "page")
   await tabs.getByRole("link", { name: "Discover" }).click()
 
+  // Swiping sideways across a page moves to the neighbouring tab, as in native tabbed apps.
+  const cdp = await ctx.newCDPSession(page)
+  const swipe = async (x0: number, x1: number) => {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: x0, y: 320 }] })
+    for (let i = 1; i <= 10; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x0 + ((x1 - x0) * i) / 10, y: 322 }] })
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+  }
+  await swipe(330, 70)
+  await expect(tabs.getByRole("link", { name: "Explore" })).toHaveAttribute("aria-current", "page")
+  await swipe(70, 330)
+  await expect(tabs.getByRole("link", { name: "Discover" })).toHaveAttribute("aria-current", "page")
+
   // Location refused: say so, and choosing a neighbourhood still works.
   await page.getByRole("button", { name: "Use my location" }).click()
   await expect(page.getByText(/Location is blocked/)).toBeVisible()
