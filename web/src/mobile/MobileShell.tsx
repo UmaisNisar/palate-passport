@@ -268,16 +268,27 @@ function useCompactOnScroll(path: string) {
   }
   useEffect(() => {
     let last = window.scrollY
+    let lastHeight = window.innerHeight
     let travel = 0
     let frame = 0
     const check = () => {
       frame = 0
-      const y = window.scrollY
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      // The rubber-band past either end springs back on its own; read the position within the page.
+      const y = Math.min(Math.max(window.scrollY, 0), Math.max(max, 0))
       const d = y - last
       last = y
       if (y < 48) {
         travel = 0
         setOn(false)
+        return
+      }
+      // Movement that isn't the person scrolling: the browser's toolbars coming and going resize
+      // the screen, and reaching the end of the page brings Safari's back. Either nudges the page
+      // up a little; neither should open the bar.
+      if (window.innerHeight !== lastHeight || (y >= max - 4 && d <= 0)) {
+        lastHeight = window.innerHeight
+        travel = 0
         return
       }
       travel = Math.sign(d) === Math.sign(travel) ? travel + d : d
