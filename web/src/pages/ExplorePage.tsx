@@ -10,7 +10,7 @@ import { Stamp, regionInk } from "@/components/stamp/Stamp"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { distance } from "@/lib/format"
-import { useDebounced, useIsDesktop } from "@/lib/hooks"
+import { useDebounced, useIsDesktop, useStuck } from "@/lib/hooks"
 import { useLocationState } from "@/lib/location"
 import { useCatalog, useDiscover, useMe, type DiscoverFilters } from "@/lib/queries"
 import { cn } from "@/lib/utils"
@@ -62,6 +62,7 @@ function DesktopExplore() {
   const { f, set } = useFilters()
   const desktop = useIsDesktop()
   const loc = useLocationState()
+  const [bar, stuck] = useStuck<HTMLDivElement>()
   const { data: cat } = useCatalog()
   const [q, setQ] = useState(f.q ?? "")
   const dq = useDebounced(q, 350)
@@ -155,7 +156,7 @@ function DesktopExplore() {
           {activeTradition ? `${activeTradition.name} around ${loc.label}` : `The world's kitchens around ${loc.label}`}
         </p>
 
-        <div className="sticky top-14 z-20 -mx-4 mt-5 border-b border-rule bg-paper px-4 pt-1 pb-3 sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-8 lg:px-8 lg:pt-3">
+        <div ref={bar} data-stuck={stuck} className="sticky-bar sticky top-14 z-20 -mx-4 mt-5 px-4 pt-1 pb-3 sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-8 lg:px-8 lg:pt-3">
           <div className="flex gap-2">
             <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-rule-strong bg-ivory px-4 focus-within:border-terracotta">
               <Search className="size-4 shrink-0 text-ink-3" />

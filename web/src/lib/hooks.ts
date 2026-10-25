@@ -115,3 +115,38 @@ export function useOnVisible<T extends Element>(onVisible: () => void, enabled =
   }, [node, enabled, onVisible])
   return setNode
 }
+
+/**
+ * True while a sticky element is pinned with content scrolled underneath it, i.e. when it sits
+ * lower than where it would be in the normal flow. False at the top of the page. Pass the returned
+ * setter as the element's ref.
+ */
+export function useStuck<T extends HTMLElement>() {
+  const [el, setEl] = useState<T | null>(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    if (!el) return
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const top = el.getBoundingClientRect().top
+      const margin = parseFloat(getComputedStyle(el).marginTop) || 0
+      const prev = el.previousElementSibling
+      const parent = el.parentElement
+      const flow = prev ? prev.getBoundingClientRect().bottom + margin : parent ? parent.getBoundingClientRect().top + (parseFloat(getComputedStyle(parent).paddingTop) || 0) + margin : top
+      setStuck(top - flow > 0.5)
+    }
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    document.addEventListener("scroll", queue, { passive: true, capture: true })
+    window.addEventListener("resize", queue)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener("scroll", queue, { capture: true })
+      window.removeEventListener("resize", queue)
+    }
+  }, [el])
+  return [setEl, stuck] as const
+}

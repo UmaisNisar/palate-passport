@@ -6,6 +6,7 @@ import { Emblem } from "@/components/layout/Brand"
 import { RegionProgress } from "@/components/layout/RegionProgress"
 import { Stamp, regionInk } from "@/components/stamp/Stamp"
 import { formatDay, plural } from "@/lib/format"
+import { useStuck } from "@/lib/hooks"
 import { useCatalog, useMe, usePassport } from "@/lib/queries"
 import type { PassportEntry, Region, Tradition } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -25,6 +26,7 @@ export function MobilePassport() {
   const [q, setQ] = useState("")
   const [searching, setSearching] = useState(false)
   const entries = useMemo(() => new Map((passportQ.data?.entries ?? []).map((e) => [e.slug, e])), [passportQ.data])
+  const [bar, stuck] = useStuck<HTMLDivElement>()
 
   if (passportQ.isError || catQ.isError)
     return (
@@ -45,7 +47,7 @@ export function MobilePassport() {
     <div className="mx-auto max-w-2xl">
       <Cover name={me?.isGuest ? "Guest traveller" : (me?.displayName ?? "")} id={me?.id ?? ""} stamped={passport?.stamped} total={passport?.total ?? cat?.traditions.length} countries={passport?.countries} regions={passport?.regions} recent={passport?.entries} />
 
-      <div className="sticky top-0 z-20 border-b border-rule bg-paper px-4 pt-3 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
+      <div ref={bar} data-stuck={stuck} className="sticky-bar sticky top-0 z-20 px-4 pt-3 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
         {searching ? (
           <label className="flex h-11 items-center gap-2.5 rounded-full border border-terracotta bg-ivory px-4">
             <Search className="size-4 shrink-0 text-ink-3" />

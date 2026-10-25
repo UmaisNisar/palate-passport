@@ -10,7 +10,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
 import { formatDay, parseDay, plural } from "@/lib/format"
-import { useDebounced, useOnVisible, useReducedMotion } from "@/lib/hooks"
+import { useDebounced, useOnVisible, useReducedMotion, useStuck } from "@/lib/hooks"
 import { todayIso } from "@/lib/location"
 import { useCatalog, useDeletePhoto, useDeleteReview, useDeleteVisit, useJournal, usePassport, useUpdateVisit, useUploadPhoto, useVisit } from "@/lib/queries"
 import type { Visit } from "@/lib/types"
@@ -29,6 +29,7 @@ export function MobileJournal() {
   const { data: cat } = useCatalog()
   const { data: passport } = usePassport()
   const [q, setQ] = useState("")
+  const [bar, stuck] = useStuck<HTMLDivElement>()
   const dq = useDebounced(q.trim(), 300)
   const [tradition, setTradition] = useState("")
   const [minRating, setMinRating] = useState(0)
@@ -79,7 +80,7 @@ export function MobileJournal() {
         )}
       </header>
 
-      <div className="sticky top-0 z-20 mt-4 border-b border-rule bg-paper px-4 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
+      <div ref={bar} data-stuck={stuck} className="sticky-bar sticky top-0 z-20 mt-4 px-4 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
         <div className="flex gap-2">
           <label className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-rule-strong bg-ivory px-4 focus-within:border-terracotta">
             <Search className="size-4 shrink-0 text-ink-3" />

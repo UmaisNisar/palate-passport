@@ -9,7 +9,7 @@ import { Stamp, regionInk } from "@/components/stamp/Stamp"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { distance, price } from "@/lib/format"
-import { useDebounced, useOnVisible, useReducedMotion } from "@/lib/hooks"
+import { useDebounced, useOnVisible, useReducedMotion, useStuck } from "@/lib/hooks"
 import { useLocationState } from "@/lib/location"
 import { useCatalog, useDiscover, usePassport, type DiscoverFilters } from "@/lib/queries"
 import type { RestaurantCard, Tradition } from "@/lib/types"
@@ -41,6 +41,11 @@ export function MobileExplore() {
   const view = params.get("view") === "map" ? "map" : "list"
   const [sheet, setSheet] = useState(false)
   const header = useRef<HTMLDivElement>(null)
+  const [watch, stuck] = useStuck<HTMLDivElement>()
+  const headerRef = useCallback((n: HTMLDivElement | null) => {
+    header.current = n
+    watch(n)
+  }, [watch])
   const [headerH, setHeaderH] = useState(0)
 
   // The map view starts where the (sticky) header ends on screen, wherever that is.
@@ -73,7 +78,7 @@ export function MobileExplore() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div ref={header} className="sticky top-0 z-30 border-b border-rule/80 bg-paper" style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}>
+      <div ref={headerRef} data-stuck={stuck} className="sticky-bar sticky top-0 z-30" style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}>
         <div className="flex gap-2 px-4">
           <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-rule-strong bg-ivory px-4 focus-within:border-terracotta">
             <Search className="size-[18px] shrink-0 text-ink-3" />
