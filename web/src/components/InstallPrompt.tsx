@@ -71,7 +71,7 @@ export function InstallPrompt() {
             "fixed z-40 overflow-hidden rounded-2xl border border-rule bg-ivory p-4 shadow-[0_24px_60px_-24px_rgb(var(--shadow-ink)/0.55)]",
             desktop ? "right-6 bottom-6 w-[380px]" : "inset-x-3",
           )}
-          style={desktop ? undefined : { bottom: "calc(60px + env(safe-area-inset-bottom) + 12px)" }}
+          style={desktop ? undefined : { bottom: "calc(var(--nav-clear) + 12px)" }}
         >
           <div className="guilloche pointer-events-none absolute inset-0 opacity-50" aria-hidden />
           <button type="button" onClick={dismiss} aria-label="Not now" className="absolute top-1 right-1 grid size-11 place-items-center rounded-full text-ink-3 hover:text-ink">

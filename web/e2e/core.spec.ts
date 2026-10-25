@@ -149,6 +149,10 @@ test("on a phone: hold to stamp, a quick stepped review, and filters that surviv
   // The tab bar is the phone's navigation; the desktop sidebar isn't there.
   const tabs = page.getByRole("navigation", { name: "Main" })
   for (const tab of ["Discover", "Explore", "Passport", "Journal", "Profile"]) await expect(tabs.getByRole("link", { name: tab })).toBeVisible()
+  await expect(tabs.getByRole("link", { name: "Discover" })).toHaveAttribute("aria-current", "page")
+  await tabs.getByRole("link", { name: "Journal" }).click()
+  await expect(tabs.getByRole("link", { name: "Journal" })).toHaveAttribute("aria-current", "page")
+  await tabs.getByRole("link", { name: "Discover" }).click()
 
   // Location refused: say so, and choosing a neighbourhood still works.
   await page.getByRole("button", { name: "Use my location" }).click()
@@ -163,6 +167,12 @@ test("on a phone: hold to stamp, a quick stepped review, and filters that surviv
   await expect(page.locator('nav[aria-label="Main"]')).toHaveAttribute("aria-hidden", "true")
   await page.getByRole("searchbox").blur()
   await expect(page.locator('nav[aria-label="Main"]')).not.toHaveAttribute("aria-hidden", "true")
+
+  // A place's page has its own action bar; the tabs step away and come back with Back.
+  await page.locator('main a[href^="/r/"]').first().click()
+  await expect(page.locator('nav[aria-label="Main"]')).toBeHidden()
+  await page.goBack()
+  await expect(tabs.getByRole("link", { name: "Explore" })).toBeVisible()
 
   await stampCuisine(page, "thai")
   // Rate it while it's fresh, skip ahead, save with just stars and a note.

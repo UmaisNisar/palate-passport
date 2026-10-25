@@ -202,7 +202,7 @@ export function WakingPill() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
-          className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full border border-rule bg-ivory px-4 py-2 text-[13px] text-ink-2 shadow-[0_10px_30px_-15px_rgb(var(--shadow-ink)/0.5)] lg:bottom-8"
+          className="fixed bottom-[calc(var(--nav-clear)+12px)] left-1/2 z-50 -translate-x-1/2 rounded-full border border-rule bg-ivory px-4 py-2 text-[13px] text-ink-2 shadow-[0_10px_30px_-15px_rgb(var(--shadow-ink)/0.5)] lg:bottom-8"
           role="status"
         >
           Warming up the kitchen — the first request after a quiet spell can take up to a minute.

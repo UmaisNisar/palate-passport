@@ -33,9 +33,9 @@ function DesktopDiscover() {
         <div className="label-mono mb-3">
           {formatShortDay(todayIso())} · {loc.label}
         </div>
-        <h1 className="display-xl max-w-[16ch]">
+        <h1 className="display-xl">
           {greeting(now)}
-          {name ? `, ${name}` : ""}. <span className="display-italic text-terracotta">Where will {mealOfDay(now)} take you?</span>
+          {name ? `, ${name}` : ""}. <span className="display-italic block text-terracotta">Where will {mealOfDay(now)} take you?</span>
         </h1>
       </header>
 

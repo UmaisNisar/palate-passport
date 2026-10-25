@@ -343,7 +343,7 @@ function MapMode({ items, top, loading }: { items: RestaurantCard[]; top: number
   const card = items.find((i) => i.id === active)
   const reduced = useReducedMotion()
   return (
-    <div className="fixed inset-x-0 z-10" style={{ top, bottom: "calc(60px + env(safe-area-inset-bottom))" }}>
+    <div className="pp-map-under-nav fixed inset-x-0 bottom-0 z-10" style={{ top }}>
       <MapView items={items} center={loc} activeId={active} onSelect={setActive} className="size-full" />
       {loading && <div className="absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-ivory px-3 py-1.5 text-[12.5px] text-ink-2 shadow">Loading places…</div>}
       <AnimatePresence>
@@ -354,7 +354,8 @@ function MapMode({ items, top, loading }: { items: RestaurantCard[]; top: number
             animate={{ y: 0, opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { y: 40, opacity: 0 }}
             transition={{ type: "spring", stiffness: 420, damping: 36 }}
-            className="absolute inset-x-3 bottom-9"
+            className="absolute inset-x-3"
+            style={{ bottom: "calc(var(--nav-clear) + 30px)" }}
           >
             <MapPreview card={card} onClose={() => setActive(null)} />
           </motion.div>

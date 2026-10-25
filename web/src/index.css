@@ -338,6 +338,150 @@
   }
 }
 
+/*
+  The phone's tab bar: a pill of glass floating over the page. The blur sits on ::before and the
+  rim on ::after, not on the pill itself, so the sliding lens (composited on its own while it moves)
+  doesn't render as a pale rectangle over the glass in Chrome. It hides by moving, never by fading:
+  opacity on the pill would flatten the blur behind it.
+*/
+:root {
+  --nav-h: 64px;
+  --nav-gap: max(12px, calc(env(safe-area-inset-bottom) - 4px));
+  /* What a page leaves free at the bottom so the pill never covers its last card. */
+  --nav-clear: calc(var(--nav-h) + var(--nav-gap));
+
+  --nav-glass: rgb(251 248 241 / 0.64);
+  --nav-blur: blur(22px) saturate(180%);
+  --nav-rim: rgb(255 255 255 / 0.9);
+  --nav-edge: rgb(21 32 52 / 0.1);
+  --nav-shadow: 0 1px 2px rgb(21 32 52 / 0.06), 0 10px 28px -10px rgb(21 32 52 / 0.28);
+  --nav-lens: rgb(255 255 255 / 0.62);
+  --nav-lens-rim: rgb(255 255 255 / 0.95);
+  --nav-lens-edge: rgb(21 32 52 / 0.07);
+  --nav-ink: var(--ink-2);
+  --nav-ink-active: var(--terracotta-deep);
+}
+.dark {
+  --nav-glass: rgb(24 34 53 / 0.62);
+  --nav-rim: rgb(255 255 255 / 0.13);
+  --nav-edge: rgb(0 0 0 / 0.5);
+  --nav-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -10px rgb(0 0 0 / 0.7);
+  --nav-lens: rgb(255 255 255 / 0.08);
+  --nav-lens-rim: rgb(255 255 255 / 0.16);
+  --nav-lens-edge: rgb(255 255 255 / 0.05);
+  --nav-ink: var(--ink-2);
+  --nav-ink-active: var(--terracotta);
+}
+
+.pp-nav {
+  position: fixed;
+  left: 50%;
+  bottom: var(--nav-gap);
+  z-index: 40;
+  width: min(calc(100% - 24px), 440px);
+  height: var(--nav-h);
+  translate: -50% 0;
+  border-radius: 999px;
+  isolation: isolate;
+  background: var(--nav-glass);
+  box-shadow: 0 0 0 0.5px var(--nav-edge), var(--nav-shadow);
+  transition: transform 0.34s var(--ease-ink), visibility 0s linear 0s;
+}
+.pp-nav::before,
+.pp-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pp-nav::before {
+  z-index: -1;
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+}
+.pp-nav::after {
+  z-index: 2;
+  box-shadow: inset 0 1px 0 var(--nav-rim), inset 0 0 0 0.5px var(--nav-rim), inset 0 -1px 0 rgb(var(--shadow-ink) / 0.04);
+}
+/* Out of the way below the screen edge; still in the DOM so it returns without a re-render. */
+.pp-nav[data-hidden="true"] {
+  transform: translateY(calc(100% + var(--nav-gap) + 16px));
+  visibility: hidden;
+  transition: transform 0.28s var(--ease-ink), visibility 0s linear 0.28s;
+}
+
+/* The lens behind the current tab. Its inner perforation is the only passport detail. */
+.pp-nav-lens {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--nav-lens);
+  box-shadow: inset 0 1px 0 var(--nav-lens-rim), inset 0 0 0 0.5px var(--nav-lens-edge), 0 1px 3px rgb(var(--shadow-ink) / 0.08);
+  outline: 1px dashed color-mix(in srgb, var(--nav-ink-active) 26%, transparent);
+  outline-offset: -4px;
+}
+
+.pp-nav-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 999px;
+  color: var(--nav-ink);
+  -webkit-touch-callout: none;
+  transition: color 0.22s var(--ease-ink);
+}
+.pp-nav-tab[aria-current="page"] {
+  color: var(--nav-ink-active);
+}
+.pp-nav-tab:focus-visible {
+  outline-offset: -3px;
+}
+.pp-nav-icon {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  transition: transform 0.2s var(--ease-ink);
+}
+/* An immediate, small press: the icon gives, the pill stays put. */
+.pp-nav-tab:active .pp-nav-icon {
+  transform: scale(0.86);
+  transition-duration: 0.08s;
+}
+
+/* Clear glass needs contrast behind it; where the person has asked for less, it turns solid. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .pp-nav {
+    background: var(--ivory);
+    box-shadow: 0 0 0 1px var(--rule-strong), var(--nav-shadow);
+  }
+  .pp-nav::before {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .pp-nav-lens {
+    background: var(--paper-2);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pp-nav {
+    background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  }
+}
+
+/* The map runs under the pill on phones; lift its attribution clear of it. */
+.pp-map-under-nav .maplibregl-ctrl-bottom-left,
+.pp-map-under-nav .maplibregl-ctrl-bottom-right {
+  bottom: calc(var(--nav-clear) + 4px);
+}
+
 /* MapLibre: quiet the default chrome to match the page */
 .maplibregl-ctrl-attrib {
   font-family: var(--font-sans);
