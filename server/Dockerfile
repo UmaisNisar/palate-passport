@@ -2,7 +2,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY src/PalatePassport.Api/PalatePassport.Api.csproj src/PalatePassport.Api/
-RUN dotnet restore src/PalatePassport.Api/PalatePassport.Api.csproj -r linux-x64
+RUN dotnet restore src/PalatePassport.Api/PalatePassport.Api.csproj -r linux-x64 -p:PublishReadyToRun=true
 COPY src/ src/
 # ReadyToRun precompiles the app so the first requests after a cold start don't wait on the JIT.
 RUN dotnet publish src/PalatePassport.Api/PalatePassport.Api.csproj -c Release -r linux-x64 --self-contained false \
