@@ -19,6 +19,7 @@ export interface LocationState {
 }
 
 const KEY = "pp.location"
+const GUESS = "pp.startGuess"
 export const DEFAULT_LOCATION: LocationState = {
   source: "default",
   label: "Downtown Toronto",
@@ -26,6 +27,20 @@ export const DEFAULT_LOCATION: LocationState = {
   lat: 43.651,
   lng: -79.381,
   status: "idle",
+}
+
+/** Before anyone chooses: the city we guessed for this device last time, else Toronto. */
+function startingPoint(): LocationState {
+  try {
+    const raw = localStorage.getItem(GUESS)
+    if (raw) {
+      const g = JSON.parse(raw) as Place
+      if (typeof g.lat === "number" && typeof g.lng === "number") return { ...DEFAULT_LOCATION, label: g.label, detail: g.detail, lat: g.lat, lng: g.lng }
+    }
+  } catch {
+    /* storage unavailable */
+  }
+  return DEFAULT_LOCATION
 }
 
 function load(): LocationState {
@@ -38,7 +53,7 @@ function load(): LocationState {
   } catch {
     /* storage unavailable: fall back to default */
   }
-  return DEFAULT_LOCATION
+  return startingPoint()
 }
 
 let state: LocationState = load()
@@ -68,7 +83,7 @@ export const location = {
     } catch {
       /* ignore */
     }
-    state = DEFAULT_LOCATION
+    state = startingPoint()
     for (const l of listeners) l()
   },
   /** One-shot browser geolocation. Resolves true when a position was obtained. */
@@ -100,6 +115,38 @@ export const location = {
       )
     })
   },
+}
+
+/**
+ * Until someone shares a location or picks one, start them in the nearest city we cover rather
+ * than always Toronto: a rough, city-level guess from their network (or, failing that, their time
+ * zone). Asked once a session; never stored on the server; any real choice replaces it.
+ */
+export function guessStartingCity() {
+  if (state.source !== "default") return
+  try {
+    if (sessionStorage.getItem(GUESS)) return
+    sessionStorage.setItem(GUESS, "1")
+  } catch {
+    /* ask anyway */
+  }
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
+  api
+    .get<Place | undefined>("/whereabouts", { tz, lang: navigator.language })
+    .then((p) => {
+      if (!p) return
+      try {
+        localStorage.setItem(GUESS, JSON.stringify(p))
+      } catch {
+        /* this session only */
+      }
+      if (state.source !== "default" || (state.lat === round(p.lat) && state.lng === round(p.lng))) return
+      state = { ...DEFAULT_LOCATION, label: p.label, detail: p.detail, lat: round(p.lat), lng: round(p.lng) }
+      for (const l of listeners) l()
+    })
+    .catch(() => {
+      /* keep the default */
+    })
 }
 
 export function useLocationState() {

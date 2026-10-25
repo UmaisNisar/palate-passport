@@ -100,7 +100,7 @@ function WhereLine({ coverage }: { coverage?: string }) {
         <button type="button" onClick={picker.open} className="press -ml-1 inline-flex h-10 max-w-full items-center gap-1.5 rounded-full px-1 text-ink" aria-label={`Discovering around ${loc.label}. Change location`}>
           <MapPin className="size-4 shrink-0 text-terracotta" />
           <span className="truncate font-medium">{loc.label}</span>
-          <span className="text-ink-3">· {loc.source === "device" ? "Near you" : loc.source === "home" ? "Home" : loc.source === "default" ? "Default" : "Chosen"}</span>
+          <span className="text-ink-3">· {loc.source === "device" ? "Near you" : loc.source === "home" ? "Home" : loc.source === "default" ? (loc.detail?.startsWith("Rough guess") ? "Rough guess" : "Default") : "Chosen"}</span>
           <ChevronDown className="size-4 shrink-0 text-ink-3" />
         </button>
         {loc.source === "default" && (

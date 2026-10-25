@@ -110,7 +110,7 @@ function LocationIntro() {
       <div className="min-w-0 flex-1">
         <h2 className="display-sm">Start from where you are</h2>
         <p className="mt-1 text-[14px] text-ink-2">
-          With your location, we can rank places by how far you'd walk. We read it once when you tap, round it, and never track you. Until then we're showing downtown Toronto.
+          With your location, we can rank places by how far you'd walk. We read it once when you tap, round it, and never track you. Until then we're showing {loc.label}.
         </p>
         {loc.status === "denied" && <p className="mt-1 text-[13px] text-warn">Location is blocked in this browser — pick a neighbourhood instead.</p>}
       </div>

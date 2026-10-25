@@ -1,37 +1,27 @@
+using System.Text.Json;
+using PalatePassport.Api.Data;
+
 namespace PalatePassport.Api.Services;
 
-public sealed record Area(string Id, string Name, string City, double Lat, double Lng, double RadiusKm);
+public sealed record Metro(string Id, string Name, string Province, double Lat, double Lng, double? WarmKm, double[]? WarmBox);
 
-/// <summary>Neighbourhood presets for the launch city. Centres are approximate area midpoints.</summary>
+public sealed record Area(string Id, string Name, string City, string Metro, double Lat, double Lng, double RadiusKm);
+
+/// <summary>
+/// The cities we warm up and the neighbourhood presets people can pick, from Seed/areas.json
+/// (extended by web/scripts/import-picks.mjs as each city's editor's picks arrive). Centres are
+/// approximate area midpoints. Anywhere else still works: places load on demand.
+/// </summary>
 public static class Areas
 {
-    public static readonly Area[] All =
-    [
-        new("downtown", "Downtown", "Toronto", 43.6510, -79.3810, 1.6),
-        new("chinatown", "Chinatown", "Toronto", 43.6529, -79.3980, 0.7),
-        new("kensington", "Kensington Market", "Toronto", 43.6547, -79.4005, 0.5),
-        new("koreatown", "Koreatown", "Toronto", 43.6640, -79.4175, 0.7),
-        new("little-italy", "Little Italy", "Toronto", 43.6550, -79.4140, 0.7),
-        new("queen-west", "Queen West", "Toronto", 43.6465, -79.4080, 0.8),
-        new("ossington", "Ossington", "Toronto", 43.6470, -79.4200, 0.6),
-        new("liberty-village", "Liberty Village", "Toronto", 43.6380, -79.4210, 0.6),
-        new("parkdale", "Parkdale", "Toronto", 43.6400, -79.4370, 0.9),
-        new("roncesvalles", "Roncesvalles", "Toronto", 43.6480, -79.4490, 0.8),
-        new("bloor-west", "Bloor West Village", "Toronto", 43.6500, -79.4790, 0.9),
-        new("junction", "The Junction", "Toronto", 43.6650, -79.4680, 0.8),
-        new("annex", "The Annex & Dupont", "Toronto", 43.6720, -79.4060, 0.9),
-        new("yorkville", "Yorkville", "Toronto", 43.6710, -79.3930, 0.6),
-        new("st-lawrence", "St. Lawrence", "Toronto", 43.6487, -79.3715, 0.6),
-        new("cabbagetown", "Cabbagetown", "Toronto", 43.6670, -79.3640, 0.7),
-        new("danforth", "Danforth & Greektown", "Toronto", 43.6780, -79.3500, 1.2),
-        new("leslieville", "Leslieville", "Toronto", 43.6620, -79.3330, 0.9),
-        new("gerrard-india-bazaar", "Gerrard India Bazaar", "Toronto", 43.6720, -79.3230, 0.6),
-        new("thorncliffe", "Thorncliffe Park", "Toronto", 43.7050, -79.3460, 1.0),
-        new("north-york", "North York Centre", "Toronto", 43.7680, -79.4130, 2.0),
-        new("scarborough", "Scarborough", "Toronto", 43.7850, -79.2780, 3.0),
-        new("markham", "Markham", "Markham", 43.8250, -79.3050, 3.0),
-        new("mississauga", "Mississauga City Centre", "Mississauga", 43.5930, -79.6420, 3.0),
-    ];
+    private sealed record AreaFile(List<Metro> Metros, List<Area> Areas);
+
+    private static readonly Lazy<AreaFile> Data = new(() =>
+        JsonSerializer.Deserialize<AreaFile>(File.ReadAllText(Seeder.SeedPath("areas.json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+        ?? throw new InvalidOperationException("Seed/areas.json is empty"));
+
+    public static IReadOnlyList<Metro> Metros => Data.Value.Metros;
+    public static IReadOnlyList<Area> All => Data.Value.Areas;
 
     public static Area? Nearest(double lat, double lng)
     {
@@ -43,6 +33,21 @@ public static class Areas
             if (d <= a.RadiusKm && d < bestD) { best = a; bestD = d; }
         }
         return best;
+    }
+
+    /// <summary>The closest city we cover, if one is within <paramref name="withinKm"/>.</summary>
+    public static Metro? NearestMetro(double lat, double lng, double withinKm) =>
+        Metros.Select(m => (m, d: Geo.DistanceKm(lat, lng, m.Lat, m.Lng))).Where(x => x.d <= withinKm)
+            .OrderBy(x => x.d).Select(x => x.m).FirstOrDefault();
+
+    /// <summary>South, west, north, east of the area warmed up for a city.</summary>
+    public static (double S, double W, double N, double E) WarmBox(Metro m)
+    {
+        if (m.WarmBox is [var s, var w, var n, var e]) return (s, w, n, e);
+        var km = m.WarmKm ?? 5;
+        var dLat = km / 111.0;
+        var dLng = km / (111.0 * Math.Cos(m.Lat * Math.PI / 180));
+        return (m.Lat - dLat, m.Lng - dLng, m.Lat + dLat, m.Lng + dLng);
     }
 }
 

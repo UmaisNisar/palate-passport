@@ -20,8 +20,12 @@ public enum CoverageStatus { Fresh, Updating, Partial, Unavailable }
 /// </summary>
 public class CoverageQueue
 {
-    private readonly Channel<List<(int Y, int X)>> _channel = Channel.CreateUnbounded<List<(int, int)>>();
+    // Two lanes: cells someone is looking at right now, and the background warm-up of whole cities.
+    // The worker always drains the first before touching the second.
+    private readonly Channel<List<(int Y, int X)>> _now = Channel.CreateUnbounded<List<(int, int)>>();
+    private readonly Channel<List<(int Y, int X)>> _later = Channel.CreateUnbounded<List<(int, int)>>();
     private readonly ConcurrentDictionary<string, byte> _pending = new();
+    private readonly ConcurrentDictionary<string, byte> _urgent = new();
     private readonly ConcurrentDictionary<string, DateTimeOffset> _failed = new();
     public static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(10);
 
@@ -30,16 +34,30 @@ public class CoverageQueue
     public bool RecentlyFailed(string key) =>
         _failed.TryGetValue(key, out var at) && DateTimeOffset.UtcNow - at < RetryAfter;
 
-    /// <summary>Queues cells (in chunks the worker can fetch in one request). Returns how many are pending.</summary>
-    public int Enqueue(IEnumerable<(int Y, int X)> cells)
+    /// <summary>Queues cells (in chunks the worker can fetch in one request). Returns how many are newly pending.</summary>
+    public int Enqueue(IEnumerable<(int Y, int X)> cells, bool background = false)
     {
-        var fresh = cells.Where(c => !RecentlyFailed(OsmPlacesService.Key(c)) && _pending.TryAdd(OsmPlacesService.Key(c), 0)).ToList();
-        foreach (var chunk in fresh.GroupBy(c => (c.Y / 2, c.X / 2)))
-            _channel.Writer.TryWrite(chunk.ToList());
+        var all = cells.Where(c => !RecentlyFailed(OsmPlacesService.Key(c))).ToList();
+        var fresh = all.Where(c => _pending.TryAdd(OsmPlacesService.Key(c), 0)).ToList();
+        // Someone is looking at these: put them in the front lane once, even if the warm-up already
+        // queued them. The warm-up's copy is skipped later as already fetched.
+        var send = background ? fresh : all.Where(c => _urgent.TryAdd(OsmPlacesService.Key(c), 0)).ToList();
+        var lane = background ? _later : _now;
+        foreach (var chunk in send.GroupBy(c => (c.Y / 2, c.X / 2)))
+            lane.Writer.TryWrite(chunk.ToList());
         return fresh.Count;
     }
 
-    public ChannelReader<List<(int Y, int X)>> Reader => _channel.Reader;
+    /// <summary>The next chunk to fetch, people first.</summary>
+    public async ValueTask<List<(int Y, int X)>> NextAsync(CancellationToken ct)
+    {
+        while (true)
+        {
+            if (_now.Reader.TryRead(out var chunk) || _later.Reader.TryRead(out chunk)) return chunk;
+            await Task.WhenAny(_now.Reader.WaitToReadAsync(ct).AsTask(), _later.Reader.WaitToReadAsync(ct).AsTask());
+            ct.ThrowIfCancellationRequested();
+        }
+    }
 
     public void Complete(IEnumerable<(int Y, int X)> cells, bool ok)
     {
@@ -47,6 +65,7 @@ public class CoverageQueue
         {
             var k = OsmPlacesService.Key(c);
             _pending.TryRemove(k, out _);
+            _urgent.TryRemove(k, out _);
             if (ok) _failed.TryRemove(k, out _);
             else _failed[k] = DateTimeOffset.UtcNow;
         }
@@ -114,6 +133,14 @@ public class OsmPlacesService(
     /// <summary>Fetches one chunk of cells (called by the background worker).</summary>
     public async Task<bool> FetchCellsAsync(List<(int Y, int X)> cells, CancellationToken ct)
     {
+        // A cell can be queued twice (warm-up, then someone looking at it); don't fetch it twice.
+        var recent = DateTimeOffset.UtcNow.AddHours(-1);
+        var queuedKeys = cells.Select(Key).ToList();
+        var done = (await db.PlaceCells.AsNoTracking().Where(c => queuedKeys.Contains(c.Key) && c.FetchedAt >= recent)
+            .Select(c => c.Key).ToListAsync(ct)).ToHashSet();
+        cells = cells.Where(c => !done.Contains(Key(c))).ToList();
+        if (cells.Count == 0) return true;
+
         var s = cells.Min(c => c.Y) * CellLat;
         var n = (cells.Max(c => c.Y) + 1) * CellLat;
         var w = cells.Min(c => c.X) * CellLng;
@@ -273,8 +300,9 @@ public class CoverageWorker(CoverageQueue queue, IServiceScopeFactory scopes, IL
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        await foreach (var chunk in queue.Reader.ReadAllAsync(stoppingToken))
+        while (!stoppingToken.IsCancellationRequested)
         {
+            var chunk = await queue.NextAsync(stoppingToken);
             var ok = false;
             try
             {
@@ -291,7 +319,7 @@ public class CoverageWorker(CoverageQueue queue, IServiceScopeFactory scopes, IL
     }
 }
 
-/// <summary>On boot, queues the launch area (Greater Toronto) so it's filled before anyone asks.</summary>
+/// <summary>On boot, queues the cities in Seed/areas.json so they're filled before anyone asks.</summary>
 public class PlacesWarmup(IServiceScopeFactory scopes, CoverageQueue queue, IConfiguration config, ILogger<PlacesWarmup> log) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -304,13 +332,19 @@ public class PlacesWarmup(IServiceScopeFactory scopes, CoverageQueue queue, ICon
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             var cutoff = DateTimeOffset.UtcNow.AddDays(-7);
             var fresh = (await db.PlaceCells.Where(c => c.FetchedAt >= cutoff).Select(c => c.Key).ToListAsync(stoppingToken)).ToHashSet();
-            // Greater Toronto, centre first so downtown lands before the suburbs.
-            const double cLat = 43.6532, cLng = -79.3832;
-            var cells = OsmPlacesService.CellsInBox(43.58, -79.66, 43.86, -79.18)
-                .Where(c => !fresh.Contains(OsmPlacesService.Key(c)))
-                .OrderBy(c => Math.Abs((c.Y + 0.5) * OsmPlacesService.CellLat - cLat) + Math.Abs((c.X + 0.5) * OsmPlacesService.CellLng - cLng))
-                .ToList();
-            var queued = queue.Enqueue(cells);
+            // City by city in the order of Seed/areas.json (Toronto first), each from its centre
+            // outward so downtown lands before the suburbs. Background lane: anyone looking at a
+            // place goes first.
+            var queued = 0;
+            foreach (var m in Areas.Metros)
+            {
+                var (s, w, n, e) = Areas.WarmBox(m);
+                var cells = OsmPlacesService.CellsInBox(s, w, n, e)
+                    .Where(c => !fresh.Contains(OsmPlacesService.Key(c)))
+                    .OrderBy(c => Math.Abs((c.Y + 0.5) * OsmPlacesService.CellLat - m.Lat) + Math.Abs((c.X + 0.5) * OsmPlacesService.CellLng - m.Lng))
+                    .ToList();
+                queued += queue.Enqueue(cells, background: true);
+            }
             if (queued > 0) log.LogInformation("Warm-up queued {Count} map cells", queued);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

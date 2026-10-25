@@ -102,7 +102,7 @@ export function WelcomePage() {
   return (
     <AuthLayout>
       <Emblem className="mb-8 size-14 lg:hidden" />
-      <div className="label-mono mb-4 text-terracotta">Toronto & the GTA</div>
+      <div className="label-mono mb-4 text-terracotta">Across Canada</div>
       <h1 className="display-xl">
         Eat your way <span className="display-italic text-terracotta">around the world</span>, one stamp at a time.
       </h1>

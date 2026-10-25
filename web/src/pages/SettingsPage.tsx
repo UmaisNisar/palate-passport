@@ -184,7 +184,7 @@ export function Discovery({ me }: { me: Me }) {
           <span className="w-14 text-right text-[14px] font-medium tabular">{radius} km</span>
         </div>
       </Row>
-      <Row label="Home area" hint={prefs.homeLabel ?? "Not set — we start from downtown Toronto"}>
+      <Row label="Home area" hint={prefs.homeLabel ?? "Not set — we start from the nearest city we cover"}>
         <div className="flex shrink-0 gap-2">
           {loc.source !== "default" && loc.label !== prefs.homeLabel?.split(",")[0] && (
             <Button variant="outline" size="sm" onClick={() => update({ homeLabel: loc.detail ? `${loc.label}, ${loc.detail}` : loc.label, homeLat: loc.lat, homeLng: loc.lng })}>

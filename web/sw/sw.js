@@ -5,7 +5,7 @@
  *
  *   /assets/* (content-hashed)       cache-first, kept until the next deploy
  *   app pages (navigations)          network-first; the app shell from cache when offline
- *   /api/catalog, /api/areas         network-first with a cached fallback (public reference data)
+ *   /api/catalog, /areas, /metros    network-first with a cached fallback (public reference data)
  *   every other /api request         straight to the network, never cached — passports,
  *                                    journals and photos are private and must be current
  *   other origins (photos, tiles)    left to the browser
@@ -96,7 +96,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(navigate(event))
     return
   }
-  if (url.pathname === "/api/catalog" || url.pathname === "/api/areas") {
+  if (url.pathname === "/api/catalog" || url.pathname === "/api/areas" || url.pathname === "/api/metros") {
     event.respondWith(networkFirst(request, DATA))
     return
   }

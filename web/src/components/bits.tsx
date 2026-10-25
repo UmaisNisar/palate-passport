@@ -93,7 +93,7 @@ export function OsmCredit({ className }: { className?: string }) {
       <a className="link-ink" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
         OpenStreetMap contributors
       </a>
-      , ODbL. Editor's picks hand-checked in Toronto, October 2026.
+      , ODbL. Editor's picks are hand-checked; each shows the date it was checked.
     </p>
   )
 }

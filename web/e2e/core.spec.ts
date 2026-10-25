@@ -117,6 +117,13 @@ test("when location is refused, a neighbourhood can be chosen by hand", async ({
   await page.getByRole("button", { name: "Choose area" }).click()
   await page.getByRole("button", { name: "Kensington Market" }).click()
   await expect(page.getByRole("button", { name: /Discovering around Kensington Market/ }).first()).toBeVisible()
+
+  // Other cities: pick the city, then a neighbourhood in it.
+  await page.getByRole("button", { name: /Discovering around/ }).first().click()
+  await page.getByRole("group", { name: "Cities" }).getByRole("button", { name: "Vancouver" }).click()
+  await expect(page.getByText("Vancouver neighbourhoods")).toBeVisible()
+  await page.getByRole("button", { name: "Downtown", exact: true }).click()
+  await expect(page.getByRole("button", { name: /Discovering around Downtown Vancouver/ }).first()).toBeVisible()
   await cleanup(page, null)
   await ctx.close()
 })

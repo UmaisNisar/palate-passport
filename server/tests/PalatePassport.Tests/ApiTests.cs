@@ -314,6 +314,43 @@ public class ApiTests(ApiFactory api)
         Assert.Contains(res!.Items, i => i.Name == "Ikkousha Ramen Chicken");
     }
 
+    // ── Cities ─────────────────────────────────────────────────────────────
+
+    private sealed record MetroBody(string Id, string Name, string Province);
+    private sealed record AreaBody(string Id, string Name, string City, string Metro);
+    private sealed record PlaceBody(string Label, string? Detail, double Lat, double Lng);
+
+    [Fact]
+    public async Task Cities_across_Canada_are_offered_with_their_neighbourhoods()
+    {
+        var c = api.Browser();
+        var metros = await c.GetFromJsonAsync<List<MetroBody>>("/api/metros");
+        Assert.Equal("toronto", metros![0].Id);
+        Assert.Contains(metros, m => m.Id == "vancouver" && m.Province == "BC");
+        var areas = await c.GetFromJsonAsync<List<AreaBody>>("/api/areas");
+        // Every city has at least its centre to pick; Toronto's suburbs belong to Toronto.
+        Assert.All(metros, m => Assert.Contains(areas!, a => a.Metro == m.Id));
+        Assert.Equal("toronto", areas!.Single(a => a.Id == "markham").Metro);
+    }
+
+    [Fact]
+    public async Task A_first_visit_starts_in_the_nearest_city_from_a_rough_guess()
+    {
+        var c = api.Browser();
+        // Vercel's city-level position, when the request came through it.
+        var viaNetwork = new HttpRequestMessage(HttpMethod.Get, "/api/whereabouts");
+        viaNetwork.Headers.Add("x-vercel-ip-latitude", "49.26");
+        viaNetwork.Headers.Add("x-vercel-ip-longitude", "-123.11");
+        var near = await (await c.SendAsync(viaNetwork)).Content.ReadFromJsonAsync<PlaceBody>();
+        Assert.Equal("Downtown Vancouver", near!.Label);
+
+        // Otherwise the time zone, with French in the Eastern zone meaning Montréal.
+        Assert.Equal("Downtown Calgary", (await c.GetFromJsonAsync<PlaceBody>("/api/whereabouts?tz=America/Edmonton"))!.Label);
+        Assert.Equal("Downtown Montréal", (await c.GetFromJsonAsync<PlaceBody>("/api/whereabouts?tz=America/Toronto&lang=fr-CA"))!.Label);
+        Assert.Equal("Downtown Toronto", (await c.GetFromJsonAsync<PlaceBody>("/api/whereabouts?tz=America/Toronto&lang=en-CA"))!.Label);
+        Assert.Equal(HttpStatusCode.NoContent, (await c.GetAsync("/api/whereabouts?tz=Europe/Paris")).StatusCode);
+    }
+
     // ── Account deletion ───────────────────────────────────────────────────
 
     [Fact]

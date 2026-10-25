@@ -9,7 +9,7 @@ import { api } from "@/lib/api"
 import { useDebounced } from "@/lib/hooks"
 import { location, useLocationState } from "@/lib/location"
 import { useMe, useSavePreferences } from "@/lib/queries"
-import type { Area, Place } from "@/lib/types"
+import type { Area, Metro, Place } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const Ctx = createContext<{ open: () => void }>({ open: () => {} })
@@ -29,6 +29,24 @@ export function LocationProvider({ children }: { children: ReactNode }) {
 
 export function useAreas() {
   return useQuery({ queryKey: ["areas"], queryFn: () => api.get<Area[]>("/areas"), staleTime: Infinity })
+}
+
+export function useMetros() {
+  return useQuery({ queryKey: ["metros"], queryFn: () => api.get<Metro[]>("/metros"), staleTime: Infinity })
+}
+
+/** The covered city closest to a point (by rough distance, which is all a picker needs). */
+export function nearestMetro(metros: Metro[] | undefined, lat: number, lng: number) {
+  let best: Metro | undefined
+  let bestD = Infinity
+  for (const m of metros ?? []) {
+    const d = (m.lat - lat) ** 2 + ((m.lng - lng) * Math.cos((lat * Math.PI) / 180)) ** 2
+    if (d < bestD) {
+      best = m
+      bestD = d
+    }
+  }
+  return best
 }
 
 /** Explains location use, then asks the browser exactly once per tap. */
@@ -67,7 +85,12 @@ function LocationSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (o
   const { data: me } = useMe()
   const savePrefs = useSavePreferences()
   const { data: areas } = useAreas()
+  const { data: metros } = useMetros()
   const loc = useLocationState()
+  // Which city's neighbourhoods are showing: the one you're in, until you tap another.
+  const [city, setCity] = useState<string | null>(null)
+  const shown = city ?? nearestMetro(metros, loc.lat, loc.lng)?.id ?? "toronto"
+  const shownMetro = metros?.find((m) => m.id === shown)
   const [q, setQ] = useState("")
   const dq = useDebounced(q.trim(), 350)
   const results = useQuery({
@@ -82,6 +105,7 @@ function LocationSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (o
     if (open) {
       setQ("")
       setMakeHome(false)
+      setCity(null)
     }
   }, [open])
 
@@ -152,21 +176,45 @@ function LocationSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (o
         ))}
       </div>
 
-      <div className="label-mono mt-6 mb-3">Toronto neighbourhoods</div>
+      {metros && metros.length > 1 && (
+        <>
+          <div className="label-mono mt-6 mb-3">Cities</div>
+          <div className="scroll-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Cities">
+            {metros.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={m.id === shown}
+                onClick={() => setCity(m.id)}
+                className={cn(
+                  "h-9 shrink-0 rounded-full border px-3.5 text-[13.5px] transition-colors",
+                  m.id === shown ? "border-ink bg-ink text-paper" : "border-rule-strong text-ink-2 hover:border-ink/40 hover:text-ink",
+                )}
+              >
+                {m.name}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      <div className="label-mono mt-6 mb-3">{shownMetro?.name ?? "Toronto"} neighbourhoods</div>
       <div className="flex flex-wrap gap-2">
-        {areas?.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            onClick={() => choose({ label: a.name, detail: a.city, lat: a.lat, lng: a.lng })}
-            className={cn(
-              "h-9 rounded-full border px-3.5 text-[13.5px] transition-colors",
-              loc.label === a.name ? "border-ink bg-ink text-paper" : "border-rule-strong text-ink-2 hover:border-ink/40 hover:text-ink",
-            )}
-          >
-            {a.name}
-          </button>
-        ))}
+        {areas
+          ?.filter((a) => (a.metro ?? "toronto") === shown)
+          .map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              onClick={() => choose({ label: a.name === "Downtown" && a.city !== "Toronto" ? `Downtown ${a.city}` : a.name, detail: a.city, lat: a.lat, lng: a.lng })}
+              className={cn(
+                "h-9 rounded-full border px-3.5 text-[13.5px] transition-colors",
+                Math.abs(loc.lat - a.lat) < 1e-3 && Math.abs(loc.lng - a.lng) < 1e-3 ? "border-ink bg-ink text-paper" : "border-rule-strong text-ink-2 hover:border-ink/40 hover:text-ink",
+              )}
+            >
+              {a.name}
+            </button>
+          ))}
       </div>
       <p className="mt-6 text-[12px] text-ink-3">
         Place search by{" "}

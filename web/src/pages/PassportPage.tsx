@@ -160,7 +160,7 @@ function HolderPage({ me, passport, regions, traditions, entries }: { me: Me; pa
               <Field label="Passport no." value={passportNo(me.id)} mono />
               <Field label="Date of issue" value={formatInstant(me.createdAt)} />
               <Field label="First stamp" value={first ? formatDay(first.firstExperiencedOn) : "Awaiting"} />
-              <Field label="Home kitchen" value={me.preferences.homeLabel?.split(",")[0] ?? "Toronto"} />
+              <Field label="Home kitchen" value={me.preferences.homeLabel?.split(",")[0] ?? "Not set"} />
             </dl>
           </div>
         </div>

@@ -240,6 +240,16 @@ export interface Area {
   id: string
   name: string
   city: string
+  /** The city it belongs to for picking (Markham and Mississauga belong to Toronto). */
+  metro: string
+  lat: number
+  lng: number
+}
+
+export interface Metro {
+  id: string
+  name: string
+  province: string
   lat: number
   lng: number
 }

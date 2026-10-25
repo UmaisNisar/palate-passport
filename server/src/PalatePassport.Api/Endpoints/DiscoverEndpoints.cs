@@ -23,7 +23,14 @@ public static class DiscoverEndpoints
                 cat.All.Select(t => ToDto(t, cat)).ToList()));
         });
 
-        app.MapGet("/api/areas", () => Areas.All.Select(a => new AreaDto(a.Id, a.Name, a.City, a.Lat, a.Lng)));
+        app.MapGet("/api/areas", () => Areas.All.Select(a => new AreaDto(a.Id, a.Name, a.City, a.Metro, a.Lat, a.Lng)));
+        app.MapGet("/api/metros", () => Areas.Metros.Select(m => new MetroDto(m.Id, m.Name, m.Province, m.Lat, m.Lng)));
+
+        // A first-time visitor's starting city, before they share a location or pick one. Vercel adds
+        // the visitor's approximate (city-level) position to requests it forwards; failing that, the
+        // browser's time zone and language narrow it to a region. Nothing is stored or logged.
+        app.MapGet("/api/whereabouts", (HttpContext ctx, string? tz, string? lang) =>
+            Whereabouts.Guess(ctx.Request.Headers, tz, lang) is { } p ? Results.Ok(p) : Results.NoContent());
 
         app.MapGet("/api/geocode", async (string q, GeocodingService geo, CancellationToken ct) =>
             Results.Ok(await geo.SearchAsync(q, ct))).RequireRateLimiting("geo");

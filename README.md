@@ -4,7 +4,7 @@
 
 Live: **https://palate-passport-app.vercel.app**
 
-It grew out of the *Toronto Food Passport* page (kept in [`reference/`](reference/toronto-food-passport.html)). Its 47 hand-checked Toronto restaurants, their pork-free orders and halal notes are the editor's picks here.
+It grew out of the *Toronto Food Passport* page (kept in [`reference/`](reference/toronto-food-passport.html)). Its 47 hand-checked Toronto restaurants, their pork-free orders and halal notes were the first editor's picks; other Canadian cities add theirs city by city (see [Cities](#cities)).
 
 ## What it does
 
@@ -63,6 +63,21 @@ OpenStreetMap carries no restaurant photos. The imagery is the cuisine itself: t
 
 Cuisine is never inferred from a restaurant's name. If OSM only says "chinese", the place is Chinese, and the Sichuan page points you to Chinese places to check.
 
+
+### Cities
+
+Fifteen cities have presets and a background warm-up: Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Québec City, Hamilton, Kitchener-Waterloo, London, Halifax, Victoria, Saskatoon and Regina (`server/src/PalatePassport.Api/Seed/areas.json`). Anywhere else still works: places load on demand.
+
+A first visit starts in the nearest of them: a city-level guess from Vercel's network-location headers, or from the browser's time zone (French in the Eastern zone means Montréal). Nothing about it is stored, and any real choice replaces it.
+
+Editor's picks for a city come from a research prompt whose JSON answer is saved in `reference/picks/<city>.json`, then:
+
+```bash
+cd web && node scripts/import-picks.mjs ../reference/picks/vancouver.json
+```
+
+The importer matches each pick to its OpenStreetMap entry near the geocoded address (exact position, OSM id, and the hours, phone and website OSM lists), turns the city's neighbourhoods into presets, and reports anything it couldn't match. It never invents hours: a pick OSM doesn't know keeps its address position and shows "hours not listed".
+
 ## Architecture
 
 ```
@@ -79,7 +94,7 @@ server/   ASP.NET Core 10 minimal API · EF Core 10 + Npgsql (snake_case) · Pos
   - A stamp exists exactly while at least one visit of that tradition exists, and its date is the earliest visit.
 - **No silent overwrites:** visits and reviews carry Postgres `xmin` versions, so a stale edit from another device gets `409` and the latest version is reloaded.
 - **Sync:** queries refetch on focus and every 30 s while visible, and other tabs refresh instantly via `BroadcastChannel`. Stamps made offline queue in an outbox and replay idempotently when the browser comes back online.
-- **Places pipeline:** discovery never waits on Overpass. Missing or stale map cells (about 3 × 3 km, refreshed weekly) are queued to a background worker. It tries several Overpass mirrors one request at a time, and the client re-polls while a search reports `updating`. On boot, the Greater Toronto Area is pre-queued centre-first.
+- **Places pipeline:** discovery never waits on Overpass. Missing or stale map cells (about 3 × 3 km, refreshed weekly) are queued to a background worker. It tries several Overpass mirrors one request at a time, and the client re-polls while a search reports `updating`. Someone looking at a place goes ahead of the background warm-up, which on boot queues each city in `Seed/areas.json` centre-first (Toronto first).
 - **Ranking:** unstamped tradition (+30), editor's pick (+24), data quality, distance decay, budget fit, matching diet tags, open now, minus chains and places you've already visited. Then a diversity pass keeps one cuisine from crowding the top. The reasons are returned to the UI.
 - **Privacy:**
   - Device location is read once when you tap, never watched in the background, and rounded before it's sent.
@@ -107,7 +122,7 @@ dotnet run --project server/src/PalatePassport.Api --launch-profile http
 cd web && npm install && npm run dev
 ```
 
-On first start the API seeds the 90 traditions and 47 editor's picks, then starts importing OpenStreetMap places for the GTA in the background. Explore fills in over the first few minutes.
+On first start the API seeds the 90 traditions and 47 editor's picks, then starts importing OpenStreetMap places for the covered cities in the background (switched off in Development: `Osm:Warmup`). Explore fills in over the first few minutes.
 
 In development, password-reset emails are printed to the API console instead of being sent.
 

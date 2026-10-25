@@ -1,0 +1,788 @@
+{
+  "metros": [
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "province": "ON",
+      "lat": 43.6532,
+      "lng": -79.3832,
+      "warmBox": [
+        43.58,
+        -79.66,
+        43.86,
+        -79.18
+      ]
+    },
+    {
+      "id": "montreal",
+      "name": "Montréal",
+      "province": "QC",
+      "lat": 45.4956,
+      "lng": -73.5704,
+      "warmKm": 8
+    },
+    {
+      "id": "vancouver",
+      "name": "Vancouver",
+      "province": "BC",
+      "lat": 49.2825,
+      "lng": -123.1181,
+      "warmKm": 7
+    },
+    {
+      "id": "calgary",
+      "name": "Calgary",
+      "province": "AB",
+      "lat": 51.0474,
+      "lng": -114.0672,
+      "warmKm": 7
+    },
+    {
+      "id": "edmonton",
+      "name": "Edmonton",
+      "province": "AB",
+      "lat": 53.5413,
+      "lng": -113.5005,
+      "warmKm": 7
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa",
+      "province": "ON",
+      "lat": 45.4163,
+      "lng": -75.6943,
+      "warmKm": 6
+    },
+    {
+      "id": "winnipeg",
+      "name": "Winnipeg",
+      "province": "MB",
+      "lat": 49.8931,
+      "lng": -97.1428,
+      "warmKm": 6
+    },
+    {
+      "id": "quebec-city",
+      "name": "Québec City",
+      "province": "QC",
+      "lat": 46.8183,
+      "lng": -71.2144,
+      "warmKm": 5
+    },
+    {
+      "id": "hamilton",
+      "name": "Hamilton",
+      "province": "ON",
+      "lat": 43.2564,
+      "lng": -79.8688,
+      "warmKm": 5
+    },
+    {
+      "id": "kitchener-waterloo",
+      "name": "Kitchener-Waterloo",
+      "province": "ON",
+      "lat": 43.4519,
+      "lng": -80.4892,
+      "warmKm": 6
+    },
+    {
+      "id": "london-on",
+      "name": "London",
+      "province": "ON",
+      "lat": 42.9855,
+      "lng": -81.2396,
+      "warmKm": 5
+    },
+    {
+      "id": "halifax",
+      "name": "Halifax",
+      "province": "NS",
+      "lat": 44.6462,
+      "lng": -63.5725,
+      "warmKm": 5
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "province": "BC",
+      "lat": 48.4247,
+      "lng": -123.362,
+      "warmKm": 4
+    },
+    {
+      "id": "saskatoon",
+      "name": "Saskatoon",
+      "province": "SK",
+      "lat": 52.1302,
+      "lng": -106.6623,
+      "warmKm": 5
+    },
+    {
+      "id": "regina",
+      "name": "Regina",
+      "province": "SK",
+      "lat": 50.4497,
+      "lng": -104.6121,
+      "warmKm": 4
+    }
+  ],
+  "areas": [
+    {
+      "id": "downtown",
+      "name": "Downtown",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.651,
+      "lng": -79.381,
+      "radiusKm": 1.6
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.6529,
+      "lng": -79.398,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "kensington",
+      "name": "Kensington Market",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.6547,
+      "lng": -79.4005,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "koreatown",
+      "name": "Koreatown",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.664,
+      "lng": -79.4175,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "little-italy",
+      "name": "Little Italy",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.655,
+      "lng": -79.414,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "queen-west",
+      "name": "Queen West",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.6465,
+      "lng": -79.408,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "ossington",
+      "name": "Ossington",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.647,
+      "lng": -79.42,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "liberty-village",
+      "name": "Liberty Village",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.638,
+      "lng": -79.421,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "parkdale",
+      "name": "Parkdale",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.64,
+      "lng": -79.437,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "roncesvalles",
+      "name": "Roncesvalles",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.648,
+      "lng": -79.449,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "bloor-west",
+      "name": "Bloor West Village",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.65,
+      "lng": -79.479,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "junction",
+      "name": "The Junction",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.665,
+      "lng": -79.468,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "annex",
+      "name": "The Annex & Dupont",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.672,
+      "lng": -79.406,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "yorkville",
+      "name": "Yorkville",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.671,
+      "lng": -79.393,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "st-lawrence",
+      "name": "St. Lawrence",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.6487,
+      "lng": -79.3715,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "cabbagetown",
+      "name": "Cabbagetown",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.667,
+      "lng": -79.364,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "danforth",
+      "name": "Danforth & Greektown",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.678,
+      "lng": -79.35,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "leslieville",
+      "name": "Leslieville",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.662,
+      "lng": -79.333,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "gerrard-india-bazaar",
+      "name": "Gerrard India Bazaar",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.672,
+      "lng": -79.323,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "thorncliffe",
+      "name": "Thorncliffe Park",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.705,
+      "lng": -79.346,
+      "radiusKm": 1
+    },
+    {
+      "id": "north-york",
+      "name": "North York Centre",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.768,
+      "lng": -79.413,
+      "radiusKm": 2
+    },
+    {
+      "id": "scarborough",
+      "name": "Scarborough",
+      "city": "Toronto",
+      "metro": "toronto",
+      "lat": 43.785,
+      "lng": -79.278,
+      "radiusKm": 3
+    },
+    {
+      "id": "markham",
+      "name": "Markham",
+      "city": "Markham",
+      "metro": "toronto",
+      "lat": 43.825,
+      "lng": -79.305,
+      "radiusKm": 3
+    },
+    {
+      "id": "mississauga",
+      "name": "Mississauga City Centre",
+      "city": "Mississauga",
+      "metro": "toronto",
+      "lat": 43.593,
+      "lng": -79.642,
+      "radiusKm": 3
+    },
+    {
+      "id": "montreal-downtown",
+      "name": "Downtown",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.4956,
+      "lng": -73.5704,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "calgary-downtown",
+      "name": "Downtown",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.0474,
+      "lng": -114.0672,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "edmonton-downtown",
+      "name": "Downtown",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.5413,
+      "lng": -113.5005,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "ottawa-centretown",
+      "name": "Centretown",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.4163,
+      "lng": -75.6943,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "winnipeg-downtown",
+      "name": "Downtown",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.8931,
+      "lng": -97.1428,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "hamilton-downtown",
+      "name": "Downtown",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.2564,
+      "lng": -79.8688,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "kitchener-downtown",
+      "name": "Downtown Kitchener",
+      "city": "Kitchener",
+      "metro": "kitchener-waterloo",
+      "lat": 43.4519,
+      "lng": -80.4892,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "london-on-downtown",
+      "name": "Downtown",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.9855,
+      "lng": -81.2396,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "halifax-downtown",
+      "name": "Downtown",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.6462,
+      "lng": -63.5725,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "saskatoon-downtown",
+      "name": "Downtown",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.1302,
+      "lng": -106.6623,
+      "radiusKm": 1
+    },
+    {
+      "id": "regina-downtown",
+      "name": "Downtown",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.4497,
+      "lng": -104.6121,
+      "radiusKm": 1
+    },
+    {
+      "id": "vancouver-downtown",
+      "name": "Downtown",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.282493,
+      "lng": -123.118136,
+      "radiusKm": 1.9
+    },
+    {
+      "id": "vancouver-gastown",
+      "name": "Gastown",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.283657,
+      "lng": -123.106236,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "vancouver-chinatown",
+      "name": "Chinatown",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.280367,
+      "lng": -123.101054,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "vancouver-railtown",
+      "name": "Railtown",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.283739,
+      "lng": -123.097805,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "vancouver-yaletown",
+      "name": "Yaletown",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.276322,
+      "lng": -123.120956,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "vancouver-kitsilano",
+      "name": "Kitsilano",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.26941,
+      "lng": -123.155267,
+      "radiusKm": 2.1
+    },
+    {
+      "id": "vancouver-fairview",
+      "name": "Fairview",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.264113,
+      "lng": -123.126835,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "vancouver-mount-pleasant",
+      "name": "Mount Pleasant",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.264417,
+      "lng": -123.100886,
+      "radiusKm": 1.7
+    },
+    {
+      "id": "vancouver-main-street",
+      "name": "Main Street",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.25453,
+      "lng": -123.101015,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "vancouver-olympic-village",
+      "name": "Olympic Village",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.270939,
+      "lng": -123.106377,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "vancouver-cambie-village",
+      "name": "Cambie Village",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.255414,
+      "lng": -123.115138,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "vancouver-fraserhood",
+      "name": "Fraserhood",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.252852,
+      "lng": -123.090104,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "vancouver-commercial-drive",
+      "name": "Commercial Drive",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.277124,
+      "lng": -123.070496,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "vancouver-hastings-sunrise",
+      "name": "Hastings-Sunrise",
+      "city": "Vancouver",
+      "metro": "vancouver",
+      "lat": 49.277594,
+      "lng": -123.04392,
+      "radiusKm": 2.2
+    },
+    {
+      "id": "quebec-city-vieux-quebec",
+      "name": "Vieux-Québec",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.8183,
+      "lng": -71.2144,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "quebec-city-vieux-port",
+      "name": "Vieux-Port",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.816898,
+      "lng": -71.210096,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "quebec-city-saint-roch",
+      "name": "Saint-Roch",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.815423,
+      "lng": -71.226636,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "quebec-city-saint-jean-baptiste",
+      "name": "Saint-Jean-Baptiste",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.809694,
+      "lng": -71.222992,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "quebec-city-saint-sauveur",
+      "name": "Saint-Sauveur",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.809108,
+      "lng": -71.241013,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "quebec-city-limoilou",
+      "name": "Limoilou",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.826273,
+      "lng": -71.233149,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "quebec-city-montcalm",
+      "name": "Montcalm",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.801794,
+      "lng": -71.232515,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "quebec-city-saint-sacrement",
+      "name": "Saint-Sacrement",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.794396,
+      "lng": -71.255068,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "quebec-city-sillery",
+      "name": "Sillery",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.779778,
+      "lng": -71.250165,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "quebec-city-sainte-foy",
+      "name": "Sainte-Foy",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.774327,
+      "lng": -71.299444,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "quebec-city-charlesbourg",
+      "name": "Charlesbourg",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.89565,
+      "lng": -71.290829,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "quebec-city-beauport",
+      "name": "Beauport",
+      "city": "Québec City",
+      "metro": "quebec-city",
+      "lat": 46.898349,
+      "lng": -71.206289,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "victoria-downtown",
+      "name": "Downtown",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.4247,
+      "lng": -123.361991,
+      "radiusKm": 1
+    },
+    {
+      "id": "victoria-old-town",
+      "name": "Old Town",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.429354,
+      "lng": -123.371073,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "victoria-chinatown",
+      "name": "Chinatown",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.429377,
+      "lng": -123.367073,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "victoria-fernwood",
+      "name": "Fernwood",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.429291,
+      "lng": -123.344657,
+      "radiusKm": 1.1
+    },
+    {
+      "id": "victoria-cook-street-village",
+      "name": "Cook Street Village",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.414562,
+      "lng": -123.356372,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "victoria-james-bay",
+      "name": "James Bay",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.415367,
+      "lng": -123.376563,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "victoria-fairfield",
+      "name": "Fairfield",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.413099,
+      "lng": -123.350692,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "victoria-oak-bay",
+      "name": "Oak Bay",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.437659,
+      "lng": -123.307679,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "victoria-quadra-village",
+      "name": "Quadra Village",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.438354,
+      "lng": -123.358826,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "victoria-jubilee",
+      "name": "Jubilee",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.432709,
+      "lng": -123.327921,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "victoria-esquimalt",
+      "name": "Esquimalt",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.429995,
+      "lng": -123.41359,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "victoria-royal-oak",
+      "name": "Royal Oak",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.491859,
+      "lng": -123.387866,
+      "radiusKm": 0.8
+    }
+  ]
+}

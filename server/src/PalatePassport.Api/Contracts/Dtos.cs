@@ -106,4 +106,5 @@ public sealed record HomeDto(
     string? Greeting, FeaturedTradition? Featured, RestaurantCardDto? NextUp, List<RestaurantCardDto> Nearby,
     List<RestaurantCardDto> SavedToTry, List<VisitDto> RecentVisits, Coverage Coverage);
 
-public sealed record AreaDto(string Id, string Name, string City, double Lat, double Lng);
+public sealed record AreaDto(string Id, string Name, string City, string Metro, double Lat, double Lng);
+public sealed record MetroDto(string Id, string Name, string Province, double Lat, double Lng);
