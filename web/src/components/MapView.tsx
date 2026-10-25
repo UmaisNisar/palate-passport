@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react"
 import * as maplibregl from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url"
+import { distance, price } from "@/lib/format"
 import { useMediaQuery } from "@/lib/hooks"
 import type { RestaurantCard } from "@/lib/types"
 
@@ -33,6 +34,32 @@ function tint(map: maplibregl.Map) {
   }
 }
 
+/** The card that appears when you hover (or tab to) a pin: the essentials, built as DOM so names are never parsed as HTML. */
+function hoverCard(c: RestaurantCard) {
+  const el = (tag: string, cls: string, text?: string) => {
+    const n = document.createElement(tag)
+    n.className = cls
+    if (text) n.textContent = text
+    return n
+  }
+  const root = el("div", "pp-pop")
+  const top = el("div", "pp-pop-eyebrow", [c.cuisines.map((x) => x.name).slice(0, 2).join(" · "), c.source === "curated" ? "Editor's pick" : null].filter(Boolean).join("  ·  "))
+  top.style.color = `var(--r-${c.cuisines[0]?.region ?? "europe"})`
+  root.append(top, el("div", "pp-pop-name", c.name))
+  const meta = [c.neighbourhood, distance(c.distanceKm), price(c.price)].filter(Boolean).join(" · ")
+  if (meta) root.append(el("div", "pp-pop-meta", meta))
+  const status = el("div", "pp-pop-status")
+  const open = el("span", "pp-pop-hours", c.openState === "unknown" ? "Hours not listed" : `${c.openState === "open" ? "Open" : "Closed"}${c.openDetail ? ` · ${c.openDetail}` : ""}`)
+  open.dataset.state = c.openState
+  status.append(open)
+  if (c.community) status.append(el("span", "pp-pop-rating", `★ ${c.community.average} (${c.community.count})`))
+  root.append(status)
+  if (c.editorialOrder) root.append(el("div", "pp-pop-order", `Order: ${c.editorialOrder}`))
+  const flags = [c.stampedSlugs.length ? "Stamped" : "A new stamp", c.saved ? "Saved" : null, c.visitCount ? `Visited ${c.visitCount}×` : null].filter(Boolean).join(" · ")
+  root.append(el("div", "pp-pop-flags", flags))
+  return root
+}
+
 export interface MapViewProps {
   items: RestaurantCard[]
   center: { lat: number; lng: number }
@@ -49,6 +76,9 @@ export function MapView({ items, center, activeId, onSelect, className }: MapVie
   const dark = useMediaQuery("(prefers-color-scheme: dark)")
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
+  const cards = useRef(new Map<string, RestaurantCard>())
+  const popup = useRef<maplibregl.Popup | null>(null)
+  const canHover = useMediaQuery("(hover: hover)")
 
   useEffect(() => {
     if (!el.current) return
@@ -100,6 +130,7 @@ export function MapView({ items, center, activeId, onSelect, className }: MapVie
     const seen = new Set<string>()
     for (const c of items) {
       seen.add(c.id)
+      cards.current.set(c.id, c)
       if (markers.current.has(c.id)) continue
       const node = document.createElement("button")
       node.type = "button"
@@ -113,12 +144,32 @@ export function MapView({ items, center, activeId, onSelect, className }: MapVie
         onSelectRef.current?.(c.id)
       })
       const marker = new maplibregl.Marker({ element: node }).setLngLat([c.lng, c.lat]).addTo(m)
+      const show = () => {
+        const card = cards.current.get(c.id)
+        if (!card || !map.current) return
+        popup.current?.remove()
+        popup.current = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 16, maxWidth: "280px", className: "pp-popup" })
+          .setLngLat(marker.getLngLat())
+          .setDOMContent(hoverCard(card))
+          .addTo(map.current)
+      }
+      const hide = () => {
+        popup.current?.remove()
+        popup.current = null
+      }
+      if (canHover) {
+        node.addEventListener("mouseenter", show)
+        node.addEventListener("mouseleave", hide)
+      }
+      node.addEventListener("focus", show)
+      node.addEventListener("blur", hide)
       markers.current.set(c.id, { marker, node })
     }
     for (const [id, { marker }] of markers.current) {
       if (!seen.has(id)) {
         marker.remove()
         markers.current.delete(id)
+        cards.current.delete(id)
       }
     }
     if (items.length > 0) {
@@ -127,6 +178,7 @@ export function MapView({ items, center, activeId, onSelect, className }: MapVie
       for (const c of items.slice(0, 40)) b.extend([c.lng, c.lat])
       m.fitBounds(b, { padding: 56, maxZoom: 15.2, duration: 600 })
     } else m.easeTo({ center: [center.lng, center.lat], zoom: 13.4, duration: 600 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, center.lat, center.lng])
 
   useEffect(() => {
