@@ -35,6 +35,15 @@ async function stampCuisine(page: Page, cuisine: string, review?: { stars: numbe
   }
 }
 
+/** Deletes the signed-in passport so runs against production leave nothing behind. */
+async function cleanup(page: Page, password: string | null = PASSWORD) {
+  const status = await page.evaluate(async (pw) => {
+    const r = await fetch("/api/me", { method: "DELETE", headers: { "Content-Type": "application/json", "X-Requested-With": "palate" }, body: JSON.stringify({ confirm: "DELETE", password: pw }) })
+    return r.status
+  }, password)
+  expect(status).toBe(204)
+}
+
 async function device(browser: Browser, mobile = false) {
   const ctx = await browser.newContext(mobile ? iPhone : { viewport: { width: 1440, height: 900 } })
   return { ctx, page: await ctx.newPage() }
@@ -68,6 +77,7 @@ test("a passport stamped on the laptop is on the phone, and edits on the phone r
   await laptop.page.goto("/journal")
   await expect(laptop.page.getByText("Even better the second time I thought about it.")).toBeVisible()
 
+  await cleanup(laptop.page)
   await laptop.ctx.close()
   await phone.ctx.close()
 })
@@ -80,6 +90,7 @@ test("undo takes an accidental stamp back off the passport", async ({ browser })
   await expect(page.getByText("Stamp undone")).toBeVisible()
   await page.goto("/passport")
   await expect(page.getByRole("link", { name: "Peruvian, not yet stamped" })).toBeVisible()
+  await cleanup(page)
   await ctx.close()
 })
 
@@ -94,6 +105,7 @@ test("when location is refused, a neighbourhood can be chosen by hand", async ({
   await page.getByRole("button", { name: "Choose area" }).click()
   await page.getByRole("button", { name: "Kensington Market" }).click()
   await expect(page.getByRole("button", { name: /Discovering around Kensington Market/ }).first()).toBeVisible()
+  await cleanup(page, null)
   await ctx.close()
 })
 
@@ -112,5 +124,6 @@ test("a guest's stamps come along when they create an account", async ({ browser
   await page.goto("/passport")
   await expect(page.getByRole("link", { name: /Ethiopian, stamped/ })).toBeVisible()
   await expect(page.getByText("Guest passport.")).toHaveCount(0)
+  await cleanup(page)
   await ctx.close()
 })
