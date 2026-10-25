@@ -68,7 +68,7 @@ Cuisine is never inferred from a restaurant's name. If OSM only says "chinese", 
 
 Fifteen cities have presets and a background warm-up: Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Québec City, Hamilton, Kitchener-Waterloo, London, Halifax, Victoria, Saskatoon and Regina (`server/src/PalatePassport.Api/Seed/areas.json`). Anywhere else still works: places load on demand.
 
-A first visit starts in the nearest of them: a city-level guess from Vercel's network-location headers, or from the browser's time zone (French in the Eastern zone means Montréal). Nothing about it is stored, and any real choice replaces it.
+A first visit starts in the nearest of them: a city-level guess from Vercel's network-location headers (passed to the API by `web/middleware.js`, since Vercel drops them on the `/api` rewrite), or from the browser's time zone (French in the Eastern zone means Montréal). Nothing about it is stored, and any real choice replaces it.
 
 Editor's picks for a city come from a research prompt whose JSON answer is saved in `reference/picks/<city>.json`, then:
 
