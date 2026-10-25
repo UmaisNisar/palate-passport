@@ -17,6 +17,39 @@ It grew out of the *Toronto Food Passport* page (kept in [`reference/`](referenc
 - **Accounts:** email and password, optional Google sign-in, password reset (when SMTP is configured), and guest passports. A guest can upgrade in place, or sign in and have their guest passport merged in.
 - **Settings:** discovery radius, home area, budget, dietary preferences (halal, no pork, vegetarian, vegan, gluten-free), day/night/auto theme, default review visibility, device-location use, JSON data export, sign out (here or everywhere), and account deletion.
 
+## On a phone
+
+Phones and tablets (under 1024 px) get their own screens rather than a squeezed desktop. They share the same queries, mutations and account data, so a stamp made on a phone is on the laptop and an edit on the laptop is on the phone. The code is in [`web/src/mobile`](web/src/mobile).
+
+- **Navigation:** a passport-cover tab bar (Discover · Explore · Passport · Journal · Profile). It moves aside on restaurant and cuisine pages, which have their own slim action bar, and while the keyboard is open.
+- **Discover:** an editorial column with a greeting and location, tonight's cuisine photographed edge to edge, your journey strip, a peeking rail of nearby places, and your next stamp with the reasons for it.
+- **Explore:** one search field (restaurants, cuisines, dishes, countries), a rail of cuisines, quick toggles, a filter sheet whose changes apply together, and list and map as separate full views that keep their filters in the URL.
+- **Passport:** the cover with your totals, then one swipeable visa page per region.
+- **Stamping:** a full-screen passport page. Press and hold to stamp, so a brush of the thumb never stamps; keyboard and screen readers activate it directly. The stamp lands, progress ticks over, and you can undo.
+- **Reviews:** five short steps (rate, what you tried, how it was, the memory, privacy). Only the stars are required, and Save is one tap away once you've rated. Drafts stay on the device until saved.
+- **Journal:** a month-by-month timeline. Entries with photos open into pictures, and each entry opens full screen for editing.
+- **Feel:** safe areas, 44 px touch targets, press states, keyboard-aware layers sized to the visible viewport, scroll positions restored on Back, haptics where supported, and reduced-motion respected.
+
+### Photographs
+
+OpenStreetMap carries no restaurant photos. The imagery is the cuisine itself: the lead photographs of each cuisine's and its classic dishes' Wikipedia articles, which are freely licensed files on Wikimedia Commons.
+- They're resolved at build time by [`web/scripts/cuisine-photos.mjs`](web/scripts/cuisine-photos.mjs), checked by eye, and kept in `src/data/cuisine-photos.json`. Rejected files are listed in `cuisine-photos.reject.json`.
+- They are always credited (author and licence) and captioned as illustrating the cuisine, never a particular restaurant.
+- Your own visit photos (private to you) take their place on restaurants you've been to.
+- Cuisines without a suitable photo get a printed plate with the stamp's motif instead.
+
+## Installable app
+
+- **Manifest:** `web/public/manifest.webmanifest`, with maskable and Apple icons, shortcuts, and screenshots taken from the real UI (`scripts/store-shots.mjs`).
+- **Service worker:** generated per build by a Vite plugin from [`web/sw/sw.js`](web/sw/sw.js). Each deploy installs a new worker and clears the last one's files.
+  - The app shell and code are cached, so the app opens offline.
+  - Passports, journals and photos are never cached.
+  - Stamps made offline queue and replay as before.
+- **Install prompt:** asked once, politely, on Discover after a first stamp or on a return visit.
+  - Chrome and Android install in one tap. iPhone gets Share → Add to Home Screen steps (including Safari 26's ••• menu).
+  - "Not now" lasts two weeks. Profile always has the same option.
+  - Guests on iOS aren't asked, because a Home Screen app there has its own storage and their guest passport wouldn't come along.
+
 ## How data stays honest
 
 | Data | Source | Notes |
@@ -81,10 +114,11 @@ In development, password-reset emails are printed to the API console instead of 
 ## Tests
 
 ```bash
-# Backend: 41 tests (integration against real Postgres + unit). Uses TEST_DATABASE_URL, or Testcontainers if Docker is running.
+# Backend: 42 tests (integration against real Postgres + unit). Uses TEST_DATABASE_URL, or Testcontainers if Docker is running.
 TEST_DATABASE_URL="postgresql://…disposable db…" dotnet test server/PalatePassport.slnx
 
-# Frontend unit tests (Vitest): outbox idempotency, review privacy default, stamp rendering, formatting
+# Frontend unit tests (Vitest): outbox idempotency, review privacy default, stamp rendering, formatting,
+# install detection and timing, photo selection, hold-to-stamp, review drafts surviving a reload
 cd web && npm test
 
 # End-to-end (Playwright, bundled headless Chromium). Starts the API and web if they aren't running.
@@ -111,6 +145,8 @@ The e2e suite drives the real UI:
 - undo
 - a refused location falling back to a manual neighbourhood
 - a guest's stamps carrying over into a new account
+- on a phone: the tab bar, a denied location, the keyboard hiding the tabs, hold-to-stamp, the stepped review, map and list keeping filters, the filter sheet, and no sideways scrolling
+- the install card's timing on a phone; against a production build, Chrome's installability check, the service worker, and opening offline
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the backend tests against a Postgres service container, plus the web typecheck, unit tests and build, and a Docker build.
 

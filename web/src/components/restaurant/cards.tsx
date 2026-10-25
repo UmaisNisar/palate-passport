@@ -113,7 +113,7 @@ export function RestaurantPostcard({ card, index = 0 }: { card: RestaurantCard; 
   const ink = regionInk(tag?.region ?? "europe")
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index, 6) * 0.04, duration: 0.4 }}>
-      <div className="lift surface group relative flex h-[244px] w-[232px] shrink-0 flex-col overflow-hidden sm:w-[248px]">
+      <div className="lift surface group relative flex h-[244px] w-[232px] shrink-0 flex-col overflow-hidden sm:w-[248px] xl:w-auto">
         <div className="relative h-[92px] overflow-hidden" style={{ background: `color-mix(in srgb, ${ink} 13%, var(--ivory))` }}>
           <div className="guilloche absolute inset-0 opacity-70" />
           <Motif name={t?.motif ?? "bowl"} className="absolute -right-3 -bottom-5 size-[108px] opacity-[0.22] transition-transform duration-500 group-hover:-rotate-6" />

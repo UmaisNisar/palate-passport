@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { lazy, useEffect, useState, type ReactNode } from "react"
 import { Link, useNavigate } from "react-router"
 import { Download, LogOut, Monitor, Moon, Sun } from "lucide-react"
 import { toast } from "sonner"
 import { Dots } from "@/components/bits"
+import { InstallSection } from "@/components/InstallPrompt"
 import { useLocationPicker } from "@/components/LocationPicker"
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
@@ -10,6 +11,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { api, ApiError } from "@/lib/api"
 import { formatInstant } from "@/lib/format"
+import { useIsDesktop } from "@/lib/hooks"
 import { location, useLocationState } from "@/lib/location"
 import { keys, queryClient, signedOut, useMe, useSavePreferences } from "@/lib/queries"
 import type { Diet, Me, Preferences } from "@/lib/types"
@@ -23,7 +25,13 @@ const DIETS: [Diet, string, string][] = [
   ["gluten-free", "Gluten-free", "Prefer places listing gluten-free options"],
 ]
 
+const MobileProfile = lazy(() => import("@/mobile/MobileProfile").then((m) => ({ default: m.MobileProfile })))
+
 export function SettingsPage() {
+  return useIsDesktop() ? <DesktopSettings /> : <MobileProfile />
+}
+
+function DesktopSettings() {
   const { data: me } = useMe()
   if (!me) return null
   return (
@@ -34,6 +42,7 @@ export function SettingsPage() {
         {me.isGuest ? <GuestUpgrade /> : <Account me={me} />}
         <Discovery me={me} />
         <Appearance me={me} />
+        <InstallSection />
         <Privacy me={me} />
         <Data me={me} />
       </div>
@@ -53,7 +62,7 @@ function Section({ title, description, children }: { title: string; description?
 
 function Row({ label, hint, children, stack }: { label: ReactNode; hint?: ReactNode; children?: ReactNode; stack?: boolean }) {
   return (
-    <div className={cn("px-5 py-4", stack ? "space-y-3" : "flex items-center justify-between gap-4")}>
+    <div className={cn("px-5 py-4", stack ? "space-y-3" : "flex flex-wrap items-center justify-between gap-x-4 gap-y-3")}>
       <div className="min-w-0">
         <div className="text-[14.5px] font-medium">{label}</div>
         {hint && <div className="mt-0.5 text-[13px] text-ink-3">{hint}</div>}
@@ -73,7 +82,7 @@ function usePrefs(me: Me) {
   return { prefs: me.preferences, update, saving: save.isPending }
 }
 
-function GuestUpgrade() {
+export function GuestUpgrade() {
   return (
     <section className="rounded-xl border border-rule border-l-2 border-l-gold bg-ivory p-6">
       <h2 className="display-md">Keep your passport safe</h2>
@@ -93,7 +102,7 @@ function GuestUpgrade() {
   )
 }
 
-function Account({ me }: { me: Me }) {
+export function Account({ me }: { me: Me }) {
   const [name, setName] = useState(me.displayName)
   const [busy, setBusy] = useState(false)
   const [pw, setPw] = useState({ current: "", next: "" })
@@ -162,7 +171,7 @@ function Account({ me }: { me: Me }) {
   )
 }
 
-function Discovery({ me }: { me: Me }) {
+export function Discovery({ me }: { me: Me }) {
   const { prefs, update } = usePrefs(me)
   const [radius, setRadius] = useState(prefs.radiusKm)
   const loc = useLocationState()
@@ -219,7 +228,7 @@ function Discovery({ me }: { me: Me }) {
   )
 }
 
-function Appearance({ me }: { me: Me }) {
+export function Appearance({ me }: { me: Me }) {
   const { prefs, update } = usePrefs(me)
   return (
     <Section title="Appearance">
@@ -242,7 +251,7 @@ function Appearance({ me }: { me: Me }) {
   )
 }
 
-function Privacy({ me }: { me: Me }) {
+export function Privacy({ me }: { me: Me }) {
   const { prefs, update } = usePrefs(me)
   return (
     <Section title="Privacy" description="Your journal is private unless you choose otherwise, review by review.">
@@ -275,7 +284,7 @@ function Privacy({ me }: { me: Me }) {
   )
 }
 
-function Data({ me }: { me: Me }) {
+export function Data({ me }: { me: Me }) {
   const navigate = useNavigate()
   const [del, setDel] = useState(false)
   const [confirm, setConfirm] = useState("")

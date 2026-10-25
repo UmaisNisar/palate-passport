@@ -276,6 +276,9 @@
     border: 1px solid var(--rule);
     border-radius: var(--radius-lg);
   }
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
   .lift {
     transition: transform 0.35s var(--ease-ink), box-shadow 0.35s var(--ease-ink), border-color 0.25s;
   }
@@ -299,6 +302,30 @@
   .thin-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--rule-strong) transparent;
+  }
+  /* Touch: a quick, physical press instead of hover effects */
+  .press {
+    -webkit-touch-callout: none;
+    transition: transform 0.18s var(--ease-ink), opacity 0.18s;
+  }
+  .press:active {
+    transform: scale(0.975);
+  }
+  /* Legibility scrim for type set over photographs */
+  .scrim-b {
+    background: linear-gradient(to top, rgb(9 13 22 / 0.86) 0%, rgb(9 13 22 / 0.5) 34%, rgb(9 13 22 / 0) 66%);
+  }
+  .scrim-t {
+    background: linear-gradient(to bottom, rgb(9 13 22 / 0.42), rgb(9 13 22 / 0) 30%);
+  }
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.5em;
+    line-height: 0.82;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
   }
   .link-ink {
     text-decoration: underline;

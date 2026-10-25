@@ -1,14 +1,32 @@
 {
+  "id": "/",
   "name": "Palate Passport",
   "short_name": "Palate",
-  "description": "Discover the world's cuisines near you and collect a stamp for each one.",
+  "description": "Discover the world's cuisines near you, stamp your culinary passport, and keep a private food journal.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f3ede1",
-  "theme_color": "#15233c",
+  "theme_color": "#f3ede1",
+  "categories": ["food", "travel", "lifestyle"],
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Explore restaurants", "short_name": "Explore", "url": "/explore", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Open your passport", "short_name": "Passport", "url": "/passport", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Food journal", "short_name": "Journal", "url": "/journal", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/phone-discover.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "A cuisine worth crossing town for, chosen for you" },
+    { "src": "/screenshots/phone-passport.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "A stamp for every cuisine you try" },
+    { "src": "/screenshots/phone-explore.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Search places, cuisines and dishes near you" },
+    { "src": "/screenshots/desktop-discover.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "Palate Passport on a laptop" }
   ]
 }

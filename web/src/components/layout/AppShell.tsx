@@ -1,16 +1,19 @@
 import { useEffect } from "react"
 import { NavLink, Outlet, useLocation as useRoute } from "react-router"
 import { AnimatePresence, motion } from "motion/react"
-import { BookOpen, ChevronDown, CloudOff, Compass, Map, MapPin, NotebookPen, RefreshCw, UserRound } from "lucide-react"
+import { BookOpen, ChevronDown, CloudOff, Compass, Map, MapPin, NotebookPen, RefreshCw } from "lucide-react"
 import { toast } from "sonner"
 import { Link } from "react-router"
 import { useLocationPicker } from "@/components/LocationPicker"
-import { useOnline } from "@/lib/hooks"
+import { useUnreachable } from "@/lib/api"
+import { useIsDesktop, useOnline } from "@/lib/hooks"
 import { useLocationState } from "@/lib/location"
 import { outbox, useOutbox } from "@/lib/outbox"
 import { queryClient, useMe, usePassport } from "@/lib/queries"
 import { plural } from "@/lib/format"
+import { useScrollMemory } from "@/lib/scroll"
 import { useSlowRequests } from "@/lib/slow"
+import { MobileShell } from "@/mobile/MobileShell"
 import { cn } from "@/lib/utils"
 import { RegionProgress } from "./RegionProgress"
 import { Wordmark } from "./Brand"
@@ -22,25 +25,26 @@ const NAV = [
   { to: "/journal", label: "Journal", icon: NotebookPen },
 ]
 
+/** Phones and tablets get their own shell and screens; wide screens keep the sidebar workspace. */
 export function AppShell() {
+  return useIsDesktop() ? <DesktopShell /> : <MobileShell />
+}
+
+function DesktopShell() {
   const route = useRoute()
-  useEffect(() => {
-    window.scrollTo({ top: 0 })
-  }, [route.pathname])
+  useScrollMemory()
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[268px_1fr]">
+    <div className="grid min-h-dvh grid-cols-[268px_1fr]">
       <Sidebar />
       <div className="min-w-0">
-        <MobileHeader />
         <GuestBanner />
         <SyncBar />
         {/* Explore's map column is sticky to the viewport; padding below it would push the map up at the end of the list. */}
-        <main className={cn("pb-28", route.pathname === "/explore" ? "lg:pb-0" : "lg:pb-16")}>
+        <main className={route.pathname === "/explore" ? undefined : "pb-16"}>
           <Outlet />
         </main>
       </div>
-      <BottomNav />
       <WakingPill />
     </div>
   )
@@ -70,7 +74,7 @@ function Sidebar() {
   const { data: me } = useMe()
   const { data: passport } = usePassport(!!me)
   return (
-    <aside className="sticky top-0 hidden h-dvh flex-col bg-cover text-cover-ink lg:flex">
+    <aside className="sticky top-0 flex h-dvh flex-col bg-cover text-cover-ink">
       <div className="guilloche pointer-events-none absolute inset-0 opacity-40" aria-hidden />
       <div className="relative flex h-full flex-col px-5 py-7">
         <Link to="/" className="mb-9 px-2" aria-label="Palate Passport home">
@@ -136,48 +140,7 @@ function Sidebar() {
   )
 }
 
-function MobileHeader() {
-  return (
-    <header className="sticky top-0 z-30 border-b border-rule/70 bg-paper/88 backdrop-blur-md lg:hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-      <div className="flex h-14 items-center justify-between gap-3 px-4">
-        <Link to="/" aria-label="Palate Passport home" className="shrink-0">
-          <Wordmark compact />
-        </Link>
-        <div className="min-w-0">
-          <LocationChip />
-        </div>
-      </div>
-    </header>
-  )
-}
-
-function BottomNav() {
-  const items = [...NAV, { to: "/settings", label: "Profile", icon: UserRound, end: false }]
-  return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper/92 backdrop-blur-md lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="mx-auto grid h-16 max-w-lg grid-cols-5">
-        {items.map((n) => (
-          <NavLink
-            key={n.to}
-            to={n.to}
-            end={n.end}
-            className={({ isActive }) => cn("relative flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors", isActive ? "text-ink" : "text-ink-3")}
-          >
-            {({ isActive }) => (
-              <>
-                {isActive && <motion.span layoutId="tab-mark" className="absolute top-0 h-[2px] w-8 rounded-full bg-terracotta" transition={{ type: "spring", stiffness: 500, damping: 35 }} />}
-                <n.icon className="size-[21px]" strokeWidth={isActive ? 1.9 : 1.5} />
-                {n.label}
-              </>
-            )}
-          </NavLink>
-        ))}
-      </div>
-    </nav>
-  )
-}
-
-function GuestBanner() {
+export function GuestBanner() {
   const { data: me } = useMe()
   if (!me?.isGuest) return null
   return (
@@ -192,9 +155,10 @@ function GuestBanner() {
 }
 
 /** Shows queued offline stamps and sends them as soon as the connection returns. */
-function SyncBar() {
+export function SyncBar() {
   const { data: me } = useMe()
-  const online = useOnline()
+  const unreachable = useUnreachable()
+  const online = useOnline() && !unreachable
   const pending = useOutbox(me?.id)
   const failed = pending.filter((p) => p.error)
 
@@ -214,7 +178,7 @@ function SyncBar() {
   return (
     <div className="flex items-center gap-2 border-b border-rule bg-paper-2 px-4 py-2 text-[13px] text-ink-2 lg:px-10" role="status">
       {online ? <RefreshCw className="size-3.5 animate-spin" /> : <CloudOff className="size-3.5" />}
-      {!online && pending.length === 0 && "You're offline. Browsing what's already loaded."}
+      {!online && pending.length === 0 && "You're offline — browsing what's already loaded."}
       {!online && pending.length > 0 && `${pending.length} stamp${pending.length > 1 ? "s" : ""} saved on this device — will sync when you're back online.`}
       {online && pending.length > 0 && failed.length === 0 && "Syncing your offline stamps…"}
       {failed.length > 0 && (
@@ -229,7 +193,7 @@ function SyncBar() {
   )
 }
 
-function WakingPill() {
+export function WakingPill() {
   const slow = useSlowRequests()
   return (
     <AnimatePresence>

@@ -29,7 +29,8 @@ export function useApplyTheme(pref: ThemePref | undefined) {
   const dark = effective === "dark" || (effective === "system" && systemDark)
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#090e18" : "#15233c")
+    // The browser bar (and an installed app's status bar) takes the page's paper colour.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e1522" : "#f3ede1")
     if (pref) rememberTheme(pref)
   }, [dark, pref])
   return dark

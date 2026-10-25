@@ -1,0 +1,48 @@
+// Drives the phone flows end to end as a guest and screenshots each step.
+//   node scripts/mobile-flow.mjs <outDir> <baseUrl> [light|dark]
+import { chromium, devices } from "@playwright/test"
+const [OUT, BASE, scheme = "light"] = process.argv.slice(2)
+const b = await chromium.launch()
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: scheme, reducedMotion: process.env.REDUCED ? "reduce" : "no-preference", userAgent: devices["iPhone 13"].userAgent })
+const p = await ctx.newPage()
+p.on("pageerror", (e) => console.log("pageerror", e.message))
+const shot = async (n, full = false) => { await p.waitForTimeout(700); await p.screenshot({ path: `${OUT}/f-${scheme}-${n}.png`, fullPage: full }); console.log("shot", n) }
+try {
+  await p.goto(BASE + "/welcome"); await p.getByText("Look around as a guest").click(); await p.waitForURL(BASE + "/"); await p.waitForTimeout(1200)
+  await p.goto(BASE + "/explore?cuisine=japanese&picks=1"); await p.waitForTimeout(2500)
+  await p.locator('ul[aria-label="Restaurants"] a').first().click(); await p.waitForURL(/\/r\//); await p.waitForTimeout(2000)
+  await shot("restaurant")
+  await shot("restaurant-full", true)
+  await p.getByRole("button", { name: /I ate here|Log another visit/ }).click(); await p.waitForTimeout(800)
+  await shot("stamp-confirm")
+  const hold = p.getByRole("button", { name: /Press and hold to stamp|Hold to add/ })
+  const box = await hold.boundingBox()
+  await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down(); await p.waitForTimeout(950); await p.mouse.up()
+  await p.getByRole("heading", { name: /Stamped\.|Visit logged\./ }).waitFor({ timeout: 15000 })
+  await p.waitForTimeout(1200)
+  await shot("stamped")
+  await p.getByRole("radio", { name: "4 stars" }).click()
+  await p.getByText("What you tried").first().waitFor(); await shot("review-2")
+  await p.getByRole("button", { name: /^(Next|Skip)$/ }).click(); await shot("review-3")
+  await p.getByRole("radio", { name: "Food: 5 of 5" }).click()
+  await p.getByRole("button", { name: /^(Next|Skip)$/ }).click()
+  await p.getByLabel("Tasting notes").fill("Silky chicken broth, a perfect egg, and the window seat.")
+  await shot("review-4")
+  await p.getByRole("button", { name: /^(Next|Skip)$/ }).click(); await shot("review-5")
+  await p.getByRole("button", { name: "Save to journal" }).click()
+  await p.getByText("Written into your journal").waitFor(); console.log("review saved")
+  await p.waitForTimeout(1500)
+  await p.goto(BASE + "/journal"); await p.waitForTimeout(2000); await shot("journal")
+  await p.getByText("Silky chicken broth").first().click(); await p.waitForTimeout(1200); await shot("entry")
+  await p.goto(BASE + "/passport"); await p.waitForTimeout(2000); await shot("passport")
+  await p.goto(BASE + "/"); await p.waitForTimeout(2500); await shot("discover")
+  await p.goto(BASE + "/explore?view=map"); await p.waitForTimeout(4000)
+  await p.locator(".pp-pin").nth(3).click(); await p.waitForTimeout(800); await shot("map-preview")
+  await p.goto(BASE + "/explore"); await p.waitForTimeout(1500)
+  await p.getByRole("button", { name: /More filters/ }).click(); await p.waitForTimeout(800); await shot("filters")
+} catch (e) {
+  console.log("FAILED", e.message.split("\n")[0]); await shot("failure")
+} finally {
+  await p.evaluate(() => fetch("/api/me", { method: "DELETE", headers: { "Content-Type": "application/json", "X-Requested-With": "palate" }, body: JSON.stringify({ confirm: "DELETE" }) }))
+  await b.close()
+}

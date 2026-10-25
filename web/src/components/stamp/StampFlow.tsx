@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { Check, ChevronLeft, MapPin, Plus, Search, X } from "lucide-react"
 import { toast } from "sonner"
@@ -8,10 +8,11 @@ import { ReviewForm, StarInput, emptyReview, type ReviewDraft } from "@/componen
 import { Button } from "@/components/ui/button"
 import { api, ApiError } from "@/lib/api"
 import { distance, formatDay, uuid } from "@/lib/format"
-import { haptic, useDebounced, useReducedMotion } from "@/lib/hooks"
+import { haptic, useDebounced, useIsDesktop, useReducedMotion } from "@/lib/hooks"
 import { todayIso, useLocationState } from "@/lib/location"
+import { markInstallMoment } from "@/lib/pwa"
 import { useCatalog, useCreateVisit, useDeleteVisit, useMe, usePassport, useSaveReview } from "@/lib/queries"
-import type { CuisineTag, Tradition } from "@/lib/types"
+import type { CuisineTag, Tradition, Visit } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { Stamp, regionInk } from "./Stamp"
 
@@ -27,7 +28,10 @@ interface StampApi {
 const Ctx = createContext<StampApi>({ open: () => {} })
 export const useStamp = () => useContext(Ctx)
 
+const MobileStampScreen = lazy(() => import("@/mobile/MobileStamp").then((m) => ({ default: m.MobileStampScreen })))
+
 export function StampProvider({ children }: { children: ReactNode }) {
+  const desktop = useIsDesktop()
   const [target, setTarget] = useState<StampTarget | null>(null)
   const [session, setSession] = useState(0)
   const open = useCallback((t: StampTarget) => {
@@ -38,12 +42,19 @@ export function StampProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      {target && <StampSheet key={session} target={target} onClose={() => setTarget(null)} />}
+      {target &&
+        (desktop ? (
+          <StampSheet key={session} target={target} onClose={() => setTarget(null)} />
+        ) : (
+          <Suspense fallback={null}>
+            <MobileStampScreen key={session} target={target} onClose={() => setTarget(null)} />
+          </Suspense>
+        ))}
     </Ctx.Provider>
   )
 }
 
-type Step = "confirm" | "stamped" | "review" | "done"
+export type Step = "confirm" | "stamped" | "review" | "done"
 
 function suggestedDishes(order: string | null | undefined, t: Tradition | undefined) {
   const fromOrder = (order ?? "")
@@ -63,21 +74,15 @@ function suggestedDishes(order: string | null | undefined, t: Tradition | undefi
     .slice(0, 9)
 }
 
-function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => void }) {
-  const [open, setOpen] = useState(true)
-  const close = () => setOpen(false)
-  useEffect(() => {
-    if (!open) {
-      const t = setTimeout(onClose, 350)
-      return () => clearTimeout(t)
-    }
-  }, [open, onClose])
-
+/**
+ * One stamping session: everything the confirm → stamp → review flow needs, shared by the
+ * desktop drawer and the phone's full-screen flow so both behave identically.
+ */
+export function useStampSession(target: StampTarget, close: () => void) {
   const { data: me } = useMe()
   const { data: cat } = useCatalog()
   const { data: passport } = usePassport(!!me)
   const loc = useLocationState()
-  const reduced = useReducedMotion()
   const create = useCreateVisit(me?.id)
   const del = useDeleteVisit()
   const saveReview = useSaveReview()
@@ -95,6 +100,8 @@ function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => v
   const [error, setError] = useState<string | null>(null)
   const [newStamp, setNewStamp] = useState(false)
   const [queued, setQueued] = useState(false)
+  const [savedVisit, setSavedVisit] = useState<Visit | null>(null)
+  const [stampedBefore, setStampedBefore] = useState<number | null>(null)
   const [review, setReview] = useState<ReviewDraft>(() => emptyReview(!!me?.preferences.defaultReviewsPublic))
 
   const tradition = cat?.bySlug.get(slug)
@@ -113,8 +120,13 @@ function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => v
     if (!canSubmit || !tradition) return
     setError(null)
     haptic(8)
+    setStampedBefore(passport?.stamped ?? null)
     const extra = customDish.trim()
     const allDishes = extra && !dishes.includes(extra) ? [...dishes, extra] : dishes
+    if (allDishes !== dishes) {
+      setDishes(allDishes)
+      setCustomDish("")
+    }
     try {
       const r = await create.mutateAsync({
         id: visitId,
@@ -128,6 +140,8 @@ function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => v
       const isNew = r.kind === "saved" ? r.result.newStamp : !entry
       setNewStamp(isNew)
       setQueued(r.kind === "queued")
+      markInstallMoment() // a first stamp is when the passport has earned a place on the home screen
+      if (r.kind === "saved") setSavedVisit(r.result.visit)
       setStep("stamped")
       haptic(isNew ? [14, 40, 22] : 12)
       toast(isNew ? `${tradition.name} stamped` : `Visit added to your ${tradition.name} page`, {
@@ -166,6 +180,33 @@ function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => v
       setError(err.isNetwork ? "You're offline — your stamp is safe; add the review once you're connected." : err.message)
     }
   }
+
+  return {
+    me, cat, passport, loc, create, del, saveReview, visitId,
+    step, setStep, restaurant, setRestaurant, placeName, setPlaceName, slug, setSlug, date, setDate,
+    dishes, setDishes, customDish, setCustomDish, picking, setPicking, error, setError,
+    newStamp, queued, savedVisit, stampedBefore, review, setReview,
+    tradition, entry, alreadyStamped, suggestions, canSubmit, yesterday,
+    press, undo, submitReview,
+  }
+}
+
+function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => void }) {
+  const [open, setOpen] = useState(true)
+  const close = () => setOpen(false)
+  useEffect(() => {
+    if (!open) {
+      const t = setTimeout(onClose, 350)
+      return () => clearTimeout(t)
+    }
+  }, [open, onClose])
+
+  const reduced = useReducedMotion()
+  const {
+    passport, loc, create, del, saveReview, step, setStep, restaurant, setRestaurant, placeName, setPlaceName, slug, setSlug, date, setDate,
+    dishes, setDishes, customDish, setCustomDish, picking, setPicking, error, newStamp, queued, review, setReview,
+    tradition, entry, alreadyStamped, suggestions, canSubmit, yesterday, press, undo, submitReview,
+  } = useStampSession(target, close)
 
   const title =
     step === "confirm" ? (alreadyStamped ? "Another visit" : "Stamp your passport") : step === "review" ? "How was it?" : step === "done" ? "In your journal" : newStamp ? "Stamped." : "Added to your journal"
@@ -429,7 +470,7 @@ function StampSheet({ target, onClose }: { target: StampTarget; onClose: () => v
 }
 
 /** The moment of stamping: the stamp lands with a little weight and the ink spreads. */
-function StampImpression({ tradition, date, rotation, fresh, pending }: { tradition: Tradition; date: string; rotation: number; fresh: boolean; pending: boolean }) {
+export function StampImpression({ tradition, date, rotation, fresh, pending }: { tradition: Tradition; date: string; rotation: number; fresh: boolean; pending: boolean }) {
   const reduced = useReducedMotion()
   const ink = regionInk(tradition.region)
   return (
@@ -480,7 +521,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
   )
 }
 
-function Chip({ active, onClick, children }: { active?: boolean; onClick: () => void; children: ReactNode }) {
+export function Chip({ active, onClick, children }: { active?: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
@@ -505,7 +546,8 @@ interface SearchHit {
   cuisines: { slug: string; name: string }[]
 }
 
-function RestaurantPicker({ lat, lng, onPick, onCustom, onCancel }: {
+export function RestaurantPicker({ lat, lng, onPick, onCustom, onCancel, listClassName }: {
+  listClassName?: string
   lat: number
   lng: number
   onPick: (r: NonNullable<StampTarget["restaurant"]>) => void
@@ -551,7 +593,7 @@ function RestaurantPicker({ lat, lng, onPick, onCustom, onCancel }: {
           </button>
         )}
       </div>
-      <div className="h-[220px] overflow-y-auto thin-scroll">
+      <div className={cn("h-[220px] overflow-y-auto thin-scroll", listClassName)}>
         {loading && !hits && <div className="p-4 text-[13px] text-ink-3">Searching…</div>}
         {!hits && !loading && <div className="p-4 text-[13px] text-ink-3">Type at least two letters of the restaurant's name.</div>}
         {hits?.map((h) => (
@@ -585,7 +627,7 @@ function RestaurantPicker({ lat, lng, onPick, onCustom, onCancel }: {
   )
 }
 
-function CuisinePicker({ onPick, preferred }: { onPick: (slug: string) => void; preferred?: string[] }) {
+export function CuisinePicker({ onPick, preferred, listClassName }: { onPick: (slug: string) => void; preferred?: string[]; listClassName?: string }) {
   const { data: cat } = useCatalog()
   const [q, setQ] = useState("")
   const list = useMemo(() => {
@@ -600,7 +642,7 @@ function CuisinePicker({ onPick, preferred }: { onPick: (slug: string) => void; 
         <Search className="size-4 text-ink-3" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a cuisine — Sichuan, Somali, Oaxacan…" className="h-11 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-3" aria-label="Search cuisines" />
       </div>
-      <div className="h-[220px] overflow-y-auto thin-scroll">
+      <div className={cn("h-[220px] overflow-y-auto thin-scroll", listClassName)}>
         {list.map((t) => (
           <button key={t.slug} type="button" onClick={() => onPick(t.slug)} className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left hover:bg-paper-2/60">
             <span className="size-2 shrink-0 rounded-full" style={{ background: regionInk(t.region) }} />

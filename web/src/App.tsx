@@ -7,8 +7,10 @@ import { LocationProvider } from "@/components/LocationPicker"
 import { InkDefs } from "@/components/stamp/Stamp"
 import { StampProvider } from "@/components/stamp/StampFlow"
 import { ErrorState } from "@/components/bits"
+import { InstallPrompt } from "@/components/InstallPrompt"
 import { location } from "@/lib/location"
 import { hadSession, useMe } from "@/lib/queries"
+import { useIsDesktop } from "@/lib/hooks"
 import { useApplyTheme } from "@/lib/theme"
 import { ForgotPage, ResetPage, SignInPage, SignUpPage, WelcomePage } from "@/pages/auth"
 import { DiscoverPage } from "@/pages/DiscoverPage"
@@ -65,11 +67,17 @@ function RequireSession() {
       </div>
     )
   if (!me.data) return <Navigate to="/welcome" replace state={{ next: route.pathname }} />
-  return <AppShell />
+  return (
+    <>
+      <AppShell />
+      <InstallPrompt />
+    </>
+  )
 }
 
 export default function App() {
   const { data: me } = useMe()
+  const desktop = useIsDesktop()
   useApplyTheme(me?.preferences.theme)
   return (
     <StampProvider>
@@ -93,8 +101,10 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Toaster
-          position="bottom-center"
-          offset={88}
+          // On phones the bottom belongs to the thumb (tab bar, action bars, sheet footers), so news arrives at the top.
+          position={desktop ? "bottom-center" : "top-center"}
+          offset={desktop ? 32 : 12}
+          mobileOffset={{ top: "calc(env(safe-area-inset-top) + 10px)", left: 12, right: 12 }}
           style={{ pointerEvents: "auto", zIndex: 60 }}
           toastOptions={{
             classNames: {

@@ -54,7 +54,7 @@ export function Panel({ open, onOpenChange, title, eyebrow, description, childre
           <div className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 lg:px-7" data-vaul-no-drag={desktop ? undefined : true}>
             {children}
           </div>
-          {footer && <footer className="safe-bottom shrink-0 border-t border-rule bg-paper px-5 pt-3 pb-3 lg:px-7 lg:pb-5">{footer}</footer>}
+          {footer && <footer className="safe-bottom shrink-0 border-t border-rule bg-paper px-5 pt-3 lg:px-7 lg:pb-5">{footer}</footer>}
         </Drawer.Content>
       </Drawer.Portal>
     </Drawer.Root>

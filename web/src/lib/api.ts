@@ -1,4 +1,27 @@
+import { useSyncExternalStore } from "react"
 import { slowRequests } from "./slow"
+
+/**
+ * Whether the last request got through. The browser's online flag misses connections that are
+ * up but going nowhere (and the server being unreachable), so requests report what they saw.
+ */
+let unreachable = false
+const reachListeners = new Set<() => void>()
+function setUnreachable(v: boolean) {
+  if (v === unreachable) return
+  unreachable = v
+  reachListeners.forEach((l) => l())
+}
+export function useUnreachable() {
+  return useSyncExternalStore(
+    (l) => {
+      reachListeners.add(l)
+      return () => void reachListeners.delete(l)
+    },
+    () => unreachable,
+    () => false,
+  )
+}
 
 export class ApiError extends Error {
   status: number
@@ -48,11 +71,13 @@ async function request<T>(method: string, path: string, body?: unknown, init?: R
     res = await fetch(`/api${path}`, { method, headers, body: payload, credentials: "include", ...init })
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e
+    setUnreachable(true)
     throw new ApiError(0, "You seem to be offline. We'll keep trying.")
   } finally {
     done()
   }
 
+  setUnreachable(false)
   if (res.status === 204 || res.status === 202) return undefined as T
   const text = await res.text()
   const data = text ? safeJson(text) : null

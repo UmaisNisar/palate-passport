@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { lazy, useEffect, useMemo, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { motion } from "motion/react"
 import { Camera, Eye, Lock, Pencil, Search, Trash2 } from "lucide-react"
@@ -11,13 +11,19 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
 import { formatDay, formatMonth, parseDay } from "@/lib/format"
-import { useDebounced } from "@/lib/hooks"
+import { useDebounced, useIsDesktop } from "@/lib/hooks"
 import { todayIso } from "@/lib/location"
 import { useCatalog, useDeletePhoto, useDeleteReview, useDeleteVisit, useJournal, useMe, useSaveReview, useUpdateVisit, useUploadPhoto, useVisit } from "@/lib/queries"
 import type { Visit } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
+const MobileJournal = lazy(() => import("@/mobile/MobileJournal").then((m) => ({ default: m.MobileJournal })))
+
 export function JournalPage() {
+  return useIsDesktop() ? <DesktopJournal /> : <MobileJournal />
+}
+
+function DesktopJournal() {
   const [params, setParams] = useSearchParams()
   const { data: cat } = useCatalog()
   const [q, setQ] = useState("")

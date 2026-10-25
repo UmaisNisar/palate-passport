@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { lazy, useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { AnimatePresence, motion } from "motion/react"
 import { List, Map as MapIcon, Search, SlidersHorizontal, X } from "lucide-react"
@@ -15,14 +15,16 @@ import { useLocationState } from "@/lib/location"
 import { useCatalog, useDiscover, useMe, type DiscoverFilters } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 
-const DIETS = [
+export const DIETS = [
   ["halal", "Halal"],
   ["vegetarian", "Vegetarian"],
   ["vegan", "Vegan"],
   ["gluten-free", "Gluten-free"],
 ] as const
 
-function useFilters() {
+export type SetFilters = (patch: Record<string, string | number | boolean | undefined | null>) => void
+
+export function useFilters() {
   const [params, setParams] = useSearchParams()
   const { data: me } = useMe()
   const f: DiscoverFilters = {
@@ -50,7 +52,13 @@ function useFilters() {
   return { f, set, params }
 }
 
+const MobileExplore = lazy(() => import("@/mobile/MobileExplore").then((m) => ({ default: m.MobileExplore })))
+
 export function ExplorePage() {
+  return useIsDesktop() ? <DesktopExplore /> : <MobileExplore />
+}
+
+function DesktopExplore() {
   const { f, set } = useFilters()
   const desktop = useIsDesktop()
   const loc = useLocationState()

@@ -47,3 +47,71 @@ export function haptic(pattern: number | number[] = 12) {
     /* unsupported */
   }
 }
+
+// ── Mobile ──────────────────────────────────────────────────────────────────
+
+export const useIsCoarse = () => useMediaQuery("(pointer: coarse)")
+
+let vvSnapshot = { height: 0, offsetTop: 0 }
+function readViewport() {
+  const vv = typeof window !== "undefined" ? window.visualViewport : null
+  const height = Math.round(vv?.height ?? window.innerHeight)
+  const offsetTop = Math.round(vv?.offsetTop ?? 0)
+  if (height !== vvSnapshot.height || offsetTop !== vvSnapshot.offsetTop) vvSnapshot = { height, offsetTop }
+  return vvSnapshot
+}
+
+/**
+ * The part of the screen not covered by the on-screen keyboard. Full-screen mobile layers size
+ * themselves to it so their footer actions sit just above the keyboard instead of under it.
+ */
+export function useVisualViewport() {
+  return useSyncExternalStore(
+    (cb) => {
+      const vv = window.visualViewport
+      vv?.addEventListener("resize", cb)
+      vv?.addEventListener("scroll", cb)
+      window.addEventListener("resize", cb)
+      return () => {
+        vv?.removeEventListener("resize", cb)
+        vv?.removeEventListener("scroll", cb)
+        window.removeEventListener("resize", cb)
+      }
+    },
+    readViewport,
+    () => vvSnapshot,
+  )
+}
+
+const isEditable = (el: Element | null) =>
+  !!el && (el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && !["checkbox", "radio", "range", "button", "submit", "file", "date"].includes(el.type)) || (el as HTMLElement).isContentEditable)
+
+/** True while a text field has focus on a touch device, i.e. while the keyboard is (about to be) up. */
+export function useKeyboardOpen() {
+  const coarse = useIsCoarse()
+  const focused = useSyncExternalStore(
+    (cb) => {
+      document.addEventListener("focusin", cb)
+      document.addEventListener("focusout", cb)
+      return () => {
+        document.removeEventListener("focusin", cb)
+        document.removeEventListener("focusout", cb)
+      }
+    },
+    () => isEditable(document.activeElement),
+    () => false,
+  )
+  return coarse && focused
+}
+
+/** Calls back once when the element scrolls into view (used for "load more" sentinels). */
+export function useOnVisible<T extends Element>(onVisible: () => void, enabled = true) {
+  const [node, setNode] = useState<T | null>(null)
+  useEffect(() => {
+    if (!node || !enabled) return
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && onVisible(), { rootMargin: "400px 0px" })
+    io.observe(node)
+    return () => io.disconnect()
+  }, [node, enabled, onVisible])
+  return setNode
+}

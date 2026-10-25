@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { lazy, useMemo, useState } from "react"
 import { Link } from "react-router"
 import { AnimatePresence, LayoutGroup, motion } from "motion/react"
 import { Search } from "lucide-react"
@@ -7,13 +7,20 @@ import { Emblem } from "@/components/layout/Brand"
 import { RegionProgress } from "@/components/layout/RegionProgress"
 import { Stamp, regionInk } from "@/components/stamp/Stamp"
 import { formatDay, formatInstant, plural } from "@/lib/format"
+import { useIsDesktop } from "@/lib/hooks"
 import { useCatalog, useMe, usePassport } from "@/lib/queries"
 import type { Me, Passport, PassportEntry, Tradition } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 type Show = "all" | "collected" | "todo"
 
+const MobilePassport = lazy(() => import("@/mobile/MobilePassport").then((m) => ({ default: m.MobilePassport })))
+
 export function PassportPage() {
+  return useIsDesktop() ? <DesktopPassport /> : <MobilePassport />
+}
+
+function DesktopPassport() {
   const { data: me } = useMe()
   const passportQ = usePassport()
   const catQ = useCatalog()

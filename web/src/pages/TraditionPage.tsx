@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { lazy, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { toast } from "sonner"
@@ -9,9 +9,16 @@ import { useStamp } from "@/components/stamp/StampFlow"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { formatDay, plural } from "@/lib/format"
+import { useIsDesktop } from "@/lib/hooks"
 import { useCatalog, useDiscover, useJournal, usePassport, useRemoveStamp } from "@/lib/queries"
 
+const MobileTradition = lazy(() => import("@/mobile/MobileTradition").then((m) => ({ default: m.MobileTradition })))
+
 export function TraditionPage() {
+  return useIsDesktop() ? <DesktopTradition /> : <MobileTradition />
+}
+
+function DesktopTradition() {
   const { slug = "" } = useParams()
   const navigate = useNavigate()
   const catQ = useCatalog()

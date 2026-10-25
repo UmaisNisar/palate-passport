@@ -1,3 +1,4 @@
+import { lazy } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import { ArrowLeft, Clock, ExternalLink, Globe, MapPin, Navigation, Phone, ShieldCheck, Sparkles, Users } from "lucide-react"
 import { CuisineChip, EmptyState, ErrorState, MarginNote, OpenBadge, Shimmer, Stars } from "@/components/bits"
@@ -8,10 +9,17 @@ import { useStamp } from "@/components/stamp/StampFlow"
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
 import { directionsUrl, distance, formatDay, price, walkTime } from "@/lib/format"
+import { useIsDesktop } from "@/lib/hooks"
 import { useCatalog, usePassport, useRestaurant } from "@/lib/queries"
 import type { RestaurantDetail } from "@/lib/types"
 
+const MobileRestaurant = lazy(() => import("@/mobile/MobileRestaurant").then((m) => ({ default: m.MobileRestaurant })))
+
 export function RestaurantPage() {
+  return useIsDesktop() ? <DesktopRestaurant /> : <MobileRestaurant />
+}
+
+function DesktopRestaurant() {
   const { id } = useParams()
   const navigate = useNavigate()
   const q = useRestaurant(id)

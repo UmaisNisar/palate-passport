@@ -113,7 +113,10 @@ public class DiscoveryService(AppDbContext db, TraditionCatalog catalog)
         if (!string.IsNullOrWhiteSpace(q.Q))
         {
             var term = "%" + q.Q.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
-            query = query.Where(r => EF.Functions.ILike(r.Name, term) || r.Cuisines.Any(c => EF.Functions.ILike(c.Tradition.Name, term)));
+            // Names, cuisines, and dishes our editors recommend there (so "ramen" finds ramen shops).
+            query = query.Where(r => EF.Functions.ILike(r.Name, term)
+                || r.Cuisines.Any(c => EF.Functions.ILike(c.Tradition.Name, term))
+                || (r.EditorialOrder != null && EF.Functions.ILike(r.EditorialOrder, term)));
         }
 
         var rows = await query.Select(r => new

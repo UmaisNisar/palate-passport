@@ -5,18 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Palate Passport — eat your way around the world</title>
     <meta name="description" content="Discover restaurants serving the world's cuisines near you, stamp your culinary passport, and keep a private food journal that syncs across devices." />
-    <meta name="theme-color" content="#15233c" />
+    <meta name="theme-color" content="#f3ede1" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Palate" />
     <script>
       // Apply the remembered theme before first paint to avoid a flash.
       try {
         var t = localStorage.getItem("pp.theme") || "system";
-        if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+        if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0e1522");
+        }
       } catch (e) {}
     </script>
   </head>

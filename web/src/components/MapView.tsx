@@ -66,9 +66,11 @@ export interface MapViewProps {
   activeId?: string | null
   onSelect?: (id: string) => void
   className?: string
+  /** A still map (inside a scrolling page on a phone) that never captures a swipe. */
+  interactive?: boolean
 }
 
-export function MapView({ items, center, activeId, onSelect, className }: MapViewProps) {
+export function MapView({ items, center, activeId, onSelect, className, interactive = true }: MapViewProps) {
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; node: HTMLButtonElement }>())
@@ -89,8 +91,10 @@ export function MapView({ items, center, activeId, onSelect, className }: MapVie
       zoom: 13.4,
       attributionControl: { compact: true },
       cooperativeGestures: false,
+      interactive,
     })
-    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right")
+    // Fingers pinch to zoom; only mice get the +/− buttons.
+    if (interactive && !matchMedia("(pointer: coarse)").matches) m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right")
     m.on("style.load", () => tint(m))
     map.current = m
     const store = markers.current

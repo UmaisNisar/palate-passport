@@ -305,6 +305,15 @@ public class ApiTests(ApiFactory api)
         Assert.Contains("northern-chinese", slugs);
     }
 
+    [Fact]
+    public async Task Searching_a_dish_finds_places_whose_editors_order_includes_it()
+    {
+        var c = api.Browser();
+        // Neither the name nor the cuisine says "gyoza"; the editor's order does.
+        var res = await c.GetFromJsonAsync<DiscoverBody>("/api/discover?lat=43.6529&lng=-79.398&radiusKm=10&curatedOnly=true&q=gyoza&pageSize=50");
+        Assert.Contains(res!.Items, i => i.Name == "Ikkousha Ramen Chicken");
+    }
+
     // ── Account deletion ───────────────────────────────────────────────────
 
     [Fact]

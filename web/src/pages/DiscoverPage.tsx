@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { lazy, useState } from "react"
 import { Link } from "react-router"
 import { motion } from "motion/react"
 import { ArrowRight, LocateFixed, MapPin, X } from "lucide-react"
@@ -9,11 +9,18 @@ import { RestaurantFeature, RestaurantPostcard, RestaurantRow } from "@/componen
 import { Stamp, regionInk } from "@/components/stamp/Stamp"
 import { Button } from "@/components/ui/button"
 import { formatShortDay, greeting, mealOfDay, plural, relativeDay } from "@/lib/format"
+import { useIsDesktop } from "@/lib/hooks"
 import { location, todayIso, useLocationState } from "@/lib/location"
 import { useCatalog, useHome, useMe, usePassport } from "@/lib/queries"
 import type { Home, Tradition } from "@/lib/types"
 
+const MobileDiscover = lazy(() => import("@/mobile/MobileDiscover").then((m) => ({ default: m.MobileDiscover })))
+
 export function DiscoverPage() {
+  return useIsDesktop() ? <DesktopDiscover /> : <MobileDiscover />
+}
+
+function DesktopDiscover() {
   const { data: me } = useMe()
   const loc = useLocationState()
   const home = useHome(me?.preferences.radiusKm ?? 5)
@@ -38,7 +45,7 @@ export function DiscoverPage() {
         <ErrorState message={(home.error as Error).message} onRetry={() => home.refetch()} />
       ) : (
         <>
-          <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <section className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
             {home.data?.nextUp ? <RestaurantFeature card={home.data.nextUp} /> : <Shimmer className="h-[300px] rounded-lg" />}
             <PassportSummary />
           </section>
@@ -57,10 +64,10 @@ export function DiscoverPage() {
                 </Link>
               }
             />
-            <div className="scroll-x -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+            <div className="scroll-x -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 xl:mx-0 xl:grid xl:grid-cols-4 xl:overflow-visible xl:px-0">
               {home.data
                 ? home.data.nearby.map((c, i) => <RestaurantPostcard key={c.id} card={c} index={i} />)
-                : Array.from({ length: 4 }).map((_, i) => <Shimmer key={i} className="h-[244px] w-[232px] shrink-0 rounded-lg lg:w-auto" />)}
+                : Array.from({ length: 4 }).map((_, i) => <Shimmer key={i} className="h-[244px] w-[232px] shrink-0 rounded-lg xl:w-auto" />)}
             </div>
             {home.data && home.data.nearby.length === 0 && (
               <p className="text-[14px] text-ink-2">Nothing within range yet. Try a wider radius in settings, or pick another neighbourhood.</p>
@@ -190,7 +197,7 @@ function FeaturedCuisine({ featured }: { featured: { tradition: Tradition; resta
   return (
     <section className="mt-14">
       <div className="label-mono mb-4">Cuisine of the day</div>
-      <div className="visa-page grid overflow-hidden rounded-xl border border-rule lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="visa-page grid overflow-hidden rounded-xl border border-rule xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="relative p-6 sm:p-9">
           <div className="pointer-events-none absolute -top-6 -right-6 opacity-[0.12] lg:opacity-[0.16]">
             <Stamp word={t.stampWord} motif={t.motif} region={t.region} variant="inked" rotation={12} size={240} />
@@ -223,7 +230,7 @@ function FeaturedCuisine({ featured }: { featured: { tradition: Tradition; resta
             </Link>
           </div>
         </div>
-        <div className="border-t border-rule bg-ivory/80 px-4 py-3 sm:px-6 lg:border-t-0 lg:border-l">
+        <div className="border-t border-rule bg-ivory/80 px-4 py-3 sm:px-6 xl:border-t-0 xl:border-l">
           <div className="label-mono px-1 pt-3 pb-1">Where to try it nearby</div>
           {featured.restaurants.length > 0 ? (
             featured.restaurants.map((c) => <RestaurantRow key={c.id} card={c} />)
