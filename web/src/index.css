@@ -374,3 +374,8 @@
   border: 3px solid var(--ivory);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--terracotta) 22%, transparent);
 }
+
+@keyframes pp-wake {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(330%); }
+}

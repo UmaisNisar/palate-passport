@@ -12,11 +12,14 @@ export const queryClient = new QueryClient({
     queries: {
       staleTime: 20_000,
       refetchOnWindowFocus: true,
+      // A sleeping server can take up to a minute to wake: keep trying through 5xx and network
+      // errors for about that long, but never retry a request the server actually refused.
       retry: (count, err) => {
         const e = err as ApiError
         if (e.status >= 400 && e.status < 500) return false
-        return count < 2
+        return count < 7
       },
+      retryDelay: (n) => Math.min(1500 * 2 ** n, 10_000),
     },
   },
 })
@@ -52,9 +55,14 @@ export function useMe() {
     queryKey: keys.me,
     queryFn: async () => {
       try {
-        return await api.get<Me>("/me")
+        const me = await api.get<Me>("/me")
+        setHint(true)
+        return me
       } catch (e) {
-        if ((e as ApiError).status === 401) return null
+        if ((e as ApiError).status === 401) {
+          setHint(false)
+          return null
+        }
         throw e
       }
     },
@@ -340,13 +348,33 @@ export function useSavePreferences() {
   })
 }
 
+const HINT = "pp.session"
+/** Whether this browser had a session last time — lets the app shell render before the server answers. */
+export function hadSession() {
+  try {
+    return localStorage.getItem(HINT) === "1"
+  } catch {
+    return false
+  }
+}
+function setHint(on: boolean) {
+  try {
+    if (on) localStorage.setItem(HINT, "1")
+    else localStorage.removeItem(HINT)
+  } catch {
+    /* ignore */
+  }
+}
+
 export function signedIn(me: Me) {
+  setHint(true)
   queryClient.setQueryData(keys.me, me)
   void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== "catalog" && q.queryKey[0] !== "auth-config" })
   announceChange()
 }
 
 export function signedOut() {
+  setHint(false)
   queryClient.setQueryData(keys.me, null)
   queryClient.removeQueries({ predicate: (q) => !["catalog", "auth-config", "me"].includes(q.queryKey[0] as string) })
   announceChange()

@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { Navigate, Route, Routes, useLocation as useRoute } from "react-router"
 import { Toaster } from "sonner"
 import { Emblem } from "@/components/layout/Brand"
@@ -8,7 +8,7 @@ import { InkDefs } from "@/components/stamp/Stamp"
 import { StampProvider } from "@/components/stamp/StampFlow"
 import { ErrorState } from "@/components/bits"
 import { location } from "@/lib/location"
-import { useMe } from "@/lib/queries"
+import { hadSession, useMe } from "@/lib/queries"
 import { useApplyTheme } from "@/lib/theme"
 import { ForgotPage, ResetPage, SignInPage, SignUpPage, WelcomePage } from "@/pages/auth"
 import { DiscoverPage } from "@/pages/DiscoverPage"
@@ -19,10 +19,27 @@ import { RestaurantPage } from "@/pages/RestaurantPage"
 import { SettingsPage } from "@/pages/SettingsPage"
 import { TraditionPage } from "@/pages/TraditionPage"
 
+/** First load. If the server is still waking up, say so instead of spinning silently. */
 function Splash() {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 2500)
+    return () => clearTimeout(t)
+  }, [])
   return (
-    <div className="grid min-h-dvh place-items-center bg-cover" aria-busy="true" aria-label="Loading">
-      <Emblem className="size-16 animate-pulse" />
+    <div className="grid min-h-dvh place-items-center bg-cover px-6 text-cover-ink" aria-busy="true">
+      <div className="flex w-full max-w-sm flex-col items-center text-center">
+        <Emblem className="size-16 animate-pulse" />
+        <div className={`mt-8 h-[120px] transition-opacity duration-500 ${slow ? "opacity-100" : "opacity-0"}`} role="status" aria-live="polite">
+          <p className="font-display text-[22px] italic" style={{ fontVariationSettings: '"SOFT" 100, "WONK" 1' }}>
+            Waking up the kitchen…
+          </p>
+          <p className="mt-2 text-[14px] text-cover-muted">The server naps when no one is around. The first visit after a quiet spell can take up to a minute — we'll keep trying.</p>
+          <div className="mx-auto mt-5 h-0.5 w-40 overflow-hidden rounded-full bg-cover-ink/15">
+            <div className="h-full w-1/3 animate-[pp-wake_1.4s_ease-in-out_infinite] rounded-full bg-gold" />
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -39,7 +56,8 @@ function RequireSession() {
       location.setPlace({ label: home.homeLabel?.split(",")[0] ?? "Home", detail: "Home", lat: home.homeLat, lng: home.homeLng }, "home")
   }, [home?.homeLat, home?.homeLng, home?.homeLabel])
 
-  if (me.isLoading) return <Splash />
+  // Returning visitors see the app shell straight away; it fills in as the server answers.
+  if (me.isLoading) return hadSession() ? <AppShell /> : <Splash />
   if (me.isError && me.data === undefined)
     return (
       <div className="grid min-h-dvh place-items-center">

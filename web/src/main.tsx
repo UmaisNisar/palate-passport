@@ -6,6 +6,9 @@ import { queryClient } from "@/lib/queries"
 import App from "./App"
 import "./index.css"
 
+// Start waking the API before React has even rendered.
+void fetch("/api/health", { credentials: "include" }).catch(() => {})
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
