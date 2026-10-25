@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { toast } from "sonner"
-import { EmptyState, ErrorState, Shimmer, Stars } from "@/components/bits"
+import { EmptyState, ErrorState, MarginNote, Shimmer, Stars } from "@/components/bits"
 import { RestaurantRow } from "@/components/restaurant/cards"
 import { Stamp, regionInk } from "@/components/stamp/Stamp"
 import { useStamp } from "@/components/stamp/StampFlow"
@@ -98,10 +98,9 @@ export function TraditionPage() {
             ))}
           </ol>
           {t.porkNote && (
-            <div className="mt-5 rounded-lg bg-warn-soft px-4 py-3 text-[13.5px] text-warn">
-              <span className="font-medium">If you avoid pork: </span>
+            <MarginNote label="If you avoid pork" className="mt-6">
               {t.porkNote}
-            </div>
+            </MarginNote>
           )}
           {children.length > 0 && (
             <div className="mt-8">

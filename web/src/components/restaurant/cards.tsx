@@ -86,7 +86,7 @@ export function RestaurantRow({ card, onHover, active }: { card: RestaurantCard;
           {card.cuisines.slice(0, 3).map((c) => (
             <CuisineChip key={c.slug} tag={c} stamped={card.stampedSlugs.includes(c.slug)} />
           ))}
-          {card.halal && <span className="inline-flex h-6 items-center rounded-full bg-sage-soft px-2.5 text-[12px] font-medium text-sage">Listed halal</span>}
+          {card.halal && <span className="inline-flex h-6 items-center rounded-full border border-sage/45 px-2.5 text-[12px] font-medium text-sage">Listed halal</span>}
         </div>
         {card.editorialOrder && (
           <p className="mt-2 text-[13.5px] text-ink">

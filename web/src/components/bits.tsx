@@ -107,3 +107,16 @@ export function Dots() {
     </span>
   )
 }
+
+/**
+ * A pencilled note in the margin of the journal: hairline gold rule, small label, body ink.
+ * Used for practical cautions (like pork) so they inform without shouting.
+ */
+export function MarginNote({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <aside className={cn("border-l border-gold/70 pl-4", className)}>
+      <div className="label-mono mb-1 !text-gold">{label}</div>
+      <p className="text-[14px] leading-relaxed text-ink-2">{children}</p>
+    </aside>
+  )
+}

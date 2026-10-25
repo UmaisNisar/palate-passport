@@ -75,7 +75,7 @@ function usePrefs(me: Me) {
 
 function GuestUpgrade() {
   return (
-    <section className="rounded-xl border border-gold/40 bg-gold-soft/45 p-6">
+    <section className="rounded-xl border border-rule border-l-2 border-l-gold bg-ivory p-6">
       <h2 className="display-md">Keep your passport safe</h2>
       <p className="mt-2 text-[14.5px] text-ink-2">
         A guest passport exists only in this browser's cookie. Create an account to keep every stamp, review and photo — and open them on your phone, laptop or any browser.

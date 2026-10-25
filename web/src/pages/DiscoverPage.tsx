@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router"
 import { motion } from "motion/react"
 import { ArrowRight, LocateFixed, MapPin, X } from "lucide-react"
-import { ErrorState, OsmCredit, SectionHeading, Shimmer, Stars } from "@/components/bits"
+import { ErrorState, MarginNote, OsmCredit, SectionHeading, Shimmer, Stars } from "@/components/bits"
 import { RegionProgress } from "@/components/layout/RegionProgress"
 import { useLocationPicker } from "@/components/LocationPicker"
 import { RestaurantFeature, RestaurantPostcard, RestaurantRow } from "@/components/restaurant/cards"
@@ -96,7 +96,7 @@ function LocationIntro() {
     }
   }
   return (
-    <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="relative mb-8 flex flex-col gap-4 rounded-xl border border-gold/35 bg-gold-soft/45 p-5 sm:flex-row sm:items-center sm:p-6">
+    <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="relative mb-8 flex flex-col gap-4 rounded-xl border border-rule bg-ivory p-5 sm:flex-row sm:items-center sm:p-6">
       <div className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
         <MapPin className="size-5" />
       </div>
@@ -213,7 +213,11 @@ function FeaturedCuisine({ featured }: { featured: { tradition: Tradition; resta
                 </li>
               ))}
             </ol>
-            {t.porkNote && <p className="mt-5 rounded-md bg-warn-soft px-3 py-2 text-[13px] text-warn">{t.porkNote}</p>}
+            {t.porkNote && (
+              <MarginNote label="If you avoid pork" className="mt-6">
+                {t.porkNote}
+              </MarginNote>
+            )}
             <Link to={`/cuisine/${t.slug}`} className="mt-6 inline-flex items-center gap-1 text-[14px] font-medium" style={{ color: ink }}>
               About {t.name} cooking <ArrowRight className="size-4" />
             </Link>

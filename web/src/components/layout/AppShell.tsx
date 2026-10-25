@@ -180,8 +180,8 @@ function GuestBanner() {
   const { data: me } = useMe()
   if (!me?.isGuest) return null
   return (
-    <div className="border-b border-gold/30 bg-gold-soft/60 px-4 py-2.5 text-[13px] text-ink lg:px-10">
-      <span className="font-medium">Guest passport.</span> Saved in this browser only — clearing it would lose your stamps.{" "}
+    <div className="border-b border-rule bg-paper-2/70 px-4 py-2.5 text-[13px] text-ink-2 lg:px-10">
+      <span className="font-medium text-ink">Guest passport.</span> Saved in this browser only — clearing it would lose your stamps.{" "}
       <Link to="/signup" className="font-medium text-terracotta-deep underline underline-offset-2">
         Create an account
       </Link>{" "}

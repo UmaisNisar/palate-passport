@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router"
 import { ArrowLeft, Clock, ExternalLink, Globe, MapPin, Navigation, Phone, ShieldCheck, Sparkles, Users } from "lucide-react"
-import { CuisineChip, EmptyState, ErrorState, OpenBadge, Shimmer, Stars } from "@/components/bits"
+import { CuisineChip, EmptyState, ErrorState, MarginNote, OpenBadge, Shimmer, Stars } from "@/components/bits"
 import { LazyMap as MapView } from "@/components/LazyMap"
 import { SaveButton } from "@/components/restaurant/cards"
 import { Stamp, regionInk } from "@/components/stamp/Stamp"
@@ -62,7 +62,7 @@ function Detail({ d }: { d: RestaurantDetail }) {
               </Link>
             ))}
             {c.source === "curated" && (
-              <span className="inline-flex h-6 items-center gap-1 rounded-full bg-gold-soft px-2.5 text-[12px] font-medium text-gold">
+              <span className="inline-flex h-6 items-center gap-1 rounded-full border border-gold/50 px-2.5 text-[12px] font-medium text-gold">
                 <Sparkles className="size-3" /> Editor's pick
               </span>
             )}
@@ -113,12 +113,19 @@ function Detail({ d }: { d: RestaurantDetail }) {
             <h2 id="order" className="display-md mb-4">What to order</h2>
             <div className="space-y-3">
               {editorDishes.length > 0 && (
-                <div className="rounded-xl border border-gold/35 bg-gold-soft/35 p-5">
+                <div className="rounded-xl border border-rule border-l-2 border-l-gold bg-ivory p-5">
                   <div className="mb-2 flex items-center gap-2 text-[12.5px] font-medium text-gold">
                     <ShieldCheck className="size-4" /> Editor's order · checked {c.checkedOn ? formatDay(c.checkedOn) : "recently"}
                   </div>
                   <p className="text-[17px] font-medium">{c.editorialOrder}</p>
-                  {c.editorialNote && <p className={c.porkCaution ? "mt-2 inline-block rounded-md bg-warn-soft px-2.5 py-1 text-[13.5px] text-warn" : "mt-2 text-[14px] text-ink-2"}>{c.editorialNote}</p>}
+                  {c.editorialNote &&
+                    (c.porkCaution ? (
+                      <MarginNote label="Pork caution" className="mt-4">
+                        {c.editorialNote}
+                      </MarginNote>
+                    ) : (
+                      <p className="mt-2 text-[14px] text-ink-2">{c.editorialNote}</p>
+                    ))}
                 </div>
               )}
               {d.memberDishes.length > 0 && (
@@ -226,7 +233,9 @@ function Detail({ d }: { d: RestaurantDetail }) {
                   <Globe className="size-4 shrink-0 text-ink-3" /> {d.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                 </a>
               )}
-              {c.halal && <div className="rounded-md bg-sage-soft px-3 py-2 text-[13px] text-sage">Listed as halal by its source. Ask if you need certification.</div>}
+              {c.halal && (
+                <MarginNote label="Listed halal">Marked halal by its source. Ask if you need certification.</MarginNote>
+              )}
               {(c.vegetarian || c.vegan) && <div className="text-[13px] text-ink-2">{c.vegan ? "Vegan options listed" : "Vegetarian options listed"}</div>}
             </div>
           </div>
