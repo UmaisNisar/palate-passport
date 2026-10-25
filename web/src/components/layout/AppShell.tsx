@@ -35,7 +35,8 @@ export function AppShell() {
         <MobileHeader />
         <GuestBanner />
         <SyncBar />
-        <main className="pb-28 lg:pb-16">
+        {/* Explore's map column is sticky to the viewport; padding below it would push the map up at the end of the list. */}
+        <main className={cn("pb-28", route.pathname === "/explore" ? "lg:pb-0" : "lg:pb-16")}>
           <Outlet />
         </main>
       </div>
