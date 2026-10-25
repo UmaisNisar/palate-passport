@@ -24,6 +24,16 @@ export function useElementSize(ref: RefObject<HTMLElement | null>) {
   return size
 }
 
+/** The value once it has stopped changing for a moment. */
+export function useSettled<T>(value: T, ms = 160): T {
+  const [settled, setSettled] = useState(value)
+  useEffect(() => {
+    const t = window.setTimeout(() => setSettled(value), ms)
+    return () => window.clearTimeout(t)
+  }, [value, ms])
+  return settled
+}
+
 /**
  * A displacement map for a rounded rectangle of glass: within `bezel` of the rim the surface
  * curves away, so the backdrop is sampled from further in (up to `depth` px); `zoom` above 1
@@ -124,7 +134,11 @@ function lightnessAt(x: number, y: number, self: HTMLElement): number {
   const hit = document.elementsFromPoint(x, y).find((e) => !self.contains(e))
   for (let e: Element | null = hit ?? null; e; e = e.parentElement) {
     // Photographs here are food: warm and mostly dark. Treat them as dark ground.
-    if (e.tagName === "IMG" || e.tagName === "VIDEO") return 0.3
+    if (e.tagName === "VIDEO") return 0.3
+    if (e instanceof HTMLImageElement) {
+      if (e.complete && e.naturalWidth > 0) return 0.3
+      continue
+    }
     const l = lightness(getComputedStyle(e).backgroundColor)
     if (l !== null) return l
   }

@@ -468,6 +468,34 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  transition:
+    transform 0.34s var(--ease-ink),
+    visibility 0s linear 0s,
+    height 0.38s var(--ease-ink),
+    width 0.38s var(--ease-ink);
+}
+/*
+  Scrolling down a page tucks the bar into a slimmer, narrower capsule of icons, as Instagram and
+  X do; scrolling back up opens it again. Pages keep clearing the full bar, so nothing on the page
+  moves when it changes.
+*/
+.pp-nav[data-compact="true"] {
+  height: 50px;
+  width: min(calc(100% - 72px), 360px);
+}
+.pp-nav-label {
+  display: block;
+  height: 13px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s var(--ease-ink), height 0.32s var(--ease-ink);
+}
+.pp-nav[data-compact="true"] .pp-nav-label {
+  height: 0;
+  opacity: 0;
 }
 
 /*
@@ -508,7 +536,10 @@
   border-radius: 999px;
   color: inherit;
   -webkit-touch-callout: none;
-  transition: color 0.2s var(--ease-ink);
+  transition: color 0.2s var(--ease-ink), gap 0.32s var(--ease-ink);
+}
+.pp-nav[data-compact="true"] .pp-nav-tab {
+  gap: 0;
 }
 .pp-nav-tab[data-on="true"] {
   color: var(--g-ink-active);

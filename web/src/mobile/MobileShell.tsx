@@ -1,4 +1,4 @@
-import { Suspense, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { NavLink, Outlet, useLocation as useRoute, useNavigate } from "react-router"
 import { animate, motion, useMotionValue, useTransform, useVelocity } from "motion/react"
 import { Compass, NotebookPen, Search } from "lucide-react"
@@ -9,7 +9,7 @@ import { haptic, useKeyboardOpen, useReducedMotion } from "@/lib/hooks"
 import { useMe } from "@/lib/queries"
 import { useScrollMemory } from "@/lib/scroll"
 import { cn } from "@/lib/utils"
-import { canRefract, Refraction, useElementSize, useToneBeneath } from "./glass"
+import { canRefract, Refraction, useElementSize, useSettled, useToneBeneath } from "./glass"
 
 /** Screens that push over the tabs, with their own back button and action bar. */
 export const isDetailRoute = (path: string) => path.startsWith("/r/") || path.startsWith("/cuisine/")
@@ -87,9 +87,13 @@ function TabBar({ away }: { away: boolean }) {
   const track = useRef<HTMLDivElement>(null)
   const emblem = useRef<HTMLSpanElement>(null)
   const size = useElementSize(bar)
+  const compact = useCompactOnScroll(route.pathname)
   const tone = useToneBeneath(bar, !hidden)
   const [refract] = useState(canRefract)
   const [slot, setSlot] = useState(0)
+  // The refraction maps follow the bar's size once it has settled, not on every frame of a resize.
+  const glass = useSettled(size)
+  const lensW = useSettled(slot)
   useLayoutEffect(() => {
     const el = track.current
     if (!el) return
@@ -151,6 +155,8 @@ function TabBar({ away }: { away: boolean }) {
       data-tone={tone}
       data-hidden={hidden}
       data-lifted={hover !== null}
+      data-compact={compact.on}
+      onFocus={compact.open}
       aria-hidden={hidden || undefined}
       inert={hidden || undefined}
       style={refract ? ({ "--g-filter": "url(#pp-nav-glass)", "--lens-filter": "url(#pp-lens-glass)" } as CSSProperties) : undefined}
@@ -206,8 +212,8 @@ function TabBar({ away }: { away: boolean }) {
     >
       {refract && (
         <>
-          <Refraction id="pp-nav-glass" w={size.w} h={size.h} bezel={18} depth={12} blur={4} />
-          <Refraction id="pp-lens-glass" w={slot} h={size.h - 8} bezel={12} depth={3} zoom={1.18} blur={0} saturate={1.2} />
+          <Refraction id="pp-nav-glass" w={glass.w} h={glass.h} bezel={18} depth={12} blur={4} />
+          <Refraction id="pp-lens-glass" w={lensW} h={glass.h - 8} bezel={12} depth={3} zoom={1.18} blur={0} saturate={1.2} />
         </>
       )}
       <div ref={track} className="absolute inset-y-0 right-1 left-1 grid grid-cols-5">
@@ -240,13 +246,54 @@ function TabBar({ away }: { away: boolean }) {
                   <TabIcon tab={t.to} active={on} initial={initial} />
                 </span>
               </span>
-              <span className="text-[11px] leading-none font-medium tracking-[0.01em]">{t.label}</span>
+              <span className="pp-nav-label">{t.label}</span>
             </NavLink>
           )
         })}
       </div>
     </nav>
   )
+}
+
+/**
+ * Tucks the bar in once the page has moved down a little way and opens it again on the way back
+ * up, near the top, on a new page, or when focus enters it. Small wobbles are ignored.
+ */
+function useCompactOnScroll(path: string) {
+  const [on, setOn] = useState(false)
+  const [seen, setSeen] = useState(path)
+  if (seen !== path) {
+    setSeen(path)
+    setOn(false)
+  }
+  useEffect(() => {
+    let last = window.scrollY
+    let travel = 0
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const y = window.scrollY
+      const d = y - last
+      last = y
+      if (y < 48) {
+        travel = 0
+        setOn(false)
+        return
+      }
+      travel = Math.sign(d) === Math.sign(travel) ? travel + d : d
+      if (travel > 28) setOn(true)
+      else if (travel < -18) setOn(false)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+    }
+  }, [])
+  return { on, open: () => setOn(false) }
 }
 
 function TabIcon({ tab, active, initial }: { tab: string; active: boolean; initial: string }) {
