@@ -1,0 +1,3675 @@
+{
+  "version": 1,
+  "traditions": [
+    {
+      "slug": "chinese",
+      "name": "Chinese",
+      "parent": null,
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "China",
+      "kind": "national",
+      "intro": "China cooks across a continent of regional styles, from fiery Sichuan to delicate Cantonese. The wok, the steamer and the cleaver are its core tools, and soy sauce, ginger, scallion and rice wine its shared vocabulary.",
+      "dishes": [
+        {
+          "name": "Peking duck",
+          "note": "Lacquered roast duck carved at the table, wrapped in thin pancakes"
+        },
+        {
+          "name": "Kung pao chicken",
+          "note": "Diced chicken stir-fried with peanuts, dried chilies and Sichuan pepper"
+        },
+        {
+          "name": "Jiaozi",
+          "note": "Boiled or pan-fried dumplings, a Lunar New Year essential"
+        },
+        {
+          "name": "Hot and sour soup",
+          "note": "Thickened broth sharpened with vinegar and white pepper"
+        },
+        {
+          "name": "Yangzhou fried rice",
+          "note": "Wok-fried rice with egg, shrimp and scallion"
+        }
+      ],
+      "porkNote": "Pork is the default meat in much Chinese cooking; Peking duck, kung pao chicken and beef chow fun are pork-free.",
+      "osm": [
+        "chinese"
+      ],
+      "motif": "lantern",
+      "stampWord": "CHINESE"
+    },
+    {
+      "slug": "sichuan",
+      "name": "Sichuan",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Sichuan Province & Chongqing, China",
+      "kind": "regional",
+      "intro": "Sichuan cooking pairs dried chilies with the citrusy, lip-tingling Sichuan peppercorn, a combination called mala. Fermented broad-bean paste (doubanjiang) gives depth to the braises, stir-fries and bubbling hot pots of Chengdu and Chongqing.",
+      "dishes": [
+        {
+          "name": "Mapo tofu",
+          "note": "Soft tofu in chili bean sauce with minced meat and ground Sichuan pepper"
+        },
+        {
+          "name": "Dan dan noodles",
+          "note": "Noodles with chili oil, preserved vegetables and crisp minced pork"
+        },
+        {
+          "name": "Twice-cooked pork",
+          "note": "Boiled pork belly sliced and stir-fried with leeks and bean paste"
+        },
+        {
+          "name": "Fish-fragrant eggplant",
+          "note": "Eggplant in a sweet, sour, garlicky chili sauce (no fish involved)"
+        },
+        {
+          "name": "Shui zhu yu",
+          "note": "Fish slices poached in a broth flooded with chili oil and peppercorns"
+        }
+      ],
+      "porkNote": "Minced pork hides in mapo tofu, dan dan noodles and dry-fried beans; kung pao chicken and shui zhu yu are pork-free.",
+      "osm": [
+        "sichuan",
+        "szechuan",
+        "szechwan"
+      ],
+      "motif": "chili",
+      "stampWord": "SICHUAN"
+    },
+    {
+      "slug": "cantonese",
+      "name": "Cantonese",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Guangdong Province, China",
+      "kind": "regional",
+      "intro": "From Guangdong, Cantonese cooking prizes freshness and wok hei, the smoky breath of a searing wok. It is the home of yum cha and dim sum, glossy roast meats hung in shop windows, and whole fish steamed with ginger and scallion.",
+      "dishes": [
+        {
+          "name": "Har gow",
+          "note": "Shrimp dumplings in a translucent wheat-starch wrapper"
+        },
+        {
+          "name": "Char siu",
+          "note": "Honey-glazed barbecued pork, roasted on hooks"
+        },
+        {
+          "name": "Steamed fish",
+          "note": "Whole fish steamed, then dressed with soy, ginger, scallion and hot oil"
+        },
+        {
+          "name": "Wonton noodle soup",
+          "note": "Shrimp wontons and springy egg noodles in clear broth"
+        },
+        {
+          "name": "Beef chow fun",
+          "note": "Wide rice noodles seared with beef, bean sprouts and soy"
+        }
+      ],
+      "porkNote": "Char siu, roast pork belly and siu mai are pork; har gow, beef chow fun and steamed fish are pork-free.",
+      "osm": [
+        "cantonese",
+        "dim_sum"
+      ],
+      "motif": "teapot",
+      "stampWord": "CANTONESE"
+    },
+    {
+      "slug": "hunan",
+      "name": "Hunan",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Hunan Province, China",
+      "kind": "regional",
+      "intro": "Hunan cooking is hot and sour rather than numbing, built on fresh and pickled chilies, smoked cured meats and fermented black beans. Dishes from Changsha and the Xiang River valley are bold, oily and deeply savoury.",
+      "dishes": [
+        {
+          "name": "Duo jiao yu tou",
+          "note": "Fish head steamed under a blanket of chopped salted chilies"
+        },
+        {
+          "name": "Hong shao rou",
+          "note": "Pork belly red-braised in soy, sugar and spices"
+        },
+        {
+          "name": "Xiaochao rou",
+          "note": "Farmhouse stir-fry of sliced pork with green chilies"
+        },
+        {
+          "name": "Smoked pork with garlic shoots",
+          "note": "Hunan cured, smoked pork (la rou) stir-fried with garlic stems"
+        },
+        {
+          "name": "Changsha stinky tofu",
+          "note": "Black fermented tofu, deep-fried and topped with chili sauce"
+        }
+      ],
+      "porkNote": "Smoked and red-braised pork are Hunan staples; the chili-topped steamed fish head is a pork-free signature.",
+      "osm": [
+        "hunan",
+        "hunanese"
+      ],
+      "motif": "fish",
+      "stampWord": "HUNAN"
+    },
+    {
+      "slug": "shanghainese",
+      "name": "Shanghainese",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Shanghai & the Jiangnan region, China",
+      "kind": "regional",
+      "intro": "Shanghai and the surrounding Jiangnan region favour a sweeter, richer style: dark soy and rock sugar, Shaoxing rice wine and black vinegar. Its soup dumplings, red-braised meats and wine-steeped 'drunken' dishes are celebrated across China.",
+      "dishes": [
+        {
+          "name": "Xiaolongbao",
+          "note": "Pleated steamed dumplings filled with pork and hot broth"
+        },
+        {
+          "name": "Shengjian bao",
+          "note": "Pan-fried buns with crisp bottoms and juicy pork filling"
+        },
+        {
+          "name": "Hong shao rou",
+          "note": "Pork belly braised until glossy in soy, sugar and rice wine"
+        },
+        {
+          "name": "Drunken chicken",
+          "note": "Poached chicken marinated cold in Shaoxing wine"
+        },
+        {
+          "name": "Scallion oil noodles",
+          "note": "Thin noodles tossed with fried scallion oil and soy"
+        }
+      ],
+      "porkNote": "Soup dumplings, pan-fried buns and red-braised belly are pork; drunken chicken and scallion oil noodles usually aren't.",
+      "osm": [
+        "shanghainese",
+        "shanghai"
+      ],
+      "motif": "dumpling",
+      "stampWord": "SHANGHAI"
+    },
+    {
+      "slug": "northern-chinese",
+      "name": "Northern Chinese",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Beijing, Shandong & Northeast China",
+      "kind": "regional",
+      "intro": "In China's wheat-growing north, noodles, steamed buns and dumplings take the place of rice. Beijing's kitchens gave the world Peking duck, while the northeast (Dongbei) adds hearty stews, pickled cabbage and crisp sweet-and-sour pork.",
+      "dishes": [
+        {
+          "name": "Peking duck",
+          "note": "Crisp-skinned roast duck with pancakes, scallion and sweet bean sauce"
+        },
+        {
+          "name": "Jiaozi",
+          "note": "Hand-folded boiled dumplings, dipped in black vinegar"
+        },
+        {
+          "name": "Zhajiang mian",
+          "note": "Wheat noodles with fried soybean paste and minced pork"
+        },
+        {
+          "name": "Guo bao rou",
+          "note": "Dongbei-style battered pork slices in a sweet-sour glaze"
+        },
+        {
+          "name": "Jianbing",
+          "note": "Street crepe with egg, scallion, sauce and a crisp cracker"
+        }
+      ],
+      "porkNote": "Pork fills many jiaozi and zhajiang mian; Peking duck, lamb skewers and egg-and-chive dumplings are pork-free.",
+      "osm": [
+        "northern_chinese",
+        "beijing",
+        "dongbei"
+      ],
+      "motif": "wheat",
+      "stampWord": "NORTH CHINA"
+    },
+    {
+      "slug": "lanzhou",
+      "name": "Lanzhou & Northwest",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Gansu & Shaanxi, Northwest China",
+      "kind": "regional",
+      "intro": "China's northwest is noodle country. In Lanzhou, Hui Muslim cooks hand-pull beef noodles to order for a clear, spiced broth, while Shaanxi's Xi'an is known for wide biangbiang noodles, cumin-scented lamb and rou jia mo, the stuffed flatbread.",
+      "dishes": [
+        {
+          "name": "Lanzhou beef noodle soup",
+          "note": "Hand-pulled noodles in clear beef broth with radish, chili oil and herbs"
+        },
+        {
+          "name": "Biangbiang noodles",
+          "note": "Belt-wide Shaanxi noodles splashed with sizzling chili oil"
+        },
+        {
+          "name": "Rou jia mo",
+          "note": "Crisp flatbread stuffed with chopped braised meat"
+        },
+        {
+          "name": "Yangrou paomo",
+          "note": "Xi'an lamb soup with torn pieces of unleavened bread"
+        },
+        {
+          "name": "Liangpi",
+          "note": "Cold, slippery wheat-starch noodles with chili oil and vinegar"
+        }
+      ],
+      "porkNote": "Lanzhou noodle shops are traditionally halal (Hui Muslim); Xi'an rou jia mo is often pork, so ask.",
+      "osm": [
+        "lanzhou",
+        "shaanxi"
+      ],
+      "motif": "noodles",
+      "stampWord": "LANZHOU"
+    },
+    {
+      "slug": "yunnan",
+      "name": "Yunnan",
+      "parent": "chinese",
+      "region": "east-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Yunnan Province, China",
+      "kind": "regional",
+      "intro": "Bordering Myanmar, Laos and Vietnam, Yunnan cooks with wild mushrooms, fresh herbs and sour-spicy flavours close to Southeast Asia's. Rice noodles (mixian) are everywhere, and Xuanwei cured ham is prized across China.",
+      "dishes": [
+        {
+          "name": "Crossing-the-bridge noodles",
+          "note": "Scalding broth, raw toppings and rice noodles assembled at the table"
+        },
+        {
+          "name": "Qiguo ji",
+          "note": "Chicken steamed in a special clay pot that collects its own broth"
+        },
+        {
+          "name": "Wild mushroom stir-fry",
+          "note": "Seasonal foraged mushrooms, often cooked with dried chilies"
+        },
+        {
+          "name": "Erkuai",
+          "note": "Pounded rice cakes, stir-fried or grilled, from Tengchong"
+        },
+        {
+          "name": "Rubing",
+          "note": "Pan-fried fresh goat's milk cheese"
+        }
+      ],
+      "porkNote": "Ham and minced pork often top rice noodles; steam-pot chicken and wild mushroom dishes are pork-free.",
+      "osm": [
+        "yunnan",
+        "yunnanese"
+      ],
+      "motif": "mountain",
+      "stampWord": "YUNNAN"
+    },
+    {
+      "slug": "hong-kong",
+      "name": "Hong Kong",
+      "parent": null,
+      "region": "east-asia",
+      "countries": [
+        "HK"
+      ],
+      "origin": "Hong Kong",
+      "kind": "regional",
+      "intro": "Hong Kong's food blends Cantonese roots with over a century of British influence. Cha chaan teng diners serve silky milk tea, pineapple buns and macaroni soup, while roast-meat shops and street stalls keep things fast and lively.",
+      "dishes": [
+        {
+          "name": "Hong Kong milk tea",
+          "note": "Strong black tea strained through cloth, mixed with evaporated milk"
+        },
+        {
+          "name": "Pineapple bun",
+          "note": "Soft sweet bun with a crackly sugar crust (no pineapple inside)"
+        },
+        {
+          "name": "Egg tart",
+          "note": "Pastry shell filled with smooth baked egg custard"
+        },
+        {
+          "name": "Hong Kong French toast",
+          "note": "Deep-fried toast with peanut butter, butter and syrup"
+        },
+        {
+          "name": "Curry fish balls",
+          "note": "Street-stall fish balls simmered in curry sauce"
+        }
+      ],
+      "porkNote": "Char siu, ham and pork chop buns are common; milk tea, curry fish balls and French toast are pork-free.",
+      "osm": [
+        "hong_kong",
+        "cha_chaan_teng"
+      ],
+      "motif": "wave",
+      "stampWord": "HONG KONG"
+    },
+    {
+      "slug": "taiwanese",
+      "name": "Taiwanese",
+      "parent": null,
+      "region": "east-asia",
+      "countries": [
+        "TW"
+      ],
+      "origin": "Taiwan",
+      "kind": "national",
+      "intro": "Taiwan's cooking draws on Fujianese roots, Japanese-era influence and dishes brought by mainland arrivals after 1949. Night markets are its heart: braised pork rice, oyster omelettes, fried chicken cutlets and bubble tea, invented there in the 1980s.",
+      "dishes": [
+        {
+          "name": "Beef noodle soup",
+          "note": "Red-braised beef and chewy noodles in a rich, spiced broth"
+        },
+        {
+          "name": "Lu rou fan",
+          "note": "Rice topped with soy-braised minced pork belly"
+        },
+        {
+          "name": "Oyster omelette",
+          "note": "Night-market omelette with oysters, sweet potato starch and sauce"
+        },
+        {
+          "name": "Gua bao",
+          "note": "Steamed folded bun with braised pork, pickled greens and peanuts"
+        },
+        {
+          "name": "Bubble tea",
+          "note": "Sweet milk tea with chewy tapioca pearls"
+        }
+      ],
+      "porkNote": "Braised pork rice and gua bao centre on pork; beef noodle soup, oyster omelette and popcorn chicken don't.",
+      "osm": [
+        "taiwanese"
+      ],
+      "motif": "bowl",
+      "stampWord": "TAIWANESE"
+    },
+    {
+      "slug": "japanese",
+      "name": "Japanese",
+      "parent": null,
+      "region": "east-asia",
+      "countries": [
+        "JP"
+      ],
+      "origin": "Japan",
+      "kind": "national",
+      "intro": "Japanese cooking is built on dashi (a broth of kombu and bonito), soy, miso and short-grain rice, with deep respect for the seasons. Washoku is on UNESCO's heritage list, and beyond sushi it spans ramen shops, izakaya pubs and tempura counters.",
+      "dishes": [
+        {
+          "name": "Nigiri sushi",
+          "note": "Hand-pressed vinegared rice topped with raw or cooked fish"
+        },
+        {
+          "name": "Ramen",
+          "note": "Wheat noodles in broth, styled by region: shoyu, miso, shio, tonkotsu"
+        },
+        {
+          "name": "Tempura",
+          "note": "Seafood and vegetables in a light, crisp batter"
+        },
+        {
+          "name": "Yakitori",
+          "note": "Chicken skewers grilled over charcoal with salt or tare glaze"
+        },
+        {
+          "name": "Udon",
+          "note": "Thick wheat noodles in a light dashi broth"
+        }
+      ],
+      "porkNote": "Tonkotsu broth, chashu and tonkatsu are pork; sushi, tempura, udon and chicken yakitori are pork-free bets.",
+      "osm": [
+        "japanese",
+        "sushi",
+        "ramen",
+        "izakaya",
+        "udon",
+        "soba",
+        "yakitori",
+        "tempura",
+        "teppanyaki"
+      ],
+      "motif": "sushi",
+      "stampWord": "JAPANESE"
+    },
+    {
+      "slug": "korean",
+      "name": "Korean",
+      "parent": null,
+      "region": "east-asia",
+      "countries": [
+        "KR",
+        "KP"
+      ],
+      "origin": "Korean Peninsula",
+      "kind": "national",
+      "intro": "Korean meals revolve around rice, soup and an array of banchan side dishes, led by fermented kimchi. Gochujang chili paste, doenjang soybean paste, sesame and garlic give it a punchy depth, and tabletop barbecue is a social ritual.",
+      "dishes": [
+        {
+          "name": "Bibimbap",
+          "note": "Rice topped with vegetables, egg, meat and gochujang, mixed at the table"
+        },
+        {
+          "name": "Bulgogi",
+          "note": "Thin slices of soy-marinated beef, grilled or pan-seared"
+        },
+        {
+          "name": "Kimchi jjigae",
+          "note": "Bubbling stew of aged kimchi, tofu and often pork"
+        },
+        {
+          "name": "Samgyeopsal",
+          "note": "Thick pork belly grilled at the table, wrapped in lettuce"
+        },
+        {
+          "name": "Tteokbokki",
+          "note": "Chewy rice cakes in sweet-spicy gochujang sauce"
+        }
+      ],
+      "porkNote": "Pork belly barbecue and kimchi stew with pork are common; bulgogi, galbi and bibimbap are beef or vegetable-based.",
+      "osm": [
+        "korean",
+        "korean_bbq"
+      ],
+      "motif": "grill",
+      "stampWord": "KOREAN"
+    },
+    {
+      "slug": "mongolian",
+      "name": "Mongolian",
+      "parent": null,
+      "region": "east-asia",
+      "countries": [
+        "MN"
+      ],
+      "origin": "Mongolia",
+      "kind": "national",
+      "intro": "Mongolia's herding cuisine is built on mutton, beef, dairy and flour, with few vegetables or spices. Steamed and fried dumplings, hand-cut noodles and salty milk tea sustain herders through long steppe winters.",
+      "dishes": [
+        {
+          "name": "Buuz",
+          "note": "Steamed mutton or beef dumplings, a must at Lunar New Year (Tsagaan Sar)"
+        },
+        {
+          "name": "Khuushuur",
+          "note": "Flat, deep-fried pastries filled with minced meat"
+        },
+        {
+          "name": "Tsuivan",
+          "note": "Hand-cut noodles stir-fried with meat and vegetables"
+        },
+        {
+          "name": "Khorkhog",
+          "note": "Mutton cooked with hot stones in a sealed container"
+        },
+        {
+          "name": "Suutei tsai",
+          "note": "Salted milk tea, drunk throughout the day"
+        }
+      ],
+      "porkNote": null,
+      "osm": [],
+      "motif": "pot",
+      "stampWord": "MONGOLIAN"
+    },
+    {
+      "slug": "vietnamese",
+      "name": "Vietnamese",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "VN"
+      ],
+      "origin": "Vietnam",
+      "kind": "national",
+      "intro": "Vietnamese cooking balances fish sauce, lime, chili and sugar with heaps of fresh herbs: mint, Thai basil, perilla and cilantro. Clear, slow-simmered broths, rice noodles and rice-paper rolls run from Hanoi in the north to Saigon in the south.",
+      "dishes": [
+        {
+          "name": "Pho",
+          "note": "Rice noodle soup in spiced beef or chicken broth, with herbs and lime"
+        },
+        {
+          "name": "Banh mi",
+          "note": "Crisp baguette with meats or pâté, pickled carrot, cilantro and chili"
+        },
+        {
+          "name": "Bun cha",
+          "note": "Hanoi's grilled pork patties with rice vermicelli and dipping sauce"
+        },
+        {
+          "name": "Goi cuon",
+          "note": "Fresh rice-paper rolls with shrimp, herbs and vermicelli"
+        },
+        {
+          "name": "Bun bo Hue",
+          "note": "Spicy lemongrass beef noodle soup from the old capital, Hue"
+        }
+      ],
+      "porkNote": "Banh mi, bun cha and spring rolls often contain pork; pho bo (beef) and pho ga (chicken) are pork-free staples.",
+      "osm": [
+        "vietnamese",
+        "pho",
+        "banh_mi"
+      ],
+      "motif": "bowl",
+      "stampWord": "VIETNAMESE"
+    },
+    {
+      "slug": "thai",
+      "name": "Thai",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "TH"
+      ],
+      "origin": "Thailand",
+      "kind": "national",
+      "intro": "Thai cooking juggles sour, sweet, salty and spicy in a single dish, using lemongrass, galangal, makrut lime leaf, fish sauce and palm sugar. Curry pastes are pounded in a mortar, and regional styles range from central curries to northern noodle soups.",
+      "dishes": [
+        {
+          "name": "Tom yum goong",
+          "note": "Hot and sour shrimp soup with lemongrass and galangal"
+        },
+        {
+          "name": "Green curry",
+          "note": "Coconut curry with green chili paste, Thai basil and eggplant"
+        },
+        {
+          "name": "Pad thai",
+          "note": "Stir-fried rice noodles with tamarind, egg, peanuts and shrimp or tofu"
+        },
+        {
+          "name": "Massaman curry",
+          "note": "Mild, rich curry with whole spices, potatoes and peanuts"
+        },
+        {
+          "name": "Khao soi",
+          "note": "Northern curry noodle soup topped with crispy noodles"
+        }
+      ],
+      "porkNote": "Pork is common in stir-fries and street snacks; tom yum goong, massaman curry and shrimp pad thai avoid it.",
+      "osm": [
+        "thai"
+      ],
+      "motif": "leaf",
+      "stampWord": "THAI"
+    },
+    {
+      "slug": "isan",
+      "name": "Isan (Northeastern Thai)",
+      "parent": "thai",
+      "region": "southeast-asia",
+      "countries": [
+        "TH"
+      ],
+      "origin": "Isan, Northeastern Thailand",
+      "kind": "regional",
+      "intro": "Isan, Thailand's northeast, shares its language and much of its food with neighbouring Laos. Meals centre on sticky rice eaten by hand, with lime-and-chili salads, grilled meats and pla ra, a pungent fermented fish sauce.",
+      "dishes": [
+        {
+          "name": "Som tam",
+          "note": "Green papaya pounded with lime, chili, fish sauce and tomato"
+        },
+        {
+          "name": "Larb",
+          "note": "Minced meat salad with lime, mint and toasted rice powder"
+        },
+        {
+          "name": "Gai yang",
+          "note": "Marinated grilled chicken, served with sticky rice and dipping sauce"
+        },
+        {
+          "name": "Nam tok",
+          "note": "Sliced grilled meat tossed like larb with chili and herbs"
+        },
+        {
+          "name": "Sai krok Isan",
+          "note": "Fermented sour sausage of pork and rice, grilled"
+        }
+      ],
+      "porkNote": "Larb, nam tok and Isan sausage often use pork; gai yang chicken and som tam are pork-free picks.",
+      "osm": [
+        "isan",
+        "isaan"
+      ],
+      "motif": "grill",
+      "stampWord": "ISAN"
+    },
+    {
+      "slug": "filipino",
+      "name": "Filipino",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "PH"
+      ],
+      "origin": "Philippines",
+      "kind": "national",
+      "intro": "Filipino food layers Austronesian roots with Spanish colonial, Chinese and American influences. Vinegar, soy, calamansi and garlic define it: think tangy adobo, sour tamarind sinigang and festive, whole-roasted lechon.",
+      "dishes": [
+        {
+          "name": "Adobo",
+          "note": "Chicken or pork braised in vinegar, soy, garlic, bay leaf and pepper"
+        },
+        {
+          "name": "Sinigang",
+          "note": "Sour tamarind soup with vegetables and pork, shrimp or fish"
+        },
+        {
+          "name": "Lechon",
+          "note": "Whole pig spit-roasted until the skin crackles"
+        },
+        {
+          "name": "Pancit",
+          "note": "Stir-fried noodles with vegetables and meat, served for long life"
+        },
+        {
+          "name": "Halo-halo",
+          "note": "Shaved ice with ube, sweet beans, fruit, leche flan and evaporated milk"
+        }
+      ],
+      "porkNote": "Pork is central (lechon, sisig, often adobo). Look for chicken adobo, shrimp sinigang or grilled bangus (milkfish).",
+      "osm": [
+        "filipino",
+        "philippine"
+      ],
+      "motif": "sun",
+      "stampWord": "FILIPINO"
+    },
+    {
+      "slug": "indonesian",
+      "name": "Indonesian",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "ID"
+      ],
+      "origin": "Indonesia",
+      "kind": "national",
+      "intro": "Across thousands of islands, Indonesian cooking builds on spice pastes (bumbu) of shallot, garlic, chili, turmeric and galangal, plus sweet soy sauce and fiery sambal. Padang's rich curries and Java's satay stalls are national favourites.",
+      "dishes": [
+        {
+          "name": "Nasi goreng",
+          "note": "Fried rice with kecap manis, shallots and a fried egg"
+        },
+        {
+          "name": "Rendang",
+          "note": "Beef slow-cooked in coconut milk and spices until dark and dry"
+        },
+        {
+          "name": "Sate ayam",
+          "note": "Chicken skewers grilled over charcoal with peanut sauce"
+        },
+        {
+          "name": "Gado-gado",
+          "note": "Blanched vegetables, tofu, tempeh and egg with peanut sauce"
+        },
+        {
+          "name": "Soto ayam",
+          "note": "Turmeric-yellow chicken soup with noodles and herbs"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "indonesian"
+      ],
+      "motif": "skewer",
+      "stampWord": "INDONESIAN"
+    },
+    {
+      "slug": "malaysian",
+      "name": "Malaysian",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "MY"
+      ],
+      "origin": "Malaysia",
+      "kind": "national",
+      "intro": "Malaysian food is a meeting of Malay, Chinese and Indian kitchens. Coconut milk, belacan shrimp paste, lemongrass and pandan run through dishes eaten from hawker stalls and late-night mamak shops.",
+      "dishes": [
+        {
+          "name": "Nasi lemak",
+          "note": "Coconut rice with sambal, fried anchovies, peanuts, cucumber and egg"
+        },
+        {
+          "name": "Roti canai",
+          "note": "Flaky griddled flatbread served with dal or curry"
+        },
+        {
+          "name": "Char kway teow",
+          "note": "Flat rice noodles wok-fried with prawns, cockles and egg"
+        },
+        {
+          "name": "Penang asam laksa",
+          "note": "Sour tamarind and mackerel broth with thick rice noodles"
+        },
+        {
+          "name": "Satay",
+          "note": "Grilled marinated skewers with peanut sauce and rice cakes"
+        }
+      ],
+      "porkNote": "Malay dishes are halal; Chinese-Malaysian ones like char kway teow (lard, sausage) and bak kut teh may use pork.",
+      "osm": [
+        "malaysian",
+        "malay"
+      ],
+      "motif": "flatbread",
+      "stampWord": "MALAYSIAN"
+    },
+    {
+      "slug": "singaporean",
+      "name": "Singaporean",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "SG"
+      ],
+      "origin": "Singapore",
+      "kind": "national",
+      "intro": "Singapore's hawker centres, recognised by UNESCO in 2020, serve Chinese, Malay, Indian and Peranakan dishes side by side. Hainanese chicken rice, chili crab and laksa are the island's calling cards.",
+      "dishes": [
+        {
+          "name": "Hainanese chicken rice",
+          "note": "Poached chicken with rice cooked in chicken stock, chili and ginger"
+        },
+        {
+          "name": "Chili crab",
+          "note": "Whole crab in a sweet, savoury tomato-chili sauce"
+        },
+        {
+          "name": "Laksa",
+          "note": "Spicy coconut curry noodle soup with prawns and cockles"
+        },
+        {
+          "name": "Kaya toast",
+          "note": "Toast with coconut-pandan jam and butter, plus soft-boiled eggs"
+        },
+        {
+          "name": "Bak kut teh",
+          "note": "Peppery, garlicky pork rib soup"
+        }
+      ],
+      "porkNote": "Bak kut teh and char siu are pork; chicken rice, chili crab and kaya toast are pork-free.",
+      "osm": [
+        "singaporean"
+      ],
+      "motif": "star",
+      "stampWord": "SINGAPOREAN"
+    },
+    {
+      "slug": "burmese",
+      "name": "Burmese",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "MM"
+      ],
+      "origin": "Myanmar (Burma)",
+      "kind": "national",
+      "intro": "Myanmar's cooking sits between India, China and Thailand, built on fish sauce, dried shrimp, turmeric and slow-cooked curries. Salads (thoke) are a highlight, including the famous one made with fermented tea leaves.",
+      "dishes": [
+        {
+          "name": "Mohinga",
+          "note": "Rice noodles in lemongrass fish broth, the national breakfast"
+        },
+        {
+          "name": "Lahpet thoke",
+          "note": "Fermented tea leaf salad with crunchy beans, peanuts and garlic"
+        },
+        {
+          "name": "Ohn no khao swe",
+          "note": "Coconut chicken noodle soup with egg and crisp fritters"
+        },
+        {
+          "name": "Shan noodles",
+          "note": "Rice noodles with a tomato-based chicken or pork sauce"
+        },
+        {
+          "name": "Burmese chicken curry",
+          "note": "Oil-rich curry slow-cooked with onion, garlic, ginger and turmeric"
+        }
+      ],
+      "porkNote": "Pork appears in some curries and Shan noodles; mohinga (fish) and tea leaf salad are pork-free.",
+      "osm": [
+        "burmese",
+        "myanmar"
+      ],
+      "motif": "teapot",
+      "stampWord": "BURMESE"
+    },
+    {
+      "slug": "cambodian",
+      "name": "Cambodian (Khmer)",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "KH"
+      ],
+      "origin": "Cambodia",
+      "kind": "national",
+      "intro": "Khmer cooking is gentler on chili than its neighbours', built on kroeung, a lemongrass, galangal and turmeric paste, and prahok, a fermented fish paste. Rice, freshwater fish and sour-fresh soups anchor everyday meals.",
+      "dishes": [
+        {
+          "name": "Fish amok",
+          "note": "Fish steamed in a coconut-kroeung custard, often in banana leaf"
+        },
+        {
+          "name": "Lok lak",
+          "note": "Stir-fried marinated beef with a lime and black pepper dip"
+        },
+        {
+          "name": "Kuy teav",
+          "note": "Rice noodle soup in clear broth, a breakfast favourite"
+        },
+        {
+          "name": "Nom banh chok",
+          "note": "Fresh rice noodles with green fish curry and raw vegetables"
+        },
+        {
+          "name": "Samlor korko",
+          "note": "Hearty stirred soup of vegetables, kroeung and toasted rice"
+        }
+      ],
+      "porkNote": "Kuy teav broth is usually pork-based; fish amok, beef lok lak and nom banh chok are pork-free.",
+      "osm": [
+        "cambodian",
+        "khmer"
+      ],
+      "motif": "fish",
+      "stampWord": "CAMBODIAN"
+    },
+    {
+      "slug": "laotian",
+      "name": "Lao",
+      "parent": null,
+      "region": "southeast-asia",
+      "countries": [
+        "LA"
+      ],
+      "origin": "Laos",
+      "kind": "national",
+      "intro": "Sticky rice is the soul of Lao eating, rolled by hand to scoop up herb-laden larb, fiery jeow dips and grilled meats. Padaek, a chunky fermented fish sauce, gives the cuisine its funky depth.",
+      "dishes": [
+        {
+          "name": "Larb",
+          "note": "Minced meat or fish salad with lime, herbs and toasted rice, the national dish"
+        },
+        {
+          "name": "Tam mak hoong",
+          "note": "Lao papaya salad, funkier than Thai som tam thanks to padaek"
+        },
+        {
+          "name": "Khao piak sen",
+          "note": "Thick, chewy rice noodles in chicken broth"
+        },
+        {
+          "name": "Sai oua",
+          "note": "Herby grilled sausage with lemongrass and makrut lime"
+        },
+        {
+          "name": "Mok pa",
+          "note": "Fish steamed with herbs in banana leaf"
+        }
+      ],
+      "porkNote": "Sai oua and many larbs use pork; chicken larb, khao piak sen and mok pa (steamed fish) are pork-free.",
+      "osm": [
+        "lao",
+        "laotian"
+      ],
+      "motif": "rice",
+      "stampWord": "LAO"
+    },
+    {
+      "slug": "indian",
+      "name": "Indian",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "India",
+      "kind": "national",
+      "intro": "India's cooking is really dozens of regional cuisines, united by masterful spicing: whole spices bloomed in hot ghee or oil (tadka), layered masalas and slow-cooked dals. Wheat breads dominate the north, rice and coconut the south and coasts.",
+      "dishes": [
+        {
+          "name": "Butter chicken",
+          "note": "Tandoori chicken in a mild, creamy tomato and butter sauce"
+        },
+        {
+          "name": "Biryani",
+          "note": "Fragrant layered rice and meat, cooked with whole spices and saffron"
+        },
+        {
+          "name": "Chana masala",
+          "note": "Chickpeas simmered in a tangy onion-tomato masala"
+        },
+        {
+          "name": "Palak paneer",
+          "note": "Fresh cheese cubes in a spiced spinach purée"
+        },
+        {
+          "name": "Samosa",
+          "note": "Fried pastry filled with spiced potato and peas"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "indian"
+      ],
+      "motif": "pot",
+      "stampWord": "INDIAN"
+    },
+    {
+      "slug": "punjabi",
+      "name": "Punjabi",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "Punjab, India",
+      "kind": "regional",
+      "intro": "Punjab, India's breadbasket, gave the world much of the tandoor-cooked, butter-rich food people picture as 'Indian'. Expect wheat rotis and naan, creamy black dal, paneer, mustard greens and tall glasses of lassi.",
+      "dishes": [
+        {
+          "name": "Sarson da saag",
+          "note": "Slow-cooked mustard greens, eaten with makki di roti (cornbread)"
+        },
+        {
+          "name": "Dal makhani",
+          "note": "Black lentils and kidney beans simmered for hours with butter and cream"
+        },
+        {
+          "name": "Chole bhature",
+          "note": "Spiced chickpeas with puffy deep-fried bread"
+        },
+        {
+          "name": "Tandoori chicken",
+          "note": "Yogurt-and-spice marinated chicken roasted in a clay tandoor"
+        },
+        {
+          "name": "Amritsari kulcha",
+          "note": "Stuffed leavened flatbread from Amritsar, baked in a tandoor"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "punjabi"
+      ],
+      "motif": "wheat",
+      "stampWord": "PUNJABI"
+    },
+    {
+      "slug": "south-indian",
+      "name": "South Indian",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "Tamil Nadu, Kerala, Karnataka, Andhra Pradesh & Telangana",
+      "kind": "regional",
+      "intro": "South Indian cooking runs on rice, lentils, coconut, curry leaves, tamarind and mustard seed. Fermented rice-and-lentil batters become crisp dosas and fluffy idlis, and a full meal is often served on a banana leaf.",
+      "dishes": [
+        {
+          "name": "Masala dosa",
+          "note": "Crisp fermented rice-lentil crepe wrapped around spiced potato"
+        },
+        {
+          "name": "Idli",
+          "note": "Soft steamed rice-lentil cakes with chutney and sambar"
+        },
+        {
+          "name": "Sambar",
+          "note": "Tangy lentil and vegetable stew with tamarind"
+        },
+        {
+          "name": "Medu vada",
+          "note": "Crisp, savoury lentil doughnuts"
+        },
+        {
+          "name": "Chettinad chicken",
+          "note": "Tamil Nadu chicken curry heavy with black pepper and roasted spices"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "south_indian",
+        "kerala",
+        "chettinad",
+        "udupi"
+      ],
+      "motif": "leaf",
+      "stampWord": "SOUTH INDIAN"
+    },
+    {
+      "slug": "gujarati",
+      "name": "Gujarati",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "Gujarat, India",
+      "kind": "regional",
+      "intro": "Gujarat's largely vegetarian cooking balances sweet, salty and tangy, often with a little jaggery in the dal. Steamed and fried snacks (farsan) are a specialty, and the Gujarati thali is a parade of small dishes.",
+      "dishes": [
+        {
+          "name": "Dhokla",
+          "note": "Spongy steamed cake of fermented gram-flour batter"
+        },
+        {
+          "name": "Khandvi",
+          "note": "Soft gram-flour rolls tempered with mustard seed and coconut"
+        },
+        {
+          "name": "Undhiyu",
+          "note": "Winter casserole of mixed vegetables and fenugreek dumplings"
+        },
+        {
+          "name": "Thepla",
+          "note": "Spiced fenugreek flatbread, a travel and breakfast staple"
+        },
+        {
+          "name": "Gujarati kadhi",
+          "note": "Thin, sweet-sour yogurt and gram-flour soup"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "gujarati"
+      ],
+      "motif": "bowl",
+      "stampWord": "GUJARATI"
+    },
+    {
+      "slug": "bengali",
+      "name": "Bengali",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "West Bengal, India",
+      "kind": "regional",
+      "intro": "Bengali cooking loves fish, rice and mustard in every form: seeds, oil and pungent paste. Panch phoron, a five-seed spice blend, perfumes vegetables, and Kolkata is famous for milk-based sweets like rasgulla and sandesh.",
+      "dishes": [
+        {
+          "name": "Shorshe ilish",
+          "note": "Hilsa fish cooked in a sharp mustard sauce"
+        },
+        {
+          "name": "Macher jhol",
+          "note": "Light, everyday fish curry with potato"
+        },
+        {
+          "name": "Kosha mangsho",
+          "note": "Mutton slow-fried with onions and spices until dark and rich"
+        },
+        {
+          "name": "Kolkata biryani",
+          "note": "Delicately spiced biryani with potato and boiled egg"
+        },
+        {
+          "name": "Mishti doi",
+          "note": "Sweet caramelised yogurt set in clay pots"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "bengali"
+      ],
+      "motif": "fish",
+      "stampWord": "BENGALI"
+    },
+    {
+      "slug": "hyderabadi",
+      "name": "Hyderabadi",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "Hyderabad, Telangana, India",
+      "kind": "regional",
+      "intro": "Hyderabad's cooking grew from the kitchens of the Nizams, blending Mughal and Persian techniques with Telugu chilies, tamarind and curry leaves. Its dum biryani, with rice and marinated meat sealed and slow-cooked together, is legendary.",
+      "dishes": [
+        {
+          "name": "Hyderabadi dum biryani",
+          "note": "Raw marinated meat layered with rice, sealed and slow-cooked"
+        },
+        {
+          "name": "Haleem",
+          "note": "Slow-pounded porridge of wheat, lentils and meat, a Ramadan favourite"
+        },
+        {
+          "name": "Mirchi ka salan",
+          "note": "Chilies in a peanut, sesame and tamarind gravy, served with biryani"
+        },
+        {
+          "name": "Double ka meetha",
+          "note": "Fried bread soaked in saffron-cardamom milk"
+        },
+        {
+          "name": "Qubani ka meetha",
+          "note": "Stewed dried apricot dessert, often with cream"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "hyderabadi"
+      ],
+      "motif": "rice",
+      "stampWord": "HYDERABADI"
+    },
+    {
+      "slug": "goan",
+      "name": "Goan",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "Goa, India",
+      "kind": "regional",
+      "intro": "More than 450 years of Portuguese rule left Goa with a cuisine of coconut, kokum, toddy vinegar and red Kashmiri chilies. Seafood dominates the coast, and Catholic Goan kitchens are among the few in India built around pork.",
+      "dishes": [
+        {
+          "name": "Pork vindaloo",
+          "note": "Fiery, vinegar-sharp pork curry from the Portuguese carne de vinha d'alhos"
+        },
+        {
+          "name": "Goan fish curry",
+          "note": "Coconut curry soured with kokum or tamarind, eaten with rice"
+        },
+        {
+          "name": "Chicken xacuti",
+          "note": "Chicken in a gravy of roasted coconut and many spices"
+        },
+        {
+          "name": "Prawn balchão",
+          "note": "Prawns in a tangy, pickle-like chili-vinegar sauce"
+        },
+        {
+          "name": "Bebinca",
+          "note": "Layered coconut-milk and egg cake, a Christmas sweet"
+        }
+      ],
+      "porkNote": "Vindaloo and sorpotel are traditionally pork; fish curry rice and chicken xacuti are pork-free.",
+      "osm": [
+        "goan"
+      ],
+      "motif": "wave",
+      "stampWord": "GOAN"
+    },
+    {
+      "slug": "indo-chinese",
+      "name": "Indo-Chinese (Hakka)",
+      "parent": "indian",
+      "region": "south-asia",
+      "countries": [
+        "IN"
+      ],
+      "origin": "Kolkata's Chinese community, India",
+      "kind": "regional",
+      "intro": "Indo-Chinese food grew out of Kolkata's Hakka Chinese community, who adapted wok cooking to Indian tastes with green chili, garlic, ginger, soy and vinegar. Its chili chicken, Manchurian and Hakka noodles are now loved across South Asia and its diaspora.",
+      "dishes": [
+        {
+          "name": "Chili chicken",
+          "note": "Battered chicken tossed with green chili, peppers and soy"
+        },
+        {
+          "name": "Gobi Manchurian",
+          "note": "Fried cauliflower in a garlicky soy-chili sauce"
+        },
+        {
+          "name": "Hakka noodles",
+          "note": "Stir-fried noodles with vegetables, soy and vinegar"
+        },
+        {
+          "name": "Schezwan fried rice",
+          "note": "Fried rice with a fiery red chili-garlic sauce"
+        },
+        {
+          "name": "Manchow soup",
+          "note": "Spicy, soy-dark soup topped with crispy fried noodles"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "indo_chinese",
+        "indian_chinese",
+        "hakka"
+      ],
+      "motif": "noodles",
+      "stampWord": "INDO-CHINESE"
+    },
+    {
+      "slug": "pakistani",
+      "name": "Pakistani",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "PK"
+      ],
+      "origin": "Pakistan",
+      "kind": "national",
+      "intro": "Pakistani cooking is meat-forward and generous with ghee, sharing roots with North Indian and Central Asian food. Karahi cooked fast over high heat, charcoal-grilled kebabs and slow-cooked nihari are favourites, eaten with naan or roti.",
+      "dishes": [
+        {
+          "name": "Chicken karahi",
+          "note": "Chicken cooked hard in a wok-like karahi with tomato, ginger and chili"
+        },
+        {
+          "name": "Nihari",
+          "note": "Beef shank stewed overnight in a rich, spiced gravy"
+        },
+        {
+          "name": "Chapli kebab",
+          "note": "Peshawar's flat, spiced minced-beef patties, pan-fried"
+        },
+        {
+          "name": "Sindhi biryani",
+          "note": "Spicy biryani with potatoes, tomatoes and dried plums"
+        },
+        {
+          "name": "Halwa puri",
+          "note": "Breakfast of fried puri, semolina halwa and chickpea curry"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "pakistani"
+      ],
+      "motif": "grill",
+      "stampWord": "PAKISTANI"
+    },
+    {
+      "slug": "sri-lankan",
+      "name": "Sri Lankan",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "LK"
+      ],
+      "origin": "Sri Lanka",
+      "kind": "national",
+      "intro": "Sri Lankan food is fiery, coconut-rich and aromatic, using roasted curry powders, Maldive fish, pandan and the island's native cinnamon. Rice and curry is the everyday meal, while hoppers and clattering kottu roti rule the evening.",
+      "dishes": [
+        {
+          "name": "Kottu roti",
+          "note": "Chopped flatbread stir-fried on a griddle with egg, veg and curry"
+        },
+        {
+          "name": "Hoppers",
+          "note": "Bowl-shaped fermented rice-coconut pancakes, often with an egg"
+        },
+        {
+          "name": "String hoppers",
+          "note": "Steamed nests of rice-flour noodles, eaten with curry"
+        },
+        {
+          "name": "Lamprais",
+          "note": "Dutch Burgher parcel of rice, curries and sambol baked in banana leaf"
+        },
+        {
+          "name": "Pol sambol",
+          "note": "Fresh coconut relish with chili, onion and lime"
+        }
+      ],
+      "porkNote": "Mostly chicken, fish, mutton and veg, but black pork curry is a classic and lamprais can include pork.",
+      "osm": [
+        "sri_lankan"
+      ],
+      "motif": "teapot",
+      "stampWord": "SRI LANKAN"
+    },
+    {
+      "slug": "bangladeshi",
+      "name": "Bangladeshi",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "BD"
+      ],
+      "origin": "Bangladesh",
+      "kind": "national",
+      "intro": "Bangladeshi cooking shares Bengali roots with West Bengal, with river fish (above all hilsa), rice, mustard oil and green chilies at its core. Old Dhaka adds rich Mughal-era biryanis, and festive meals feature slow-cooked beef and mutton.",
+      "dishes": [
+        {
+          "name": "Kacchi biryani",
+          "note": "Old Dhaka biryani of raw marinated mutton and potato, slow-cooked"
+        },
+        {
+          "name": "Bhorta",
+          "note": "Mashed vegetables or fish with mustard oil, chili and onion"
+        },
+        {
+          "name": "Bhuna khichuri",
+          "note": "Spiced rice and lentils, a rainy-day favourite"
+        },
+        {
+          "name": "Kala bhuna",
+          "note": "Chittagong-style beef slow-fried until nearly black"
+        },
+        {
+          "name": "Pitha",
+          "note": "Rice-flour cakes, steamed or fried, made in winter"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "bangladeshi"
+      ],
+      "motif": "sun",
+      "stampWord": "BANGLADESHI"
+    },
+    {
+      "slug": "nepali",
+      "name": "Nepali",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "NP"
+      ],
+      "origin": "Nepal",
+      "kind": "national",
+      "intro": "Nepal's everyday meal is dal bhat: lentil soup, rice and vegetable curry, often eaten twice a day. Himalayan and Newar traditions add momo dumplings, timur (a relative of Sichuan pepper) and fermented greens called gundruk.",
+      "dishes": [
+        {
+          "name": "Dal bhat",
+          "note": "Lentil soup with rice, vegetable curry and pickle (achar)"
+        },
+        {
+          "name": "Momo",
+          "note": "Steamed dumplings with a spicy tomato-sesame dipping sauce"
+        },
+        {
+          "name": "Sel roti",
+          "note": "Sweet, ring-shaped fried rice-flour bread made at festivals"
+        },
+        {
+          "name": "Chatamari",
+          "note": "Newar rice-flour crepe topped with egg or minced meat"
+        },
+        {
+          "name": "Sekuwa",
+          "note": "Spiced meat skewers grilled over wood fire"
+        }
+      ],
+      "porkNote": "Momos are usually chicken, buffalo or vegetable, but pork momos exist, so check the filling.",
+      "osm": [
+        "nepalese",
+        "nepali"
+      ],
+      "motif": "dumpling",
+      "stampWord": "NEPALI"
+    },
+    {
+      "slug": "tibetan",
+      "name": "Tibetan",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Tibetan Plateau",
+      "kind": "regional",
+      "intro": "Tibetan cooking is shaped by altitude: roasted barley flour (tsampa), yak meat and dairy, and salty butter tea against the cold. Hearty momos and noodle soups are the staples of Tibetan kitchens from Lhasa to the diaspora.",
+      "dishes": [
+        {
+          "name": "Momo",
+          "note": "Pleated dumplings, usually beef or vegetable, steamed or fried"
+        },
+        {
+          "name": "Thenthuk",
+          "note": "Soup of hand-pulled flat noodle pieces with meat and greens"
+        },
+        {
+          "name": "Shapaley",
+          "note": "Fried bread pockets stuffed with seasoned meat"
+        },
+        {
+          "name": "Tsampa",
+          "note": "Roasted barley flour kneaded with butter tea"
+        },
+        {
+          "name": "Po cha",
+          "note": "Butter tea churned with salt"
+        }
+      ],
+      "porkNote": "Momos are usually beef, chicken or vegetable; some kitchens offer pork, so check the filling.",
+      "osm": [
+        "tibetan"
+      ],
+      "motif": "mountain",
+      "stampWord": "TIBETAN"
+    },
+    {
+      "slug": "afghan",
+      "name": "Afghan",
+      "parent": null,
+      "region": "south-asia",
+      "countries": [
+        "AF"
+      ],
+      "origin": "Afghanistan",
+      "kind": "national",
+      "intro": "Afghan cooking sits at a Silk Road crossroads between Persia, Central Asia and the subcontinent. Rice pilaf with carrots and raisins is the centrepiece, served with kebabs, yogurt-topped dumplings and long ovals of naan.",
+      "dishes": [
+        {
+          "name": "Kabuli pulao",
+          "note": "Rice with tender lamb, caramelised carrots and raisins; the national dish"
+        },
+        {
+          "name": "Mantu",
+          "note": "Beef-and-onion dumplings with yogurt and a lentil or tomato sauce"
+        },
+        {
+          "name": "Ashak",
+          "note": "Leek-filled dumplings with garlic yogurt and minced meat sauce"
+        },
+        {
+          "name": "Bolani",
+          "note": "Thin flatbread stuffed with potato or leeks, pan-fried"
+        },
+        {
+          "name": "Chopan kebab",
+          "note": "Shepherd-style lamb chunks grilled on skewers"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "afghan",
+        "afghani"
+      ],
+      "motif": "flatbread",
+      "stampWord": "AFGHAN"
+    },
+    {
+      "slug": "uzbek",
+      "name": "Uzbek",
+      "parent": null,
+      "region": "central-asia",
+      "countries": [
+        "UZ"
+      ],
+      "origin": "Uzbekistan",
+      "kind": "national",
+      "intro": "Uzbek cooking is the food of the Silk Road oasis cities: Tashkent, Samarkand and Bukhara. Plov, rice slow-cooked with lamb, carrots and cumin in a cast-iron kazan, is the national dish, alongside tandoor-baked bread and samsa.",
+      "dishes": [
+        {
+          "name": "Plov",
+          "note": "Rice cooked with lamb, yellow carrots, chickpeas and cumin"
+        },
+        {
+          "name": "Samsa",
+          "note": "Flaky pastries of lamb and onion baked on the tandoor wall"
+        },
+        {
+          "name": "Lagman",
+          "note": "Hand-pulled noodles with a meat and vegetable sauce"
+        },
+        {
+          "name": "Manti",
+          "note": "Large steamed dumplings of minced lamb and onion"
+        },
+        {
+          "name": "Non",
+          "note": "Round tandoor bread with a stamped, patterned centre"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "uzbek"
+      ],
+      "motif": "pot",
+      "stampWord": "UZBEK"
+    },
+    {
+      "slug": "georgian",
+      "name": "Georgian",
+      "parent": null,
+      "region": "central-asia",
+      "countries": [
+        "GE"
+      ],
+      "origin": "Georgia",
+      "kind": "national",
+      "intro": "Georgian cooking is famous for its generous feasts (supra), led by a toastmaster. Walnuts, pomegranate, fresh herbs and tangy plum sauce define it, and wine made in buried clay qvevri carries one of the world's oldest winemaking traditions.",
+      "dishes": [
+        {
+          "name": "Khachapuri",
+          "note": "Cheese-filled bread; the Adjarian boat version has egg and butter"
+        },
+        {
+          "name": "Khinkali",
+          "note": "Twisted dumplings full of spiced meat and broth, eaten by hand"
+        },
+        {
+          "name": "Pkhali",
+          "note": "Minced greens or beets bound with walnut paste and herbs"
+        },
+        {
+          "name": "Badrijani nigvzit",
+          "note": "Fried eggplant rolled around garlicky walnut paste"
+        },
+        {
+          "name": "Mtsvadi",
+          "note": "Meat skewers grilled over vine cuttings"
+        }
+      ],
+      "porkNote": "Khinkali are often a pork-beef mix and mtsvadi is classically pork; khachapuri and walnut dishes are pork-free.",
+      "osm": [
+        "georgian"
+      ],
+      "motif": "cheese",
+      "stampWord": "GEORGIAN"
+    },
+    {
+      "slug": "armenian",
+      "name": "Armenian",
+      "parent": null,
+      "region": "central-asia",
+      "countries": [
+        "AM"
+      ],
+      "origin": "Armenia",
+      "kind": "national",
+      "intro": "Armenian cooking is built on lamb, bulgur, apricots, fresh herbs and lavash, a thin flatbread whose making is on UNESCO's heritage list. Grilled khorovats and harissa, a wheat porridge slow-cooked for hours, mark celebrations.",
+      "dishes": [
+        {
+          "name": "Khorovats",
+          "note": "Armenian barbecue of skewered meat and vegetables"
+        },
+        {
+          "name": "Dolma",
+          "note": "Grape or cabbage leaves stuffed with spiced meat and rice"
+        },
+        {
+          "name": "Lahmajun",
+          "note": "Thin flatbread topped with spiced minced meat and herbs"
+        },
+        {
+          "name": "Harissa",
+          "note": "Wheat and chicken or lamb beaten into a thick porridge"
+        },
+        {
+          "name": "Ghapama",
+          "note": "Pumpkin stuffed with rice, dried fruit and honey, then baked"
+        }
+      ],
+      "porkNote": "Khorovats is often pork in Armenia, so ask; dolma, lahmajun and harissa are typically pork-free.",
+      "osm": [
+        "armenian"
+      ],
+      "motif": "flatbread",
+      "stampWord": "ARMENIAN"
+    },
+    {
+      "slug": "azerbaijani",
+      "name": "Azerbaijani",
+      "parent": null,
+      "region": "central-asia",
+      "countries": [
+        "AZ"
+      ],
+      "origin": "Azerbaijan",
+      "kind": "national",
+      "intro": "Azerbaijani cooking blends Persian, Turkic and Caucasian traditions, with saffron plov, fresh herbs, chestnuts and dried fruit. Lamb dominates, tea is poured into pear-shaped armudu glasses, and dolma-making is on UNESCO's heritage list.",
+      "dishes": [
+        {
+          "name": "Shah plov",
+          "note": "Saffron rice, lamb and dried fruit baked inside a crisp lavash crust"
+        },
+        {
+          "name": "Dolma",
+          "note": "Vine leaves, cabbage or vegetables stuffed with lamb and rice"
+        },
+        {
+          "name": "Dushbara",
+          "note": "Tiny lamb dumplings served in broth"
+        },
+        {
+          "name": "Qutab",
+          "note": "Thin half-moon flatbreads filled with greens, meat or pumpkin"
+        },
+        {
+          "name": "Lyulya kebab",
+          "note": "Minced lamb pressed onto skewers and grilled"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "azerbaijani"
+      ],
+      "motif": "teapot",
+      "stampWord": "AZERBAIJANI"
+    },
+    {
+      "slug": "uyghur",
+      "name": "Uyghur",
+      "parent": null,
+      "region": "central-asia",
+      "countries": [
+        "CN"
+      ],
+      "origin": "Xinjiang, China",
+      "kind": "regional",
+      "intro": "The Uyghur people of Xinjiang cook Central Asian food with a Chinese accent: hand-pulled laghman noodles, cumin-dusted lamb skewers and tandoor-baked breads. Halal by tradition, it shares dishes like polo and samsa with Uzbekistan.",
+      "dishes": [
+        {
+          "name": "Laghman",
+          "note": "Hand-pulled noodles with lamb, peppers and tomato"
+        },
+        {
+          "name": "Kawap",
+          "note": "Lamb skewers grilled with cumin and chili"
+        },
+        {
+          "name": "Polo",
+          "note": "Pilaf of rice, lamb and carrots"
+        },
+        {
+          "name": "Dapanji",
+          "note": "'Big plate chicken': chicken and potato stew in chili sauce over wide noodles"
+        },
+        {
+          "name": "Samsa",
+          "note": "Tandoor-baked pastries filled with lamb and onion"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "uyghur",
+        "uighur",
+        "xinjiang"
+      ],
+      "motif": "skewer",
+      "stampWord": "UYGHUR"
+    },
+    {
+      "slug": "persian",
+      "name": "Persian",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "IR"
+      ],
+      "origin": "Iran",
+      "kind": "national",
+      "intro": "Persian cooking is subtle and fragrant: saffron, dried lime, rosewater and pomegranate, with fresh herbs eaten by the handful. Rice is an art, steamed fluffy with a golden crust (tahdig) and served with slow-simmered stews and kebabs.",
+      "dishes": [
+        {
+          "name": "Chelow kabab",
+          "note": "Saffron rice with grilled kabab koobideh and charred tomato"
+        },
+        {
+          "name": "Ghormeh sabzi",
+          "note": "Herb stew with kidney beans, dried lime and lamb or beef"
+        },
+        {
+          "name": "Fesenjan",
+          "note": "Chicken or duck in a sweet-sour walnut and pomegranate sauce"
+        },
+        {
+          "name": "Tahdig",
+          "note": "The crisp golden crust from the bottom of the rice pot"
+        },
+        {
+          "name": "Ash reshteh",
+          "note": "Thick noodle, bean and herb soup topped with kashk and mint"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "persian",
+        "iranian"
+      ],
+      "motif": "rice",
+      "stampWord": "PERSIAN"
+    },
+    {
+      "slug": "turkish",
+      "name": "Turkish",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "TR"
+      ],
+      "origin": "Turkey",
+      "kind": "national",
+      "intro": "Turkish cooking draws on Ottoman palace kitchens and Anatolian village traditions: kebabs over charcoal, olive-oil vegetables, yogurt, flaky börek and syrupy baklava. Breakfasts are lavish, and Turkish coffee culture is on UNESCO's heritage list.",
+      "dishes": [
+        {
+          "name": "İskender kebab",
+          "note": "Döner over bread with tomato sauce, yogurt and browned butter"
+        },
+        {
+          "name": "Lahmacun",
+          "note": "Thin flatbread topped with spiced minced meat, rolled with herbs"
+        },
+        {
+          "name": "Mantı",
+          "note": "Tiny meat dumplings with garlic yogurt and chili butter"
+        },
+        {
+          "name": "Pide",
+          "note": "Boat-shaped flatbread baked with cheese, meat or egg"
+        },
+        {
+          "name": "Baklava",
+          "note": "Layers of filo, pistachio or walnut, and syrup"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "turkish",
+        "doner"
+      ],
+      "motif": "coffee",
+      "stampWord": "TURKISH"
+    },
+    {
+      "slug": "lebanese",
+      "name": "Lebanese",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "LB"
+      ],
+      "origin": "Lebanon",
+      "kind": "national",
+      "intro": "Lebanese cooking is celebrated for mezze, a spread of small plates built on olive oil, lemon, garlic, parsley and sesame. Tabbouleh, hummus and smoky baba ghanoush lead into charcoal-grilled meats, and kibbeh is a national favourite.",
+      "dishes": [
+        {
+          "name": "Tabbouleh",
+          "note": "Parsley-heavy salad with fine bulgur, tomato, mint and lemon"
+        },
+        {
+          "name": "Hummus",
+          "note": "Chickpeas blended with tahini, lemon and garlic"
+        },
+        {
+          "name": "Kibbeh",
+          "note": "Bulgur and minced lamb shells stuffed with spiced meat and pine nuts"
+        },
+        {
+          "name": "Fattoush",
+          "note": "Salad with toasted pita, sumac and pomegranate molasses"
+        },
+        {
+          "name": "Manakish",
+          "note": "Flatbread baked with za'atar and olive oil, or cheese"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "lebanese"
+      ],
+      "motif": "leaf",
+      "stampWord": "LEBANESE"
+    },
+    {
+      "slug": "syrian",
+      "name": "Syrian",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "SY"
+      ],
+      "origin": "Syria",
+      "kind": "national",
+      "intro": "Syrian cooking, centred on Damascus and Aleppo, is one of the great Levantine traditions. Aleppo, an old Silk Road hub, is known for spiced kebabs, Aleppo pepper and many kinds of kibbeh; Damascus for fatteh and its sweets.",
+      "dishes": [
+        {
+          "name": "Muhammara",
+          "note": "Dip of roasted red pepper, walnuts and pomegranate molasses"
+        },
+        {
+          "name": "Kebab karaz",
+          "note": "Aleppo meatballs cooked in a sour cherry sauce"
+        },
+        {
+          "name": "Fatteh",
+          "note": "Toasted bread, chickpeas and garlic yogurt, topped with ghee and pine nuts"
+        },
+        {
+          "name": "Shakriyeh",
+          "note": "Meat gently cooked in a warm yogurt sauce"
+        },
+        {
+          "name": "Halawet el jibn",
+          "note": "Sweet cheese-semolina rolls filled with cream, with syrup"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "syrian"
+      ],
+      "motif": "pastry",
+      "stampWord": "SYRIAN"
+    },
+    {
+      "slug": "palestinian",
+      "name": "Palestinian",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "PS"
+      ],
+      "origin": "Palestine",
+      "kind": "national",
+      "intro": "Palestinian cooking is rooted in olive groves and wheat fields: olive oil, za'atar, sumac and freekeh (roasted green wheat). Maqluba, flipped upside down at the table, and musakhan, sumac chicken on taboon bread, anchor family meals.",
+      "dishes": [
+        {
+          "name": "Musakhan",
+          "note": "Roast chicken on taboon bread with sumac-soaked onions and olive oil"
+        },
+        {
+          "name": "Maqluba",
+          "note": "Rice, fried vegetables and meat cooked in layers and inverted to serve"
+        },
+        {
+          "name": "Knafeh nabulsieh",
+          "note": "Nablus's warm white cheese pastry soaked in syrup"
+        },
+        {
+          "name": "Falafel",
+          "note": "Fried patties of ground chickpeas and herbs"
+        },
+        {
+          "name": "Mujaddara",
+          "note": "Lentils and rice or bulgur topped with deeply fried onions"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "palestinian"
+      ],
+      "motif": "olive",
+      "stampWord": "PALESTINIAN"
+    },
+    {
+      "slug": "iraqi",
+      "name": "Iraqi",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "IQ"
+      ],
+      "origin": "Iraq",
+      "kind": "national",
+      "intro": "Iraqi cooking descends from Mesopotamia and Abbasid Baghdad, with rice, dates, lamb and river fish at its heart. Dried black lime, cardamom and baharat scent stews served over rice, and masgouf is a riverside ritual.",
+      "dishes": [
+        {
+          "name": "Masgouf",
+          "note": "Butterflied carp slow-grilled beside an open wood fire"
+        },
+        {
+          "name": "Dolma",
+          "note": "Mixed stuffed vegetables and vine leaves cooked in a tangy broth"
+        },
+        {
+          "name": "Quzi",
+          "note": "Slow-roasted lamb over spiced rice with nuts and raisins"
+        },
+        {
+          "name": "Kubba Mosul",
+          "note": "Large, flat discs of bulgur stuffed with spiced meat"
+        },
+        {
+          "name": "Kleicha",
+          "note": "Cookies filled with dates or nuts, scented with cardamom"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "iraqi"
+      ],
+      "motif": "fish",
+      "stampWord": "IRAQI"
+    },
+    {
+      "slug": "yemeni",
+      "name": "Yemeni",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "YE"
+      ],
+      "origin": "Yemen",
+      "kind": "national",
+      "intro": "Yemeni cooking is hearty and aromatic, scented with hawaij spice blends and whipped fenugreek. Meat is slow-cooked in pits for mandi, saltah arrives bubbling in a stone pot, and the port of Mocha gave its name to coffee.",
+      "dishes": [
+        {
+          "name": "Mandi",
+          "note": "Rice and lamb or chicken cooked in an underground oven"
+        },
+        {
+          "name": "Saltah",
+          "note": "Meat stew topped with frothy fenugreek, served bubbling in a stone pot"
+        },
+        {
+          "name": "Fahsa",
+          "note": "Shredded lamb stew, cooked like saltah and eaten with bread"
+        },
+        {
+          "name": "Malawah",
+          "note": "Flaky, layered pan-fried flatbread"
+        },
+        {
+          "name": "Bint al-sahn",
+          "note": "Layered honey bread scattered with black seed"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "yemeni"
+      ],
+      "motif": "pot",
+      "stampWord": "YEMENI"
+    },
+    {
+      "slug": "israeli",
+      "name": "Israeli",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "IL"
+      ],
+      "origin": "Israel",
+      "kind": "national",
+      "intro": "Israeli cooking is young and eclectic, mixing Levantine staples like hummus and falafel with dishes brought by Jewish communities from North Africa, Yemen, Iraq and Eastern Europe. Think sabich, shakshuka, chopped salad and warm pita.",
+      "dishes": [
+        {
+          "name": "Sabich",
+          "note": "Pita with fried eggplant, hard-boiled egg, tahini and amba"
+        },
+        {
+          "name": "Shakshuka",
+          "note": "Eggs poached in spiced tomato and pepper sauce"
+        },
+        {
+          "name": "Falafel",
+          "note": "Fried chickpea balls stuffed in pita with salad and tahini"
+        },
+        {
+          "name": "Jachnun",
+          "note": "Yemenite Jewish rolled pastry slow-baked overnight for Shabbat"
+        },
+        {
+          "name": "Israeli salad",
+          "note": "Finely diced cucumber and tomato with lemon and oil"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "israeli"
+      ],
+      "motif": "flatbread",
+      "stampWord": "ISRAELI"
+    },
+    {
+      "slug": "egyptian",
+      "name": "Egyptian",
+      "parent": null,
+      "region": "africa",
+      "countries": [
+        "EG"
+      ],
+      "origin": "Egypt",
+      "kind": "national",
+      "intro": "Egyptian food is rooted in the Nile: fava beans, lentils, rice and round baladi bread feed the country daily. Ful medames, green fava-bean falafel (ta'ameya) and koshari, a hearty mix of rice, lentils and pasta, are beloved street meals.",
+      "dishes": [
+        {
+          "name": "Koshari",
+          "note": "Rice, lentils, pasta and chickpeas with spiced tomato sauce and crisp onions"
+        },
+        {
+          "name": "Ful medames",
+          "note": "Slow-cooked fava beans with olive oil, cumin and lemon"
+        },
+        {
+          "name": "Ta'ameya",
+          "note": "Falafel made from fava beans and green herbs"
+        },
+        {
+          "name": "Molokhia",
+          "note": "Silky jute-leaf soup with garlic and coriander"
+        },
+        {
+          "name": "Feteer meshaltet",
+          "note": "Flaky, many-layered pastry rich with ghee"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "egyptian"
+      ],
+      "motif": "sun",
+      "stampWord": "EGYPTIAN"
+    },
+    {
+      "slug": "moroccan",
+      "name": "Moroccan",
+      "parent": null,
+      "region": "africa",
+      "countries": [
+        "MA"
+      ],
+      "origin": "Morocco",
+      "kind": "national",
+      "intro": "Moroccan cooking layers Amazigh (Berber), Arab, Andalusian and French influences into slow-cooked tagines, couscous and sweet-savoury pastries. Preserved lemon, ras el hanout, saffron and cumin perfume the food, and mint tea is poured from a height.",
+      "dishes": [
+        {
+          "name": "Tagine",
+          "note": "Stew slow-cooked in a cone-lidded clay pot, e.g. chicken, lemon and olive"
+        },
+        {
+          "name": "Couscous",
+          "note": "Steamed semolina with vegetables and meat, traditional on Fridays"
+        },
+        {
+          "name": "Pastilla",
+          "note": "Flaky pie of pigeon or chicken, almonds and cinnamon sugar"
+        },
+        {
+          "name": "Harira",
+          "note": "Tomato, lentil and chickpea soup, a Ramadan staple"
+        },
+        {
+          "name": "Zaalouk",
+          "note": "Smoky cooked salad of eggplant, tomato and garlic"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "moroccan"
+      ],
+      "motif": "lantern",
+      "stampWord": "MOROCCAN"
+    },
+    {
+      "slug": "ethiopian",
+      "name": "Ethiopian",
+      "parent": null,
+      "region": "africa",
+      "countries": [
+        "ET"
+      ],
+      "origin": "Ethiopia",
+      "kind": "national",
+      "intro": "Ethiopian meals are served on injera, a spongy, sour flatbread of fermented teff that doubles as plate and utensil. Berbere spice and spiced butter (niter kibbeh) flavour stews called wat, and Orthodox fasting days have made vegan dishes a deep tradition.",
+      "dishes": [
+        {
+          "name": "Doro wat",
+          "note": "Chicken and hard-boiled egg slow-cooked in a deep red berbere sauce"
+        },
+        {
+          "name": "Kitfo",
+          "note": "Minced raw or lightly warmed beef with spiced butter and mitmita"
+        },
+        {
+          "name": "Shiro",
+          "note": "Smooth stew of spiced chickpea or broad-bean flour"
+        },
+        {
+          "name": "Tibs",
+          "note": "Sautéed cubes of meat with onion, rosemary and chili"
+        },
+        {
+          "name": "Beyaynetu",
+          "note": "Vegan combination platter of lentils, greens and vegetables on injera"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "ethiopian"
+      ],
+      "motif": "coffee",
+      "stampWord": "ETHIOPIAN"
+    },
+    {
+      "slug": "eritrean",
+      "name": "Eritrean",
+      "parent": null,
+      "region": "africa",
+      "countries": [
+        "ER"
+      ],
+      "origin": "Eritrea",
+      "kind": "national",
+      "intro": "Eritrean cooking shares injera, berbere and slow-cooked stews with Ethiopia, while the Red Sea coast adds fish and decades of Italian rule left pasta and espresso in daily life. Zigni and shiro are home staples.",
+      "dishes": [
+        {
+          "name": "Zigni",
+          "note": "Beef or chicken stew in a rich berbere sauce"
+        },
+        {
+          "name": "Shiro",
+          "note": "Spiced chickpea-flour stew, eaten with injera"
+        },
+        {
+          "name": "Fata",
+          "note": "Torn bread soaked in spiced tomato sauce, topped with yogurt and egg"
+        },
+        {
+          "name": "Kicha fit-fit",
+          "note": "Shredded flatbread tossed with spiced butter and berbere"
+        },
+        {
+          "name": "Pasta al sugo",
+          "note": "Pasta in a berbere-spiced tomato meat sauce, an Italian-era favourite"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "eritrean"
+      ],
+      "motif": "flatbread",
+      "stampWord": "ERITREAN"
+    },
+    {
+      "slug": "somali",
+      "name": "Somali",
+      "parent": null,
+      "region": "africa",
+      "countries": [
+        "SO"
+      ],
+      "origin": "Somalia",
+      "kind": "national",
+      "intro": "Somali cooking reflects centuries of Indian Ocean trade, blending East African staples with Arab, Indian and Italian influences. Spiced rice with goat or camel, a banana eaten alongside, and pasta (baasto) from the Italian era are everyday favourites.",
+      "dishes": [
+        {
+          "name": "Bariis iskukaris",
+          "note": "Rice cooked with xawaash spices, often served with goat or lamb"
+        },
+        {
+          "name": "Suqaar",
+          "note": "Small cubes of meat sautéed with vegetables and spices"
+        },
+        {
+          "name": "Canjeero",
+          "note": "Spongy, fermented pancake-like flatbread, eaten at breakfast"
+        },
+        {
+          "name": "Sambuusa",
+          "note": "Fried triangular pastries filled with spiced meat"
+        },
+        {
+          "name": "Baasto",
+          "note": "Pasta with a spiced meat sauce, often with banana on the side"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "somali"
+      ],
+      "motif": "rice",
+      "stampWord": "SOMALI"
+    },
+    {
+      "slug": "west-african",
+      "name": "West & Central African",
+      "parent": null,
+      "region": "africa",
+      "countries": [
+        "NG",
+        "GH",
+        "SN",
+        "CM",
+        "CD"
+      ],
+      "origin": "West & Central Africa",
+      "kind": "cross-border",
+      "intro": "Across West and Central Africa, meals pair a starchy staple (fufu, rice, cassava or plantain) with rich soups and stews of palm oil, peanuts, leafy greens and smoked fish. Fierce debates over whose jollof rice is best are part of the fun.",
+      "dishes": [
+        {
+          "name": "Jollof rice",
+          "note": "Rice cooked in a smoky tomato and pepper sauce"
+        },
+        {
+          "name": "Fufu",
+          "note": "Smooth, stretchy pounded cassava, yam or plantain, eaten with soup"
+        },
+        {
+          "name": "Groundnut stew",
+          "note": "Peanut-based stew with chicken or beef and chili"
+        },
+        {
+          "name": "Ndolé",
+          "note": "Cameroonian stew of bitter leaves, peanuts and shrimp or meat"
+        },
+        {
+          "name": "Moambe chicken",
+          "note": "Congolese chicken stewed in palm-nut sauce"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "west_african",
+        "cameroonian",
+        "congolese",
+        "ivorian",
+        "liberian",
+        "sierra_leonean"
+      ],
+      "motif": "pot",
+      "stampWord": "WEST AFRICA"
+    },
+    {
+      "slug": "nigerian",
+      "name": "Nigerian",
+      "parent": "west-african",
+      "region": "africa",
+      "countries": [
+        "NG"
+      ],
+      "origin": "Nigeria",
+      "kind": "national",
+      "intro": "Nigeria's many peoples cook with palm oil, scotch bonnets, ground crayfish and egusi melon seeds. Party jollof, pounded yam with rich soups, and suya, spicy peanut-dusted grilled beef from the Hausa north, are national obsessions.",
+      "dishes": [
+        {
+          "name": "Jollof rice",
+          "note": "Smoky 'party' jollof, cooked in a tomato and pepper base"
+        },
+        {
+          "name": "Egusi soup",
+          "note": "Thick stew of ground melon seeds, greens and meat or fish"
+        },
+        {
+          "name": "Pounded yam",
+          "note": "Smooth, dense yam dough for scooping up soup"
+        },
+        {
+          "name": "Suya",
+          "note": "Thin beef skewers rubbed with spicy peanut yaji and grilled"
+        },
+        {
+          "name": "Moi moi",
+          "note": "Steamed pudding of blended black-eyed peas and peppers"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "nigerian"
+      ],
+      "motif": "skewer",
+      "stampWord": "NIGERIAN"
+    },
+    {
+      "slug": "ghanaian",
+      "name": "Ghanaian",
+      "parent": "west-african",
+      "region": "africa",
+      "countries": [
+        "GH"
+      ],
+      "origin": "Ghana",
+      "kind": "national",
+      "intro": "Ghanaian cooking is built on fermented corn and cassava doughs, plantain, peanuts and tomato stews, fired up with shito, a dark chili sauce made with dried fish. Fufu with light soup and waakye from roadside stalls are daily staples.",
+      "dishes": [
+        {
+          "name": "Waakye",
+          "note": "Rice and beans cooked with sorghum leaves, served with shito and extras"
+        },
+        {
+          "name": "Banku and tilapia",
+          "note": "Fermented corn-cassava dough with grilled fish and pepper sauce"
+        },
+        {
+          "name": "Kenkey",
+          "note": "Fermented corn dough steamed in husks, eaten with fried fish"
+        },
+        {
+          "name": "Red-red",
+          "note": "Black-eyed peas stewed in red palm oil with fried plantain"
+        },
+        {
+          "name": "Kelewele",
+          "note": "Fried plantain cubes spiced with ginger and chili"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "ghanaian"
+      ],
+      "motif": "star",
+      "stampWord": "GHANAIAN"
+    },
+    {
+      "slug": "senegalese",
+      "name": "Senegalese",
+      "parent": "west-african",
+      "region": "africa",
+      "countries": [
+        "SN"
+      ],
+      "origin": "Senegal",
+      "kind": "national",
+      "intro": "Senegal's Atlantic coast fills its kitchens with fish, and thieboudienne, fish and broken rice in tomato sauce, has been on UNESCO's heritage list since 2021. Tangy onion-lemon yassa, peanut mafé and hibiscus bissap round out the table.",
+      "dishes": [
+        {
+          "name": "Thieboudienne",
+          "note": "Fish, broken rice and vegetables in a tomato sauce; the national dish"
+        },
+        {
+          "name": "Yassa",
+          "note": "Chicken or fish in a sharp sauce of lemon and slow-cooked onions"
+        },
+        {
+          "name": "Mafé",
+          "note": "Rich peanut stew with meat and vegetables"
+        },
+        {
+          "name": "Thiakry",
+          "note": "Sweet millet couscous with yogurt or sour milk"
+        },
+        {
+          "name": "Bissap",
+          "note": "Chilled hibiscus drink, often with mint"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "senegalese"
+      ],
+      "motif": "fish",
+      "stampWord": "SENEGALESE"
+    },
+    {
+      "slug": "jamaican",
+      "name": "Jamaican",
+      "parent": null,
+      "region": "caribbean",
+      "countries": [
+        "JM"
+      ],
+      "origin": "Jamaica",
+      "kind": "national",
+      "intro": "Jamaican cooking fuses West African, Taíno, Indian, Chinese and British influences. Scotch bonnet and allspice (pimento) power jerk seasoning, cooked over pimento wood, while curry goat, oxtail and ackee with saltfish fill the table.",
+      "dishes": [
+        {
+          "name": "Jerk chicken",
+          "note": "Chicken marinated in scotch bonnet, allspice and thyme, then smoked"
+        },
+        {
+          "name": "Ackee and saltfish",
+          "note": "The national dish: ackee fruit sautéed with salt cod and peppers"
+        },
+        {
+          "name": "Curry goat",
+          "note": "Goat slow-cooked in a Jamaican curry with potatoes"
+        },
+        {
+          "name": "Oxtail",
+          "note": "Oxtail braised until sticky with butter beans and allspice"
+        },
+        {
+          "name": "Jamaican patty",
+          "note": "Golden turmeric pastry filled with spiced beef"
+        }
+      ],
+      "porkNote": "Jerk pork is a classic; jerk chicken, curry goat and ackee and saltfish are pork-free staples.",
+      "osm": [
+        "jamaican"
+      ],
+      "motif": "grill",
+      "stampWord": "JAMAICAN"
+    },
+    {
+      "slug": "trinidadian",
+      "name": "Trinidadian & Tobagonian",
+      "parent": null,
+      "region": "caribbean",
+      "countries": [
+        "TT"
+      ],
+      "origin": "Trinidad and Tobago",
+      "kind": "national",
+      "intro": "Trinidad and Tobago's food reflects African, Indian, Chinese, Spanish and Indigenous heritage. Indian roots gave doubles and roti, African traditions gave callaloo and pelau, and green seasoning, a blend of culantro, thyme and garlic, is everywhere.",
+      "dishes": [
+        {
+          "name": "Doubles",
+          "note": "Two soft fried breads (bara) with curried chickpeas and chutneys"
+        },
+        {
+          "name": "Roti",
+          "note": "Dhalpuri or buss-up-shut flatbread wrapped around curried meat or veg"
+        },
+        {
+          "name": "Pelau",
+          "note": "One-pot rice with caramelised chicken and pigeon peas"
+        },
+        {
+          "name": "Callaloo",
+          "note": "Dasheen leaves cooked down with okra and coconut milk"
+        },
+        {
+          "name": "Bake and shark",
+          "note": "Fried bread stuffed with fried shark and sauces, a beach classic"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "trinidadian"
+      ],
+      "motif": "flatbread",
+      "stampWord": "TRINIDADIAN"
+    },
+    {
+      "slug": "guyanese",
+      "name": "Guyanese",
+      "parent": null,
+      "region": "caribbean",
+      "countries": [
+        "GY"
+      ],
+      "origin": "Guyana",
+      "kind": "national",
+      "intro": "On South America's coast but Caribbean in culture, Guyana cooks with Indigenous, African, Indian, Chinese and Portuguese influences. Pepperpot, meat stewed in cassareep (a dark cassava extract), is the Christmas centrepiece, and curry with roti is everyday food.",
+      "dishes": [
+        {
+          "name": "Pepperpot",
+          "note": "Meat stewed in cassareep, cinnamon and hot pepper; the national dish"
+        },
+        {
+          "name": "Cook-up rice",
+          "note": "Rice and peas cooked in coconut milk with meat"
+        },
+        {
+          "name": "Metemgee",
+          "note": "Root vegetables, plantain and dumplings in coconut milk"
+        },
+        {
+          "name": "Garlic pork",
+          "note": "Portuguese-Guyanese pork pickled in vinegar, garlic and thyme"
+        },
+        {
+          "name": "Pine tart",
+          "note": "Triangular pastry filled with pineapple jam"
+        }
+      ],
+      "porkNote": "Pepperpot often includes pork and garlic pork is all pork; curry chicken, roti and metemgee are pork-free.",
+      "osm": [
+        "guyanese"
+      ],
+      "motif": "pot",
+      "stampWord": "GUYANESE"
+    },
+    {
+      "slug": "haitian",
+      "name": "Haitian",
+      "parent": null,
+      "region": "caribbean",
+      "countries": [
+        "HT"
+      ],
+      "origin": "Haiti",
+      "kind": "national",
+      "intro": "Haitian cooking blends West African, French and Taíno roots, built on epis, a blended seasoning of herbs, peppers and garlic, and sour orange. Griot with spicy pikliz is a festive favourite, and soup joumou is eaten every 1 January to mark independence.",
+      "dishes": [
+        {
+          "name": "Griot",
+          "note": "Pork shoulder marinated in citrus and epis, braised, then fried crisp"
+        },
+        {
+          "name": "Soup joumou",
+          "note": "Squash soup with beef, vegetables and pasta, on UNESCO's heritage list"
+        },
+        {
+          "name": "Diri djon djon",
+          "note": "Rice cooked dark with black djon djon mushrooms"
+        },
+        {
+          "name": "Lambi",
+          "note": "Conch stewed in a spicy creole sauce"
+        },
+        {
+          "name": "Pikliz",
+          "note": "Fiery pickled cabbage, carrot and scotch bonnet relish"
+        }
+      ],
+      "porkNote": "Griot, the favourite, is fried pork; tasso (fried goat or beef), lambi and poul nan sòs are pork-free.",
+      "osm": [
+        "haitian"
+      ],
+      "motif": "citrus",
+      "stampWord": "HAITIAN"
+    },
+    {
+      "slug": "cuban",
+      "name": "Cuban",
+      "parent": null,
+      "region": "caribbean",
+      "countries": [
+        "CU"
+      ],
+      "origin": "Cuba",
+      "kind": "national",
+      "intro": "Cuban cooking blends Spanish, West African and Caribbean influences, seasoned with garlicky sofrito and mojo of sour orange. Rice and black beans, slow-roasted pork and fried plantains define the table, with a small, sweet, strong cafecito to finish.",
+      "dishes": [
+        {
+          "name": "Ropa vieja",
+          "note": "Shredded beef braised in tomato, peppers and onion"
+        },
+        {
+          "name": "Lechón asado",
+          "note": "Pork marinated in mojo and slow-roasted"
+        },
+        {
+          "name": "Moros y cristianos",
+          "note": "Black beans and rice cooked together"
+        },
+        {
+          "name": "Picadillo",
+          "note": "Ground beef with tomato, olives and raisins"
+        },
+        {
+          "name": "Tostones",
+          "note": "Green plantain slices, smashed and fried twice"
+        }
+      ],
+      "porkNote": "Pork is central (lechón asado, Cuban sandwich); ropa vieja, picadillo and pollo asado are usually pork-free.",
+      "osm": [
+        "cuban"
+      ],
+      "motif": "coffee",
+      "stampWord": "CUBAN"
+    },
+    {
+      "slug": "mexican",
+      "name": "Mexican",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "MX"
+      ],
+      "origin": "Mexico",
+      "kind": "national",
+      "intro": "Mexican cuisine, on UNESCO's heritage list since 2010, rests on corn nixtamalised into masa, plus beans, chilies and squash. From street tacos and tamales to complex moles, it changes markedly from region to region.",
+      "dishes": [
+        {
+          "name": "Tacos al pastor",
+          "note": "Spit-roasted, chili-marinated pork with pineapple on corn tortillas"
+        },
+        {
+          "name": "Mole poblano",
+          "note": "Dark sauce of dried chilies, spices, nuts and chocolate over turkey or chicken"
+        },
+        {
+          "name": "Tamales",
+          "note": "Masa filled and steamed in corn husks or banana leaves"
+        },
+        {
+          "name": "Pozole",
+          "note": "Hominy soup with meat, garnished with radish, cabbage and oregano"
+        },
+        {
+          "name": "Chiles en nogada",
+          "note": "Stuffed poblano chili in walnut sauce with pomegranate"
+        }
+      ],
+      "porkNote": "Pork is common (al pastor, carnitas, many pozoles, lard in tamales). Try carne asada, pollo or fish tacos.",
+      "osm": [
+        "mexican",
+        "tacos"
+      ],
+      "motif": "taco",
+      "stampWord": "MEXICAN"
+    },
+    {
+      "slug": "oaxacan",
+      "name": "Oaxacan",
+      "parent": "mexican",
+      "region": "latin-america",
+      "countries": [
+        "MX"
+      ],
+      "origin": "Oaxaca, Mexico",
+      "kind": "regional",
+      "intro": "Oaxaca, in Mexico's south, is called the land of seven moles and cooks with ingredients found in few other places: hoja santa, chapulines (toasted grasshoppers), stringy quesillo cheese and smoky mezcal. Its tlayudas are giant, crisp tortillas.",
+      "dishes": [
+        {
+          "name": "Mole negro",
+          "note": "Near-black mole of chilhuacle chilies, chocolate and charred spices"
+        },
+        {
+          "name": "Tlayuda",
+          "note": "Large crisp tortilla with beans, quesillo and grilled meat"
+        },
+        {
+          "name": "Chapulines",
+          "note": "Grasshoppers toasted with garlic, lime and chili"
+        },
+        {
+          "name": "Tamales oaxaqueños",
+          "note": "Tamales with mole, steamed in banana leaves"
+        },
+        {
+          "name": "Memelas",
+          "note": "Thick masa cakes topped with beans, cheese and salsa"
+        }
+      ],
+      "porkNote": "Tlayudas and memelas are often spread with asiento (pork lard); cecina is pork, tasajo is beef.",
+      "osm": [
+        "oaxacan"
+      ],
+      "motif": "chili",
+      "stampWord": "OAXACA"
+    },
+    {
+      "slug": "peruvian",
+      "name": "Peruvian",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "PE"
+      ],
+      "origin": "Peru",
+      "kind": "national",
+      "intro": "Peru's cooking mixes Andean staples (thousands of potato varieties, corn, quinoa and ají chilies) with Spanish, African, Chinese (chifa) and Japanese (Nikkei) influences. Ceviche, cured in lime with leche de tigre, is the national pride.",
+      "dishes": [
+        {
+          "name": "Ceviche",
+          "note": "Raw fish cured in lime with ají, red onion and sweet potato"
+        },
+        {
+          "name": "Lomo saltado",
+          "note": "Beef stir-fried with onion, tomato and soy, served with fries and rice"
+        },
+        {
+          "name": "Ají de gallina",
+          "note": "Shredded chicken in a creamy yellow-chili sauce"
+        },
+        {
+          "name": "Causa",
+          "note": "Layered cold mashed yellow potato with lime, ají and filling"
+        },
+        {
+          "name": "Anticuchos",
+          "note": "Skewers of marinated beef heart grilled over charcoal"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "peruvian",
+        "chifa"
+      ],
+      "motif": "fish",
+      "stampWord": "PERUVIAN"
+    },
+    {
+      "slug": "venezuelan",
+      "name": "Venezuelan",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "VE"
+      ],
+      "origin": "Venezuela",
+      "kind": "national",
+      "intro": "Venezuelan food centres on the arepa, a griddled cake of precooked white cornmeal, split and stuffed with almost anything. Pabellón criollo, cheesy tequeños and Christmas hallacas wrapped in plantain leaves show its Spanish, African and Indigenous roots.",
+      "dishes": [
+        {
+          "name": "Arepa",
+          "note": "Griddled corn cake split and filled with cheese, meat or beans"
+        },
+        {
+          "name": "Pabellón criollo",
+          "note": "Shredded beef, black beans, rice and fried plantain"
+        },
+        {
+          "name": "Tequeños",
+          "note": "Sticks of white cheese wrapped in dough and fried"
+        },
+        {
+          "name": "Hallacas",
+          "note": "Corn dough parcels with a meat stew filling, wrapped in plantain leaf"
+        },
+        {
+          "name": "Cachapa",
+          "note": "Sweet fresh-corn pancake folded around soft white cheese"
+        }
+      ],
+      "porkNote": "Hallacas usually mix pork, beef and chicken; pabellón, tequeños and cheese cachapas are pork-free.",
+      "osm": [
+        "venezuelan"
+      ],
+      "motif": "star",
+      "stampWord": "VENEZUELAN"
+    },
+    {
+      "slug": "colombian",
+      "name": "Colombian",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "CO"
+      ],
+      "origin": "Colombia",
+      "kind": "national",
+      "intro": "Colombian cooking varies from the Andes to the Caribbean coast, but corn arepas, beans, plantain and hearty soups unite it. The bandeja paisa platter from Antioquia is famously enormous, and Colombian coffee rounds off the meal.",
+      "dishes": [
+        {
+          "name": "Bandeja paisa",
+          "note": "Beans, rice, ground meat, chicharrón, chorizo, egg, plantain and arepa"
+        },
+        {
+          "name": "Ajiaco",
+          "note": "Bogotá chicken and potato soup with guascas herb, corn and cream"
+        },
+        {
+          "name": "Sancocho",
+          "note": "Hearty soup of meat or fish with yuca, plantain and corn"
+        },
+        {
+          "name": "Arepa",
+          "note": "Grilled corn cake, often topped or stuffed with cheese"
+        },
+        {
+          "name": "Empanadas",
+          "note": "Crisp fried corn-dough turnovers filled with meat and potato"
+        }
+      ],
+      "porkNote": "Bandeja paisa includes chicharrón and chorizo; ajiaco and chicken sancocho are pork-free.",
+      "osm": [
+        "colombian"
+      ],
+      "motif": "coffee",
+      "stampWord": "COLOMBIAN"
+    },
+    {
+      "slug": "brazilian",
+      "name": "Brazilian",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "BR"
+      ],
+      "origin": "Brazil",
+      "kind": "national",
+      "intro": "Brazil's cooking mixes Indigenous, Portuguese and African traditions across a continent-sized country. Feijoada black bean stew, cheese bread from Minas Gerais and Bahia's palm-oil moqueca sit alongside churrascaria skewers carved at the table.",
+      "dishes": [
+        {
+          "name": "Feijoada",
+          "note": "Black beans slow-cooked with assorted pork and beef, served with farofa"
+        },
+        {
+          "name": "Picanha",
+          "note": "Top sirloin cap, salted and grilled on skewers"
+        },
+        {
+          "name": "Moqueca",
+          "note": "Fish stew with coconut milk, tomato and dendê palm oil"
+        },
+        {
+          "name": "Pão de queijo",
+          "note": "Chewy cheese bread made with tapioca flour"
+        },
+        {
+          "name": "Coxinha",
+          "note": "Teardrop-shaped fried croquette filled with shredded chicken"
+        }
+      ],
+      "porkNote": "Feijoada is built on pork cuts; picanha, moqueca, coxinha and pão de queijo are pork-free.",
+      "osm": [
+        "brazilian"
+      ],
+      "motif": "skewer",
+      "stampWord": "BRAZILIAN"
+    },
+    {
+      "slug": "salvadoran",
+      "name": "Salvadoran",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "SV"
+      ],
+      "origin": "El Salvador",
+      "kind": "national",
+      "intro": "Salvadoran cooking is corn country. Masa, beans, cheese and loroco flower buds fill pupusas, the national dish, griddled and served with tangy curtido slaw and tomato salsa. Tamales, yuca frita and warm corn atol round it out.",
+      "dishes": [
+        {
+          "name": "Pupusas",
+          "note": "Thick corn tortillas stuffed with cheese, beans, chicharrón or loroco"
+        },
+        {
+          "name": "Curtido",
+          "note": "Lightly fermented cabbage slaw with oregano and vinegar"
+        },
+        {
+          "name": "Yuca frita",
+          "note": "Fried cassava, often with chicharrón and curtido"
+        },
+        {
+          "name": "Pan con pollo",
+          "note": "Sandwich of chicken stewed in a spiced tomato sauce"
+        },
+        {
+          "name": "Atol de elote",
+          "note": "Warm, sweet fresh-corn drink"
+        }
+      ],
+      "porkNote": "Revuelta pupusas and chicharrón contain pork; queso, frijol and loroco pupusas are pork-free.",
+      "osm": [
+        "salvadoran",
+        "salvadorean",
+        "pupusa"
+      ],
+      "motif": "flatbread",
+      "stampWord": "SALVADORAN"
+    },
+    {
+      "slug": "argentinian",
+      "name": "Argentinian",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "AR"
+      ],
+      "origin": "Argentina",
+      "kind": "national",
+      "intro": "Argentina's food culture revolves around the asado, beef grilled slowly over wood embers on a parrilla and served with chimichurri. Italian and Spanish immigrants added pasta, pizza and milanesas, and empanadas and dulce de leche are everywhere.",
+      "dishes": [
+        {
+          "name": "Asado",
+          "note": "A slow wood-fire grill of beef cuts, sausages and offal"
+        },
+        {
+          "name": "Empanadas",
+          "note": "Baked pastries, classically filled with spiced beef"
+        },
+        {
+          "name": "Milanesa",
+          "note": "Thin breaded beef cutlet, sometimes topped napolitana-style"
+        },
+        {
+          "name": "Choripán",
+          "note": "Grilled chorizo in crusty bread with chimichurri"
+        },
+        {
+          "name": "Alfajores",
+          "note": "Soft cookies sandwiched with dulce de leche"
+        }
+      ],
+      "porkNote": "Chorizo (as in choripán) is pork; beef asado cuts, milanesas and beef empanadas are pork-free.",
+      "osm": [
+        "argentinian",
+        "argentine"
+      ],
+      "motif": "grill",
+      "stampWord": "ARGENTINIAN"
+    },
+    {
+      "slug": "chilean",
+      "name": "Chilean",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "CL"
+      ],
+      "origin": "Chile",
+      "kind": "national",
+      "intro": "Chile's long Pacific coast fills its kitchens with seafood such as conger eel, sea urchin and locos (Chilean abalone), alongside Mapuche corn and potato traditions. Pastel de choclo, baked empanadas de pino and hearty cazuela are home classics.",
+      "dishes": [
+        {
+          "name": "Pastel de choclo",
+          "note": "Baked corn pie over seasoned beef, chicken, olive and egg"
+        },
+        {
+          "name": "Empanada de pino",
+          "note": "Baked pastry of beef, onion, egg, olive and raisin"
+        },
+        {
+          "name": "Cazuela",
+          "note": "Brothy stew of meat, potato, squash and corn"
+        },
+        {
+          "name": "Caldillo de congrio",
+          "note": "Conger eel soup with potato and vegetables"
+        },
+        {
+          "name": "Completo",
+          "note": "Hot dog loaded with avocado, tomato and mayonnaise"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "chilean"
+      ],
+      "motif": "wave",
+      "stampWord": "CHILEAN"
+    },
+    {
+      "slug": "ecuadorian",
+      "name": "Ecuadorian",
+      "parent": null,
+      "region": "latin-america",
+      "countries": [
+        "EC"
+      ],
+      "origin": "Ecuador",
+      "kind": "national",
+      "intro": "Ecuador cooks across coast, Andes and Amazon: shrimp ceviche in a tomato-citrus broth on the coast, potato soups and roast pork in the highlands, and plantain everywhere. Ají, a fresh chili salsa, sits on every table.",
+      "dishes": [
+        {
+          "name": "Encebollado",
+          "note": "Tuna and yuca soup topped with pickled red onion"
+        },
+        {
+          "name": "Ceviche de camarón",
+          "note": "Shrimp in a tangy tomato-lime broth, served with popcorn or chifles"
+        },
+        {
+          "name": "Locro de papa",
+          "note": "Creamy potato and cheese soup with avocado"
+        },
+        {
+          "name": "Hornado",
+          "note": "Whole pork slow-roasted, served with llapingachos potato patties"
+        },
+        {
+          "name": "Bolón de verde",
+          "note": "Mashed green plantain ball with cheese or chicharrón"
+        }
+      ],
+      "porkNote": "Hornado and fritada are pork, and bolones often have chicharrón; encebollado, shrimp ceviche and locro are pork-free.",
+      "osm": [
+        "ecuadorian"
+      ],
+      "motif": "sun",
+      "stampWord": "ECUADORIAN"
+    },
+    {
+      "slug": "italian",
+      "name": "Italian",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "IT"
+      ],
+      "origin": "Italy",
+      "kind": "national",
+      "intro": "Italian cooking is intensely regional and ingredient-led: olive oil in the south, butter and rice in the north, and pasta shapes matched to their sauces. Ripe tomatoes, Parmigiano Reggiano, cured meats and a light hand define it.",
+      "dishes": [
+        {
+          "name": "Spaghetti alla carbonara",
+          "note": "Roman pasta with guanciale, egg yolk, pecorino and black pepper"
+        },
+        {
+          "name": "Risotto alla milanese",
+          "note": "Saffron risotto from Milan, finished with butter and Parmigiano"
+        },
+        {
+          "name": "Lasagne alla bolognese",
+          "note": "Layered egg pasta with ragù, béchamel and Parmigiano"
+        },
+        {
+          "name": "Ossobuco",
+          "note": "Braised veal shank, traditionally topped with gremolata"
+        },
+        {
+          "name": "Tiramisu",
+          "note": "Coffee-soaked ladyfingers layered with mascarpone cream"
+        }
+      ],
+      "porkNote": "Guanciale, pancetta, prosciutto and pork-mixed ragù are common; risotto, seafood pasta and margherita are pork-free.",
+      "osm": [
+        "italian"
+      ],
+      "motif": "olive",
+      "stampWord": "ITALIAN"
+    },
+    {
+      "slug": "neapolitan",
+      "name": "Neapolitan",
+      "parent": "italian",
+      "region": "europe",
+      "countries": [
+        "IT"
+      ],
+      "origin": "Naples, Campania, Italy",
+      "kind": "regional",
+      "intro": "Naples gave the world pizza as we know it: a soft, blistered crust baked in about a minute in a wood-fired oven, a craft on UNESCO's list since 2017. Campania also brings buffalo mozzarella, San Marzano tomatoes and sfogliatella pastries.",
+      "dishes": [
+        {
+          "name": "Pizza margherita",
+          "note": "Tomato, mozzarella, basil and olive oil on a puffy, charred crust"
+        },
+        {
+          "name": "Pizza marinara",
+          "note": "Tomato, garlic, oregano and olive oil; no cheese"
+        },
+        {
+          "name": "Spaghetti alle vongole",
+          "note": "Spaghetti with clams, garlic, olive oil and parsley"
+        },
+        {
+          "name": "Ragù napoletano",
+          "note": "Tomato sauce slow-cooked for hours with large cuts of meat"
+        },
+        {
+          "name": "Sfogliatella",
+          "note": "Shell-shaped, crackly pastry filled with ricotta and semolina"
+        }
+      ],
+      "porkNote": "Sfogliatella dough and ragù napoletano often use pork; margherita, marinara and vongole are pork-free.",
+      "osm": [
+        "neapolitan"
+      ],
+      "motif": "flatbread",
+      "stampWord": "NEAPOLITAN"
+    },
+    {
+      "slug": "sicilian",
+      "name": "Sicilian",
+      "parent": "italian",
+      "region": "europe",
+      "countries": [
+        "IT"
+      ],
+      "origin": "Sicily, Italy",
+      "kind": "regional",
+      "intro": "Sicily's cooking carries Greek, Arab, Norman and Spanish layers. Citrus, almonds, pistachios, raisins and pine nuts turn up in savoury dishes, and sweets like cannoli and cassata are island icons.",
+      "dishes": [
+        {
+          "name": "Arancini",
+          "note": "Fried rice balls filled with ragù or cheese"
+        },
+        {
+          "name": "Pasta alla Norma",
+          "note": "Pasta with fried eggplant, tomato and ricotta salata"
+        },
+        {
+          "name": "Caponata",
+          "note": "Sweet-and-sour eggplant stew with celery, olives and capers"
+        },
+        {
+          "name": "Pasta con le sarde",
+          "note": "Palermo pasta with sardines, wild fennel, raisins and pine nuts"
+        },
+        {
+          "name": "Cannoli",
+          "note": "Crisp fried pastry tubes filled with sweetened ricotta"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "sicilian"
+      ],
+      "motif": "citrus",
+      "stampWord": "SICILIAN"
+    },
+    {
+      "slug": "french",
+      "name": "French",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "FR"
+      ],
+      "origin": "France",
+      "kind": "national",
+      "intro": "French cooking codified much of the Western kitchen: mother sauces, stocks, knife skills and the brigade system. It ranges from butter-rich Normandy to olive-oil Provence, through bistro classics, regional cheeses and the daily bread of the boulangerie.",
+      "dishes": [
+        {
+          "name": "Bœuf bourguignon",
+          "note": "Beef braised in red Burgundy wine with mushrooms and onions"
+        },
+        {
+          "name": "Coq au vin",
+          "note": "Chicken braised in wine with lardons and mushrooms"
+        },
+        {
+          "name": "Bouillabaisse",
+          "note": "Marseille fish stew with saffron, served with rouille"
+        },
+        {
+          "name": "Croissant",
+          "note": "Crescent of laminated, buttery pastry"
+        },
+        {
+          "name": "Crème brûlée",
+          "note": "Vanilla custard under a crackling caramelised sugar top"
+        }
+      ],
+      "porkNote": "Lardons, ham and charcuterie are common, even in coq au vin; steak frites and bouillabaisse are pork-free.",
+      "osm": [
+        "french",
+        "crepe"
+      ],
+      "motif": "pastry",
+      "stampWord": "FRENCH"
+    },
+    {
+      "slug": "spanish",
+      "name": "Spanish",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "ES"
+      ],
+      "origin": "Spain",
+      "kind": "national",
+      "intro": "Spanish cooking is built on olive oil, garlic, saffron, smoked paprika (pimentón) and superb cured ham. Tapas culture turns dinner into a crawl of small plates, while Valencia's paella and Andalusia's cold gazpacho show its regional range.",
+      "dishes": [
+        {
+          "name": "Paella valenciana",
+          "note": "Saffron rice with chicken, rabbit and green beans, cooked in a wide pan"
+        },
+        {
+          "name": "Tortilla española",
+          "note": "Thick potato and onion omelette"
+        },
+        {
+          "name": "Gazpacho",
+          "note": "Chilled Andalusian soup of tomato, pepper, cucumber and olive oil"
+        },
+        {
+          "name": "Pulpo a la gallega",
+          "note": "Galician octopus with olive oil, paprika and salt"
+        },
+        {
+          "name": "Patatas bravas",
+          "note": "Fried potatoes with spicy tomato sauce or aioli"
+        }
+      ],
+      "porkNote": "Jamón, chorizo and morcilla are tapas mainstays; tortilla, gazpacho, pulpo and seafood paella are usually pork-free.",
+      "osm": [
+        "spanish",
+        "tapas"
+      ],
+      "motif": "sun",
+      "stampWord": "SPANISH"
+    },
+    {
+      "slug": "portuguese",
+      "name": "Portuguese",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "PT"
+      ],
+      "origin": "Portugal",
+      "kind": "national",
+      "intro": "Portuguese cooking is coastal and generous: grilled sardines, octopus and, above all, bacalhau, the salt cod said to have a recipe for every day of the year. Piri-piri chicken and custard pastéis de nata complete the picture.",
+      "dishes": [
+        {
+          "name": "Bacalhau à Brás",
+          "note": "Shredded salt cod with matchstick potatoes, onion and soft egg"
+        },
+        {
+          "name": "Sardinhas assadas",
+          "note": "Whole sardines grilled over charcoal, a summer festival staple"
+        },
+        {
+          "name": "Caldo verde",
+          "note": "Potato and kale soup, often with a slice of chouriço"
+        },
+        {
+          "name": "Francesinha",
+          "note": "Porto's meat-stacked sandwich under melted cheese and beer sauce"
+        },
+        {
+          "name": "Pastel de nata",
+          "note": "Flaky tart filled with blistered egg custard"
+        }
+      ],
+      "porkNote": "Chouriço, bifanas and the francesinha feature pork; bacalhau, grilled sardines and frango piri-piri are pork-free.",
+      "osm": [
+        "portuguese"
+      ],
+      "motif": "fish",
+      "stampWord": "PORTUGUESE"
+    },
+    {
+      "slug": "greek",
+      "name": "Greek",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "GR"
+      ],
+      "origin": "Greece",
+      "kind": "national",
+      "intro": "Greek cooking is simple and seasonal: olive oil, lemon, oregano, feta and plenty of vegetables and pulses, with grilled meat and fish by the sea. Mezedes are shared over ouzo, and baked dishes like moussaka are Sunday staples.",
+      "dishes": [
+        {
+          "name": "Moussaka",
+          "note": "Baked layers of eggplant, spiced minced meat and béchamel"
+        },
+        {
+          "name": "Souvlaki",
+          "note": "Grilled meat skewers, often wrapped in pita"
+        },
+        {
+          "name": "Spanakopita",
+          "note": "Filo pie of spinach and feta"
+        },
+        {
+          "name": "Horiatiki",
+          "note": "Village salad of tomato, cucumber, onion, olives and feta"
+        },
+        {
+          "name": "Gyros",
+          "note": "Meat roasted on a vertical spit, served in pita with tzatziki"
+        }
+      ],
+      "porkNote": "In Greece souvlaki and gyros are often pork, so ask for chicken or lamb; moussaka uses beef or lamb.",
+      "osm": [
+        "greek",
+        "gyros",
+        "souvlaki"
+      ],
+      "motif": "skewer",
+      "stampWord": "GREEK"
+    },
+    {
+      "slug": "german",
+      "name": "German",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "DE"
+      ],
+      "origin": "Germany",
+      "kind": "national",
+      "intro": "German cooking is hearty and regional (Bavarian beer-hall fare, Swabian noodles, Rhineland roasts), built on pork, potatoes, cabbage and rye. Hundreds of regional sausages and a deep bread culture are its proudest traditions.",
+      "dishes": [
+        {
+          "name": "Bratwurst",
+          "note": "Grilled pork sausage, served with mustard and sauerkraut"
+        },
+        {
+          "name": "Sauerbraten",
+          "note": "Beef marinated for days in vinegar and spices, then braised"
+        },
+        {
+          "name": "Käsespätzle",
+          "note": "Swabian egg noodles layered with cheese and fried onions"
+        },
+        {
+          "name": "Brezel",
+          "note": "Lye-dipped pretzel with coarse salt"
+        },
+        {
+          "name": "Black Forest cake",
+          "note": "Chocolate sponge with cherries, kirsch and whipped cream"
+        }
+      ],
+      "porkNote": "Pork dominates (bratwurst, schnitzel, Schweinshaxe); sauerbraten (beef) and Käsespätzle are pork-free.",
+      "osm": [
+        "german",
+        "bavarian"
+      ],
+      "motif": "wheat",
+      "stampWord": "GERMAN"
+    },
+    {
+      "slug": "polish",
+      "name": "Polish",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "PL"
+      ],
+      "origin": "Poland",
+      "kind": "national",
+      "intro": "Polish cooking is comforting and earthy, built on rye, potatoes, cabbage, beets, mushrooms and dill, with sour notes from fermentation. Pierogi are a national love, and sour rye żurek and bigos, a hunter's stew, warm long winters.",
+      "dishes": [
+        {
+          "name": "Pierogi",
+          "note": "Dumplings filled with potato and cheese, meat, or sauerkraut and mushroom"
+        },
+        {
+          "name": "Żurek",
+          "note": "Sour rye soup with sausage and hard-boiled egg"
+        },
+        {
+          "name": "Bigos",
+          "note": "Long-simmered stew of sauerkraut, cabbage and mixed meats"
+        },
+        {
+          "name": "Gołąbki",
+          "note": "Cabbage rolls stuffed with meat and rice in tomato sauce"
+        },
+        {
+          "name": "Barszcz czerwony",
+          "note": "Clear beet soup, served on Christmas Eve with tiny dumplings"
+        }
+      ],
+      "porkNote": "Bigos, kiełbasa and żurek usually include pork; potato-cheese pierogi are pork-free if served without skwarki.",
+      "osm": [
+        "polish"
+      ],
+      "motif": "dumpling",
+      "stampWord": "POLISH"
+    },
+    {
+      "slug": "ukrainian",
+      "name": "Ukrainian",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "UA"
+      ],
+      "origin": "Ukraine",
+      "kind": "national",
+      "intro": "Ukrainian cooking draws on rich black-earth farmland: wheat, beets, cabbage, buckwheat, sour cream and dill. The culture of borscht cooking was added to UNESCO's urgent-safeguarding list in 2022, and varenyky dumplings are a family affair.",
+      "dishes": [
+        {
+          "name": "Borscht",
+          "note": "Beet soup with cabbage and meat broth, served with sour cream and garlic buns"
+        },
+        {
+          "name": "Varenyky",
+          "note": "Dumplings filled with potato, farmer's cheese, cabbage or cherries"
+        },
+        {
+          "name": "Holubtsi",
+          "note": "Cabbage rolls stuffed with rice and meat"
+        },
+        {
+          "name": "Deruny",
+          "note": "Crisp potato pancakes with sour cream"
+        },
+        {
+          "name": "Salo",
+          "note": "Cured pork fatback, sliced thin and eaten on rye bread"
+        }
+      ],
+      "porkNote": "Salo is iconic and borscht and holubtsi often use pork; potato or cheese varenyky and deruny are good picks.",
+      "osm": [
+        "ukrainian"
+      ],
+      "motif": "bowl",
+      "stampWord": "UKRAINIAN"
+    },
+    {
+      "slug": "hungarian",
+      "name": "Hungarian",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "HU"
+      ],
+      "origin": "Hungary",
+      "kind": "national",
+      "intro": "Hungarian cooking runs on paprika, slow-cooked onions and sour cream. Gulyás began as a herdsmen's stew on the Great Plain, and Budapest's cake shops turn out layered tortes and strudels (rétes) from the Austro-Hungarian era.",
+      "dishes": [
+        {
+          "name": "Gulyás",
+          "note": "Paprika-rich beef soup with potatoes and vegetables"
+        },
+        {
+          "name": "Paprikás csirke",
+          "note": "Chicken in paprika and sour cream sauce, with nokedli dumplings"
+        },
+        {
+          "name": "Halászlé",
+          "note": "Fiery paprika fisherman's soup, usually made with carp"
+        },
+        {
+          "name": "Lángos",
+          "note": "Deep-fried flatbread with garlic, sour cream and cheese"
+        },
+        {
+          "name": "Dobos torte",
+          "note": "Thin sponge layers with chocolate buttercream and a caramel top"
+        }
+      ],
+      "porkNote": "Lard is the classic cooking fat and pork is common (stuffed cabbage, kolbász), so ask; gulyás is usually beef.",
+      "osm": [
+        "hungarian"
+      ],
+      "motif": "chili",
+      "stampWord": "HUNGARIAN"
+    },
+    {
+      "slug": "balkan",
+      "name": "Balkan",
+      "parent": null,
+      "region": "europe",
+      "countries": [
+        "RS",
+        "BA",
+        "HR",
+        "MK",
+        "ME",
+        "AL"
+      ],
+      "origin": "The Balkan Peninsula",
+      "kind": "cross-border",
+      "intro": "Across the former Yugoslavia and Albania, Ottoman and Central European influences meet over the charcoal grill. Ćevapi, pljeskavica and burek are shared favourites, served with ajvar pepper relish, creamy kajmak and fresh flatbread.",
+      "dishes": [
+        {
+          "name": "Ćevapi",
+          "note": "Small grilled minced-meat sausages in flatbread with onion and kajmak"
+        },
+        {
+          "name": "Pljeskavica",
+          "note": "Large, spiced grilled meat patty"
+        },
+        {
+          "name": "Burek",
+          "note": "Flaky filo pie filled with meat, cheese or spinach"
+        },
+        {
+          "name": "Sarma",
+          "note": "Sour cabbage leaves stuffed with meat and rice, slow-cooked"
+        },
+        {
+          "name": "Ajvar",
+          "note": "Relish of roasted red peppers, often with eggplant and garlic"
+        }
+      ],
+      "porkNote": "Serbian ćevapi, pljeskavica and sarma often contain pork; Bosnian ćevapi are traditionally beef or lamb.",
+      "osm": [
+        "balkan",
+        "serbian",
+        "bosnian",
+        "croatian",
+        "macedonian",
+        "montenegrin",
+        "albanian",
+        "yugoslav"
+      ],
+      "motif": "grill",
+      "stampWord": "BALKAN"
+    },
+    {
+      "slug": "canadian",
+      "name": "Canadian",
+      "parent": null,
+      "region": "north-america",
+      "countries": [
+        "CA"
+      ],
+      "origin": "Canada",
+      "kind": "national",
+      "intro": "Canadian food blends Indigenous ingredients like wild rice, salmon and maple with French, British and immigrant traditions. Butter tarts, Nanaimo bars, peameal bacon and Atlantic lobster are regional icons eaten coast to coast.",
+      "dishes": [
+        {
+          "name": "Butter tarts",
+          "note": "Small pastry shells with a gooey butter, sugar and egg filling"
+        },
+        {
+          "name": "Nanaimo bars",
+          "note": "No-bake bars of crumb base, custard icing and chocolate"
+        },
+        {
+          "name": "Peameal bacon sandwich",
+          "note": "Toronto's cornmeal-rolled cured pork loin on a bun"
+        },
+        {
+          "name": "Cedar-plank salmon",
+          "note": "Salmon roasted on a soaked cedar board"
+        },
+        {
+          "name": "Bannock",
+          "note": "Simple pan-fried or baked quick bread, widely made in Indigenous communities"
+        }
+      ],
+      "porkNote": "Peameal and back bacon are pork, and butter tart pastry may use lard; cedar-plank salmon and Nanaimo bars are pork-free.",
+      "osm": [
+        "canadian"
+      ],
+      "motif": "leaf",
+      "stampWord": "CANADIAN"
+    },
+    {
+      "slug": "quebecois",
+      "name": "Québécois",
+      "parent": "canadian",
+      "region": "north-america",
+      "countries": [
+        "CA"
+      ],
+      "origin": "Québec, Canada",
+      "kind": "regional",
+      "intro": "Québec's cooking grew from French settler traditions, long winters and the springtime sugar shack. Poutine (fries, squeaky cheese curds and gravy) is its famous export, alongside tourtière meat pie and Montreal smoked meat.",
+      "dishes": [
+        {
+          "name": "Poutine",
+          "note": "Fries topped with fresh cheese curds and hot gravy"
+        },
+        {
+          "name": "Tourtière",
+          "note": "Spiced meat pie, a Christmas Eve tradition"
+        },
+        {
+          "name": "Montreal smoked meat",
+          "note": "Cured, smoked beef brisket piled on rye with mustard"
+        },
+        {
+          "name": "Pouding chômeur",
+          "note": "Cake baked in maple or brown-sugar syrup"
+        },
+        {
+          "name": "Soupe aux pois",
+          "note": "Thick yellow split pea soup, traditionally with salt pork"
+        }
+      ],
+      "porkNote": "Tourtière and pea soup traditionally use pork; Montreal smoked meat is beef brisket.",
+      "osm": [
+        "quebecois",
+        "poutine"
+      ],
+      "motif": "cheese",
+      "stampWord": "QUEBECOIS"
+    },
+    {
+      "slug": "southern-us",
+      "name": "Southern & Soul Food",
+      "parent": null,
+      "region": "north-america",
+      "countries": [
+        "US"
+      ],
+      "origin": "Southern United States",
+      "kind": "regional",
+      "intro": "The cooking of the American South grew from West African, Indigenous and European roots, shaped above all by enslaved African cooks. Expect fried chicken, smoked barbecue, grits, cornbread, collard greens and biscuits; soul food is its African American heart.",
+      "dishes": [
+        {
+          "name": "Fried chicken",
+          "note": "Buttermilk-soaked chicken, dredged and fried crisp"
+        },
+        {
+          "name": "Shrimp and grits",
+          "note": "Lowcountry shrimp over creamy stone-ground grits"
+        },
+        {
+          "name": "Collard greens",
+          "note": "Greens slow-simmered into tender 'pot likker'"
+        },
+        {
+          "name": "Cornbread",
+          "note": "Crumbly skillet-baked cornmeal bread"
+        },
+        {
+          "name": "Peach cobbler",
+          "note": "Baked peaches under a biscuit or batter topping"
+        }
+      ],
+      "porkNote": "Greens, beans and grits are often cooked with ham hock or bacon, so ask; fried chicken and catfish are pork-free.",
+      "osm": [
+        "southern",
+        "soul_food"
+      ],
+      "motif": "grill",
+      "stampWord": "SOUTHERN"
+    },
+    {
+      "slug": "cajun-creole",
+      "name": "Cajun & Creole",
+      "parent": null,
+      "region": "north-america",
+      "countries": [
+        "US"
+      ],
+      "origin": "Louisiana, USA",
+      "kind": "regional",
+      "intro": "Louisiana has two great traditions: Creole, the city cooking of New Orleans with French, Spanish, African and Caribbean roots, and Cajun, the country cooking of Acadian descendants. Both often start with a roux and the 'holy trinity' of onion, celery and bell pepper.",
+      "dishes": [
+        {
+          "name": "Gumbo",
+          "note": "Dark roux stew with okra or filé, seafood or chicken and sausage"
+        },
+        {
+          "name": "Jambalaya",
+          "note": "Rice cooked with meat, seafood and the holy trinity"
+        },
+        {
+          "name": "Crawfish étouffée",
+          "note": "Crawfish smothered in a buttery roux-based sauce over rice"
+        },
+        {
+          "name": "Red beans and rice",
+          "note": "Slow-cooked kidney beans over rice, a Monday tradition"
+        },
+        {
+          "name": "Beignets",
+          "note": "Square fried doughnuts buried in powdered sugar"
+        }
+      ],
+      "porkNote": "Andouille and tasso (smoked pork) flavour much gumbo, jambalaya and red beans; crawfish étouffée is a good bet.",
+      "osm": [
+        "cajun"
+      ],
+      "motif": "pot",
+      "stampWord": "CAJUN CREOLE"
+    }
+  ]
+}

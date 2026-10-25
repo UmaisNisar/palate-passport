@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Toronto Food Passport</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="css">
+/* Layout: a passport visa page — security-paper ground, one column of entries grouped by region, each with a stamp slot on the left */
+:root{
+  --paper:#eef1ec; --paper-2:#e4e9e2; --ink:#1c2538; --muted:#5b6474; --rule:#c9d0c6; --accent:#7a1f2b;
+  --r-ea:#2b4fa0; --r-sea:#1f7069; --r-sa:#a24a12; --r-me:#6b3c94; --r-af:#2f7a43; --r-ca:#b2342e; --r-la:#a3326b; --r-eu:#3d5a80;
+  --warn:#8a4b00; --warn-bg:#f6ead6;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#131923; --paper-2:#1b2330; --ink:#e7eaf0; --muted:#9aa3b2; --rule:#2c3646; --accent:#e0707c;
+  --r-ea:#7f9ef0; --r-sea:#5cc3b8; --r-sa:#ee9a5c; --r-me:#b893e6; --r-af:#73c78a; --r-ca:#f0807a; --r-la:#ee82b4; --r-eu:#8fb0d8;
+  --warn:#f0c27a; --warn-bg:#2d2416; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#131923; --paper-2:#1b2330; --ink:#e7eaf0; --muted:#9aa3b2; --rule:#2c3646; --accent:#e0707c;
+  --r-ea:#7f9ef0; --r-sea:#5cc3b8; --r-sa:#ee9a5c; --r-me:#b893e6; --r-af:#73c78a; --r-ca:#f0807a; --r-la:#ee82b4; --r-eu:#8fb0d8;
+  --warn:#f0c27a; --warn-bg:#2d2416; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--body);
+  background-image:repeating-radial-gradient(circle at 50% -20%,transparent 0 11px,color-mix(in srgb,var(--rule) 35%,transparent) 11px 12px);
+  background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.mrz{font:500 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:clip}
+h1{font:800 clamp(40px,10vw,68px)/.92 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:10px 0 8px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{color:var(--muted);margin:0 0 20px;max-width:58ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--rule);display:grid;gap:10px;margin-bottom:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.progress{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.count{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.count small{font-size:20px;color:var(--muted)}
+.status{font:500 12px var(--mono);color:var(--muted);margin-left:auto}
+.track{height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:500 13px var(--body);border:1px solid var(--rule);background:transparent;color:var(--ink);padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.stamp:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg .chip{border:0;border-radius:0}
+label.tog{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+section{margin-top:22px}
+.region{display:flex;align-items:baseline;gap:10px;font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--c);padding-bottom:6px;border-bottom:2px solid var(--c)}
+.region small{font:500 12px var(--mono);letter-spacing:.06em;color:var(--muted);margin-left:auto}
+ul{list-style:none;margin:0;padding:0}
+li.entry{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+li.entry>div{min-width:0}
+.stamp{width:68px;height:68px;border-radius:50%;border:2px dashed var(--rule);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;font:600 10px/1.15 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:0;transition:transform .15s}
+.stamp:hover{border-color:var(--c);color:var(--c)}
+.stamp.on{border:3px double var(--c);color:var(--c);transform:rotate(-12deg);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.stamp.on b{display:block;font:800 15px/1 var(--display);letter-spacing:.04em}
+.cuisine{font:800 22px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.spot{margin:2px 0 0;font-weight:600}
+.where{color:var(--muted);font-size:13.5px}
+.where a{color:inherit}
+.order{margin:6px 0 0}
+.order em{font-style:normal;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.note{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.note.warn{color:var(--warn);background:var(--warn-bg);display:inline-block;padding:2px 8px;border-radius:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--rule);padding:1px 7px;border-radius:3px;color:var(--muted)}
+.tag.h{border-color:var(--r-af);color:var(--r-af)}
+li.entry.done .cuisine{color:var(--c)}
+.empty{padding:28px 0;color:var(--muted)}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+@media (max-width:420px){li.entry{grid-template-columns:58px 1fr;gap:12px}.stamp{width:56px;height:56px;font-size:9px}.stamp.on b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.stamp{transition:none}}
+</style>
+<main id="app" class="wrap"></main>
+<script type="application/json" id="state">{"done":{}}</script>
+<script id="appjs">
+(function(){
+var REGIONS=[["ea","East Asia"],["sea","Southeast Asia"],["sa","South Asia"],["me","Middle East & Caucasus"],["af","Africa"],["ca","Caribbean"],["la","Latin America"],["eu","Europe & Canada"]];
+// id, region, cuisine, spot, address, area, order, note, warn(note is a pork caution), halal(listed), far, price
+var D=[
+["lanzhou","ea","Chinese · Lanzhou","GB Hand-Pulled Noodles","66 Edward St","Downtown","Braised beef noodle soup","Halal beef. Open until 2am.",0,0,0,"$"],
+["northern-chinese","ea","Chinese · Northern","Mother's Dumplings","421 Spadina Ave","Chinatown","Beef & chive or vegetable dumplings","Most other fillings are pork.",1,0,0,"$"],
+["cantonese","ea","Cantonese dim sum","Rol San","390 Spadina Ave","Chinatown","Shrimp har gow, shrimp rice rolls, egg tarts","A lot of dim sum hides pork, so ask.",1,0,0,"$$"],
+["hong-kong","ea","Hong Kong café","Hong Kong Bistro Cafe","472 Dundas St W","Chinatown","Sizzling sirloin with mushroom sauce, HK milk tea","Skip the baked pork chop rice. Closed Tuesdays.",1,0,0,"$$"],
+["taiwanese","ea","Taiwanese","Mabu Generation","578 Yonge St","Downtown","Taiwanese plates, hot pot, bubble tea","Ask which dishes skip pork.",1,0,0,"$$"],
+["japanese","ea","Japanese ramen","Ikkousha Ramen Chicken","257 Queen St W","Downtown","Tori paitan or Tori Black ramen, chicken gyoza","Chicken-only broth. Regular ramen broth is pork bone.",0,0,0,"$$"],
+["korean","ea","Korean","Myeongdong Gyoza Kalguksu","467 Bloor St W","Koreatown","Bulgogi, kimchi","Their dumplings are pork.",1,0,0,"$$"],
+["vietnamese","sea","Vietnamese","Phở Hưng","350 Spadina Ave","Chinatown","Beef pho, lemongrass chicken on rice","Closed Tuesdays.",0,0,0,"$"],
+["thai","sea","Thai","PAI","18 Duncan St","Downtown","Pad thai with chicken or shrimp","No reservations. Go off-peak.",0,0,0,"$$"],
+["filipino","sea","Filipino","Makilala","105 Church St","Downtown","Oxtail kare-kare, bangsilog (milkfish), halo-halo","Filipino food is pork-heavy. Ask about each dish.",1,0,0,"$$"],
+["indonesian","sea","Indonesian","NaiNai Indonesian Food","Village by the Grange food court, 109 McCaul St","Downtown","Beef rendang, chicken satay","Closed Sundays.",0,1,0,"$"],
+["malaysian","sea","Malaysian","Soos","94 Ossington Ave","Ossington","“Feed me” tasting menu, about $65","Dinner only, Wed to Sun. Tell them no pork.",1,0,1,"$$$"],
+["burmese","sea","Burmese","POPA Burmese Kitchen","2901 Bayview Ave (Bayview Village)","North York","Samosa soup, chicken khao suey","Reviewers say the menu is halal.",0,0,1,"$$"],
+["pakistani","sa","Pakistani","Karachi Kabab Wala","463 Queen St W","Downtown","Malai boti roll, seekh kabab, biryani","Open until 1am, 2am on weekends.",0,1,0,"$$"],
+["indian","sa","Indian","Swaagat","36 King St E","Downtown","Seekh kabab, shahi paneer, rasmalai cake","",0,0,0,"$$"],
+["sri-lankan","sa","Sri Lankan","Jaffna Street Food","Village on the Grange food court, 275 Dundas St W","Downtown","Mutton kothu roti, milk hoppers","Ask for mild if you don't like heat.",0,0,0,"$"],
+["afghan","sa","Afghan","Naan Kabob","240 Queen St W","Downtown","Qabli palaw, mantu, mixed grill","Portions are huge.",0,1,0,"$$"],
+["tibetan","sa","Tibetan","Loga's Corner","216 Close Ave","Parkdale","Beef or chicken momos","Skip the pork momos.",1,0,1,"$"],
+["persian","me","Persian","Kebab Bazari","839 Queen St W","Queen West","Koobideh, baghali polo with lamb neck","Expect a line at dinner.",0,1,0,"$$"],
+["turkish","me","Turkish","Turquoise","431 Richmond St W","Downtown","Adana kebab, trileçe milk cake","",0,1,0,"$$"],
+["lebanese","me","Lebanese","Laylak","25 Toronto St","Downtown","Mixed grill platter, baba ghanoush","",0,0,0,"$$"],
+["georgian","me","Georgian","Georgian House","147 Spadina Ave","Downtown","Khachapuri, lamb khinkali","Confirm the khinkali filling. Some are a pork mix.",1,0,0,"$$"],
+["israeli","me","Israeli","Miznon","Union Station, 65 Front St W","Downtown","Brisket pita, chicken schnitzel pita","",0,0,0,"$$"],
+["syrian","me","Syrian","Wanas Shawarma","449 Danforth Ave","Danforth","Syrian-style chicken shawarma wrap","",0,0,1,"$"],
+["egyptian","me","Egyptian","Papyrus","337 Danforth Ave","Danforth","Koshari, mastic ice cream","All-vegan menu. Closed Mondays.",0,0,1,"$$"],
+["yemeni","me","Yemeni","Monasaba","1960 Lawrence Ave E","Scarborough","Lamb mandi or kabsa","",0,1,1,"$$"],
+["uzbek","me","Uzbek","Tashkent Restaurant","1126 Finch Ave W","North York","Plov, lagman, beef samsa","",0,0,1,"$$"],
+["ethiopian","af","Ethiopian","The Spicy Ethiopian","175 Queen St E","Downtown","Meat and veggie samplers on injera","Closed Mondays.",0,0,0,"$$"],
+["west-african","af","West & Central African","Nganda African Street Food","254 Adelaide St W","Downtown","Suya beef jollof, egusi with fufu","Food can be slow when it's busy.",0,0,0,"$$"],
+["somali","af","Somali","Wanaag Somali Grill","224 Parliament St","Downtown east","Beef suqaar with rice","Meals come with soup and mango juice.",0,0,0,"$$"],
+["moroccan","af","Moroccan","Rayah","507 Parliament St","Cabbagetown","Moroccan breakfast at weekend brunch","Dinner Wed to Sun, brunch Sat and Sun.",0,1,0,"$$"],
+["jamaican","ca","Jamaican","Mr. Jerk","209 Wellesley St E","Downtown east","Jerk chicken, curry goat, beef patty","Skip the jerk pork. Closed Sundays.",1,0,0,"$"],
+["trinidadian","ca","Trinidadian","Kish's Roti & Doubles","344 Queen St E","Downtown east","Doubles, curry chicken roti","Open 24 hours most days.",0,0,0,"$"],
+["mexican","la","Mexican","Seven Lives","72 Kensington Ave","Kensington","Gobernador and Baja fish tacos","Skip the chorizo and pastor.",1,0,0,"$"],
+["peruvian","la","Peruvian","Brasa Peruvian Kitchen","317 Queen St W","Downtown","Brasa chicken and chifa beef bowl","",0,0,0,"$"],
+["venezuelan","la","Venezuelan","Venezolano Arepa Shop","Union Station lower level, 65 Front St W","Downtown","Pabellón (beef) arepa","",0,0,0,"$"],
+["brazilian","la","Brazilian","Casa Tropical","774 College St","Little Italy","Picanha, chicken coxinha, pudim","Feijoada has pork.",1,0,0,"$$"],
+["salvadoran","la","Salvadoran","Casamiento","787 Dupont St","Dupont","Cheese or chicken pupusas","Skip the pork pupusas. Closed Mondays.",1,0,1,"$"],
+["argentinian","la","Argentinian","Gaucho Pie Co.","346 Westmoreland Ave N","Dovercourt","Salteña and lamb empanadas, alfajores","Open Thursday to Saturday only.",0,0,1,"$"],
+["colombian","la","Colombian","Esto es Colombia","2848 Dufferin St","North York","Patacón, corvina with shrimp","Bandeja paisa has pork.",1,0,1,"$$"],
+["portuguese","eu","Portuguese","Churrasco of the St. Lawrence","91 Front St E","St. Lawrence Market","Piri-piri chicken, custard tarts","Closed Mondays.",0,0,0,"$"],
+["greek","eu","Greek","Aristos Souvlaki & Gyros","265 Queen St W","Downtown","Chicken souvlaki plate, lemon potatoes","",0,0,0,"$"],
+["italian","eu","Italian","Terroni Adelaide","57 Adelaide St E","Downtown","Margherita pizza, seafood pasta","Watch for pancetta, guanciale and salumi.",1,0,0,"$$"],
+["canadian","eu","Canadian","Carousel Bakery","St. Lawrence Market, 93 Front St E","Downtown","Butter tart","The famous peameal sandwich is pork. Closed Mondays.",1,0,0,"$"],
+["polish","eu","Polish","Cafe Polonez","195 Roncesvalles Ave","Roncesvalles","Chicken schnitzel, potato & cheese pierogi","Cabbage rolls usually have pork.",1,0,1,"$$"],
+["ukrainian","eu","Ukrainian","Hoyra","1566 Bloor St W","Bloor West","Potato varenyky, medovik honey cake","Their schnitzel is pork. Ask about each dish.",1,0,1,"$$"],
+["hungarian","eu","Hungarian","Budapest","2183 Danforth Ave","East York","Beef goulash","",0,0,1,"$$"]
+];
+var HEAD='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>';
+var PAGE_TOP='<title>Toronto Food Passport</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">\n';
+
+function ss(k,v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+var state={done:{}};
+try{state=JSON.parse(document.getElementById("state").textContent)||state;if(!state.done)state.done={}}catch(e){}
+var ui=ls("fp-ui")||{region:"all",show:"all",near:false};
+var mode="loading"; // loading | shared | local | readonly
+var art=null, timer=null, saving=false;
+var app=document.getElementById("app");
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmt(iso){var p=iso.split("-");var m=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][+p[1]-1];return p[2]+" "+m}
+function mapUrl(r){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r[3]+" "+r[4]+" Toronto")}
+function statusText(){
+  if(saving)return "Saving…";
+  if(timer)return "Unsaved change…";
+  if(mode==="shared")return "Saved to this page";
+  if(mode==="local")return "Saved on this device only";
+  if(mode==="readonly")return "View only";
+  return "";
+}
+
+function render(){
+  var total=D.length, doneN=D.filter(function(r){return state.done[r[0]]}).length;
+  var segs=REGIONS.map(function(g){var n=D.filter(function(r){return r[1]===g[0]&&state.done[r[0]]}).length;return n?'<i style="width:'+(n/total*100)+'%;background:var(--r-'+g[0]+')"></i>':""}).join("");
+  var h='<div class="mrz">P&lt;CANTORONTO&lt;&lt;EAT&lt;THE&lt;WORLD&lt;NO&lt;PORK&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>'+
+  '<h1>Toronto<br><span>Food</span> Passport</h1>'+
+  '<p class="lede">'+total+' cuisines, every one with a pork-free order. Tap the circle to stamp a cuisine once you\'ve eaten it. Most are downtown and under about $30 a person.</p>'+
+  '<div class="bar"><div class="progress"><span class="count">'+doneN+' <small>/ '+total+' stamped</small></span><span class="status" id="status">'+statusText()+'</span></div>'+
+  '<div class="track" aria-hidden="true">'+segs+'</div>'+
+  '<div class="filters"><span class="seg">'+[["all","All"],["todo","To try"],["done","Stamped"]].map(function(o){return '<button class="chip" data-show="'+o[0]+'" aria-pressed="'+(ui.show===o[0])+'">'+o[1]+'</button>'}).join("")+'</span>'+
+  '<label class="tog"><input type="checkbox" id="near" '+(ui.near?"checked":"")+'> Downtown only</label></div>'+
+  '<div class="filters"><button class="chip" data-region="all" aria-pressed="'+(ui.region==="all")+'">All regions</button>'+REGIONS.map(function(g){return '<button class="chip" data-region="'+g[0]+'" aria-pressed="'+(ui.region===g[0])+'">'+esc(g[1])+'</button>'}).join("")+'</div></div>';
+  var any=false;
+  REGIONS.forEach(function(g){
+    if(ui.region!=="all"&&ui.region!==g[0])return;
+    var all=D.filter(function(r){return r[1]===g[0]});
+    var rows=all.filter(function(r){var d=!!state.done[r[0]];if(ui.show==="todo"&&d)return false;if(ui.show==="done"&&!d)return false;if(ui.near&&r[10])return false;return true});
+    if(!rows.length)return; any=true;
+    var gd=all.filter(function(r){return state.done[r[0]]}).length;
+    h+='<section style="--c:var(--r-'+g[0]+')"><div class="region">'+esc(g[1])+'<small>'+gd+'/'+all.length+'</small></div><ul>';
+    rows.forEach(function(r){
+      var d=state.done[r[0]];
+      h+='<li class="entry'+(d?" done":"")+'"><button class="stamp'+(d?" on":"")+'" data-id="'+r[0]+'" aria-pressed="'+(!!d)+'" aria-label="'+(d?"Remove stamp for ":"Stamp ")+esc(r[2])+'"'+(mode==="readonly"?" disabled":"")+'>'+(d?'<span>Eaten<b>'+fmt(d)+'</b>'+d.slice(0,4)+'</span>':'<span>Tap to<br>stamp</span>')+'</button>'+
+        '<div><p class="cuisine">'+esc(r[2])+'</p><p class="spot">'+esc(r[3])+' <span class="where">· <a href="'+mapUrl(r)+'" target="_blank" rel="noopener">'+esc(r[4])+'</a></span></p>'+
+        '<p class="order"><em>Order</em>'+esc(r[6])+'</p>'+(r[7]?'<p class="note'+(r[8]?" warn":"")+'">'+esc(r[7])+'</p>':"")+
+        '<div class="tags"><span class="tag">'+esc(r[5])+'</span><span class="tag">'+r[11]+'</span>'+(r[9]?'<span class="tag h">Listed halal</span>':"")+(r[10]?'<span class="tag">Worth the trip</span>':"")+'</div></div></li>';
+    });
+    h+='</ul></section>';
+  });
+  if(!any)h+='<p class="empty">Nothing matches these filters. '+(ui.show==="done"?"Stamp your first cuisine to see it here.":"Try another region.")+'</p>';
+  h+='<footer>Spots checked October 2026. Hours and menus change, so check before a long trip. Halal tags come from the restaurant\'s own listing; ask if you need certification.</footer>';
+  app.innerHTML=h;
+}
+
+function setStatus(){var el=document.getElementById("status");if(el)el.textContent=statusText()}
+
+function buildDoc(){
+  var json=JSON.stringify(state).replace(/</g,"\\u003c");
+  return HEAD+PAGE_TOP+'<style id="css">'+document.getElementById("css").textContent+'</style>\n<main id="app" class="wrap"></main>\n<script type="application/json" id="state">'+json+'<\/script>\n<script id="appjs">'+document.getElementById("appjs").textContent+'<\/script>\n</body></html>';
+}
+
+function save(){
+  timer=null;
+  if(mode==="local"||mode==="readonly"){ls("fp-local",state.done);setStatus();return}
+  if(!art){ls("fp-local",state.done);setStatus();return}
+  saving=true;setStatus();
+  ss("fp-scroll",window.scrollY);
+  art.publish(buildDoc()).then(function(){saving=false;setStatus()},function(err){
+    saving=false;var c=err&&err.code;
+    if(c==="conflict")return; // the view reloads to the newer version
+    if(c==="rate_limited"){timer=setTimeout(save,8000);setStatus();return}
+    if(c==="upstream_error"){timer=setTimeout(save,2000+Math.random()*2000);return}
+    mode="local";ls("fp-local",state.done);setStatus();
+  });
+}
+
+app.addEventListener("click",function(e){
+  var s=e.target.closest(".stamp");
+  if(s){if(mode==="readonly")return;var id=s.dataset.id;if(state.done[id])delete state.done[id];else state.done[id]=today();
+    if(mode==="local")ls("fp-local",state.done);
+    clearTimeout(timer);timer=setTimeout(save,2500);render();return}
+  var r=e.target.closest("[data-region]");if(r){ui.region=r.dataset.region;ls("fp-ui",ui);render();return}
+  var sh=e.target.closest("[data-show]");if(sh){ui.show=sh.dataset.show;ls("fp-ui",ui);render();return}
+});
+app.addEventListener("change",function(e){if(e.target.id==="near"){ui.near=e.target.checked;ls("fp-ui",ui);render()}});
+
+render();
+var y=ss("fp-scroll");if(typeof y==="number"){ss("fp-scroll",null);requestAnimationFrame(function(){window.scrollTo(0,y)})}
+
+function goLocal(){mode="local";var l=ls("fp-local");if(l&&typeof l==="object"){for(var k in l)if(!state.done[k])state.done[k]=l[k]}render()}
+function connect(tries){
+  if(!(window.claude&&window.claude.use)){if(tries<6)return setTimeout(function(){connect(tries+1)},500);return goLocal()}
+  window.claude.use("artifact").then(function(a){if(!a)return goLocal();art=a;mode="shared";setStatus()},goLocal);
+}
+connect(0);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# Node / web
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+.vercel
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
