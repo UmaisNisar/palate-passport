@@ -55,6 +55,7 @@ OpenStreetMap carries no restaurant photos. The imagery is the cuisine itself: t
 | Data | Source | Notes |
 |---|---|---|
 | Editor's picks (47) | Original Toronto Food Passport, checked October 2026 | Coordinates verified against OSM/Nominatim (35 matched to OSM records) |
+| Editor's picks, other cities (240) | Researched per city (`reference/picks/`), each with its source link, checked October 2026 | Imported with `scripts/import-picks.mjs`: 186 matched to OSM records (104 with hours), the rest placed at their geocoded building; 16 picks whose building couldn't be found were left out |
 | All other restaurants | OpenStreetMap via Overpass | ODbL, attributed wherever shown; only places whose `cuisine` tag maps to a tradition; chains are down-ranked |
 | Opening hours | OSM `opening_hours` | Parsed conservatively; anything unusual is shown as "Hours not listed", never guessed |
 | Ratings | Members' **public** reviews only | OSM publishes no ratings, and none are invented |
@@ -76,7 +77,7 @@ Editor's picks for a city come from a research prompt whose JSON answer is saved
 cd web && node scripts/import-picks.mjs ../reference/picks/vancouver.json
 ```
 
-The importer matches each pick to its OpenStreetMap entry near the geocoded address (exact position, OSM id, and the hours, phone and website OSM lists), turns the city's neighbourhoods into presets, and reports anything it couldn't match. It never invents hours: a pick OSM doesn't know keeps its address position and shows "hours not listed".
+The importer matches each pick to its OpenStreetMap entry near the geocoded address (exact position, OSM id, and the hours, phone and website OSM lists), turns the city's neighbourhoods into presets, and reports anything it couldn't match. Unit numbers in any of the usual forms (`#108 – 4440 …`, `123-3600 …`, `204 B, 7171 …`, `… U19`, `…, 2nd Floor`) are stripped before geocoding, and numbered streets are tried both as "2nd Avenue" and "2 Avenue". It never invents hours: a pick OSM doesn't know keeps its address position and shows "hours not listed".
 
 ## Architecture
 

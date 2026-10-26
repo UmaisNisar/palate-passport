@@ -82,10 +82,16 @@ function likeness(a, b) {
   return shared / Math.min(A.length, B.length) - 0.1
 }
 
-// "#108 – 4440 West Saanich Road", "407 Swift St, #100", "1001 Douglas St, Unit G2A" → the street address.
+// "#108 – 4440 West Saanich Road", "123-3600 Uptown Blvd", "407 Swift St, #100", "1001 Douglas St,
+// Unit G2A" → the street address.
 const street = (a) =>
   a
     .replace(/^#\s*\w+\s*[–-]\s*/, "")
+    .replace(/^\w+-(?=\d+\s)/, "")
+    .replace(/^[\w ]{1,6},\s*(?=\d)/, "")
+    .replace(/\bTr\.?$/, "Trail")
+    .replace(/\s+U\d+\w*$/, "")
+    .replace(/,\s*(\d+(st|nd|rd|th)|ground|main|upper|lower)\s+(floor|level)\b/gi, "")
     .replace(/,?\s*(#|unit|suite|ste\.?)\s*[\w-]+/gi, "")
     .replace(/\./g, "")
     .trim()
@@ -95,11 +101,16 @@ const street = (a) =>
 // the restaurant's own name.
 async function locate(p) {
   const near = (hits) => hits.find((h) => km(h, metro) < 40)
-  const tries = [`${street(p.address)}, ${input.city}, ${input.province}`, `${street(p.address)}, ${input.province}`, `${p.name}, ${input.city}, ${input.province}`]
+  // Some cities name their streets "114 Street", others "2nd Avenue": try both spellings.
+  const at = street(p.address)
+  const plain = at.replace(/\b(\d+)(st|nd|rd|th)\b/gi, "$1")
+  const tries = [`${at}, ${input.city}, ${input.province}`, ...(plain !== at ? [`${plain}, ${input.city}, ${input.province}`] : []), `${at}, ${input.province}`, `${p.name}, ${input.city}, ${input.province}`]
   let rough = null
   for (const q of tries) {
     const h = near(await geocode(q))
-    if (h && h.cls !== "highway") return { ...h, exact: true }
+    // A street, or a whole city or district (what an unparsed address falls back to), isn't a building.
+    const vague = h && (h.cls === "highway" || h.cls === "boundary" || ["city", "town", "village", "suburb", "neighbourhood", "quarter"].includes(h.type))
+    if (h && !vague) return { ...h, exact: true }
     rough ??= h
   }
   return rough && { ...rough, exact: false }
@@ -199,6 +210,13 @@ for (const name of input.neighbourhoods ?? []) {
   } else if (mine.length) {
     centre = { lat: mine.reduce((a, r) => a + r.lat, 0) / mine.length, lng: mine.reduce((a, r) => a + r.lng, 0) / mine.length }
     how = `middle of ${mine.length} pick${mine.length > 1 ? "s" : ""}`
+  }
+  // A preset placed earlier (by hand, say) stays where it was.
+  const earlier = areasFile.areas.find((a) => a.id === `${metro.id}-${slug(name)}`)
+  if (!centre && earlier) {
+    areas.push(earlier)
+    report.push({ name, tradition: "(neighbourhood)", result: "kept its earlier position" })
+    continue
   }
   if (!centre) {
     report.push({ name, tradition: "(neighbourhood)", result: "SKIPPED: not found and no picks there" })

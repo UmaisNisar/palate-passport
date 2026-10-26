@@ -1,7 +1,20 @@
 {
   "city": "Québec City",
   "province": "QC",
-  "neighbourhoods": ["Vieux-Québec", "Vieux-Port", "Saint-Roch", "Saint-Jean-Baptiste", "Saint-Sauveur", "Limoilou", "Montcalm", "Saint-Sacrement", "Sillery", "Sainte-Foy", "Charlesbourg", "Beauport"],
+  "neighbourhoods": [
+    "Vieux-Québec",
+    "Vieux-Port",
+    "Saint-Roch",
+    "Saint-Jean-Baptiste",
+    "Saint-Sauveur",
+    "Limoilou",
+    "Montcalm",
+    "Saint-Sacrement",
+    "Sillery",
+    "Sainte-Foy",
+    "Charlesbourg",
+    "Beauport"
+  ],
   "picks": [
     {
       "tradition": "quebecois",
@@ -171,6 +184,84 @@
       "worthTheTrip": false,
       "price": 1,
       "source": "https://www.restoquebec.ca/resto/le-cedre-quebec/19292/fr/?k=shawarma"
+    },
+    {
+      "tradition": "cajun-creole",
+      "name": "Courtbouillon",
+      "address": "823 rue Saint-Joseph Est",
+      "neighbourhood": "Saint-Roch",
+      "order": "Halibut, beef tartare",
+      "note": "Dinner only, Tuesday to Saturday. The seafood courtbouillon comes with smoked sausage; ask.",
+      "porkCaution": true,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 3,
+      "source": "https://www.restoquebec.ca/resto/courtbouillon-quebec/21157/en/?k=unique"
+    },
+    {
+      "tradition": "persian",
+      "name": "Restaurant Shiraz",
+      "address": "601 Grande Allée E",
+      "neighbourhood": "Montcalm",
+      "order": "Koobideh kebab, ghormeh sabzi",
+      "note": "Closed Mondays.",
+      "porkCaution": false,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 2,
+      "source": "https://restoenligne.com/en/restaurants/evaluations/restaurant-shiraz"
+    },
+    {
+      "tradition": "syrian",
+      "name": "Al Dimachki",
+      "address": "3500 Chemin des Quatre-Bourgeois",
+      "neighbourhood": "Sainte-Foy",
+      "order": "Kibbeh labanieh, meat kabsa",
+      "note": "Closed Tuesdays.",
+      "porkCaution": false,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 1,
+      "source": "https://www.restoquebec.ca/resto/al-dimachki-quebec/19388/en/?k=shawarma"
+    },
+    {
+      "tradition": "moroccan",
+      "name": "Saveurs du Monde",
+      "address": "847 Rue Saint-Jean",
+      "neighbourhood": "Saint-Jean-Baptiste",
+      "order": "Lamb tajine, lamb couscous",
+      "note": "Closed Mondays. Business listing advertises halal; no restaurant website to confirm.",
+      "porkCaution": false,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 1,
+      "source": "https://restoenligne.com/en/restaurants/evaluations/saveurs-du-monde-halal-shawarma-couscous-falafel-salads"
+    },
+    {
+      "tradition": "greek",
+      "name": "Le Mezzé",
+      "address": "95 Ch Ste-Foy",
+      "neighbourhood": "Montcalm",
+      "order": "Lamb-stuffed vine leaves in avgolemono; whole fish by the pound",
+      "note": "Dinner only, Wednesday to Saturday.",
+      "porkCaution": false,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 4,
+      "source": "https://www.theinfatuation.com/quebec-city/reviews/le-mezze"
+    },
+    {
+      "tradition": "southern-us",
+      "name": "Chez Biceps BBQ",
+      "address": "5151 boulevard Henri-Bourassa",
+      "neighbourhood": "Charlesbourg",
+      "order": "Beef brisket, beef rib",
+      "note": "Texas-style BBQ smoked over maple. Dinner only, Tuesday to Sunday.",
+      "porkCaution": true,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 4,
+      "source": "https://restoenligne.com/en/restaurants/evaluations/chez-biceps-bbq"
     }
   ]
 }

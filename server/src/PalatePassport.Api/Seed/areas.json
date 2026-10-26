@@ -344,105 +344,6 @@
       "radiusKm": 3
     },
     {
-      "id": "montreal-downtown",
-      "name": "Downtown",
-      "city": "Montréal",
-      "metro": "montreal",
-      "lat": 45.4956,
-      "lng": -73.5704,
-      "radiusKm": 1.5
-    },
-    {
-      "id": "calgary-downtown",
-      "name": "Downtown",
-      "city": "Calgary",
-      "metro": "calgary",
-      "lat": 51.0474,
-      "lng": -114.0672,
-      "radiusKm": 1.5
-    },
-    {
-      "id": "edmonton-downtown",
-      "name": "Downtown",
-      "city": "Edmonton",
-      "metro": "edmonton",
-      "lat": 53.5413,
-      "lng": -113.5005,
-      "radiusKm": 1.5
-    },
-    {
-      "id": "ottawa-centretown",
-      "name": "Centretown",
-      "city": "Ottawa",
-      "metro": "ottawa",
-      "lat": 45.4163,
-      "lng": -75.6943,
-      "radiusKm": 1.5
-    },
-    {
-      "id": "winnipeg-downtown",
-      "name": "Downtown",
-      "city": "Winnipeg",
-      "metro": "winnipeg",
-      "lat": 49.8931,
-      "lng": -97.1428,
-      "radiusKm": 1.5
-    },
-    {
-      "id": "hamilton-downtown",
-      "name": "Downtown",
-      "city": "Hamilton",
-      "metro": "hamilton",
-      "lat": 43.2564,
-      "lng": -79.8688,
-      "radiusKm": 1.2
-    },
-    {
-      "id": "kitchener-downtown",
-      "name": "Downtown Kitchener",
-      "city": "Kitchener",
-      "metro": "kitchener-waterloo",
-      "lat": 43.4519,
-      "lng": -80.4892,
-      "radiusKm": 1.2
-    },
-    {
-      "id": "london-on-downtown",
-      "name": "Downtown",
-      "city": "London",
-      "metro": "london-on",
-      "lat": 42.9855,
-      "lng": -81.2396,
-      "radiusKm": 1.2
-    },
-    {
-      "id": "halifax-downtown",
-      "name": "Downtown",
-      "city": "Halifax",
-      "metro": "halifax",
-      "lat": 44.6462,
-      "lng": -63.5725,
-      "radiusKm": 1.2
-    },
-    {
-      "id": "saskatoon-downtown",
-      "name": "Downtown",
-      "city": "Saskatoon",
-      "metro": "saskatoon",
-      "lat": 52.1302,
-      "lng": -106.6623,
-      "radiusKm": 1
-    },
-    {
-      "id": "regina-downtown",
-      "name": "Downtown",
-      "city": "Regina",
-      "metro": "regina",
-      "lat": 50.4497,
-      "lng": -104.6121,
-      "radiusKm": 1
-    },
-    {
       "id": "vancouver-downtown",
       "name": "Downtown",
       "city": "Vancouver",
@@ -677,6 +578,699 @@
       "radiusKm": 2.5
     },
     {
+      "id": "montreal-downtown",
+      "name": "Downtown",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.4956,
+      "lng": -73.5704,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "montreal-plateau-mont-royal",
+      "name": "Plateau-Mont-Royal",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.518031,
+      "lng": -73.575088,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "montreal-mile-end",
+      "name": "Mile End",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.523138,
+      "lng": -73.595116,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "montreal-vieux-montreal",
+      "name": "Vieux-Montréal",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.502212,
+      "lng": -73.555413,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "montreal-centre-ville",
+      "name": "Centre-ville",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.495554,
+      "lng": -73.570446,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "montreal-chinatown",
+      "name": "Chinatown",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.507941,
+      "lng": -73.560189,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "montreal-petite-italie",
+      "name": "Petite-Italie",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.534623,
+      "lng": -73.613856,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "montreal-villeray",
+      "name": "Villeray",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.54152,
+      "lng": -73.623581,
+      "radiusKm": 2
+    },
+    {
+      "id": "montreal-rosemont",
+      "name": "Rosemont",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.560527,
+      "lng": -73.572823,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "montreal-outremont",
+      "name": "Outremont",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.518617,
+      "lng": -73.606886,
+      "radiusKm": 1.9
+    },
+    {
+      "id": "montreal-parc-extension",
+      "name": "Parc-Extension",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.527356,
+      "lng": -73.625506,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "montreal-cote-des-neiges",
+      "name": "Côte-des-Neiges",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.49885,
+      "lng": -73.62396,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "montreal-notre-dame-de-grace",
+      "name": "Notre-Dame-de-Grâce",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.467967,
+      "lng": -73.628922,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "montreal-sud-ouest",
+      "name": "Sud-Ouest",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.484268,
+      "lng": -73.564987,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "montreal-verdun",
+      "name": "Verdun",
+      "city": "Montréal",
+      "metro": "montreal",
+      "lat": 45.459099,
+      "lng": -73.573171,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-centretown",
+      "name": "Centretown",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.4163,
+      "lng": -75.6943,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "ottawa-byward-market",
+      "name": "ByWard Market",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.427917,
+      "lng": -75.692601,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "ottawa-chinatown",
+      "name": "Chinatown",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.410482,
+      "lng": -75.707987,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "ottawa-little-italy",
+      "name": "Little Italy",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.40088,
+      "lng": -75.709552,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "ottawa-hintonburg",
+      "name": "Hintonburg",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.402968,
+      "lng": -75.725126,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-westboro",
+      "name": "Westboro",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.391962,
+      "lng": -75.75429,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-the-glebe",
+      "name": "The Glebe",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.402515,
+      "lng": -75.691801,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "ottawa-old-ottawa-south",
+      "name": "Old Ottawa South",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.393809,
+      "lng": -75.684493,
+      "radiusKm": 1.1
+    },
+    {
+      "id": "ottawa-sandy-hill",
+      "name": "Sandy Hill",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.426347,
+      "lng": -75.677766,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-vanier",
+      "name": "Vanier",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.437155,
+      "lng": -75.66499,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "ottawa-nepean",
+      "name": "Nepean",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.286201,
+      "lng": -75.751232,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-barrhaven",
+      "name": "Barrhaven",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.280172,
+      "lng": -75.759707,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-kanata",
+      "name": "Kanata",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.312805,
+      "lng": -75.89405,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "ottawa-orleans",
+      "name": "Orléans",
+      "city": "Ottawa",
+      "metro": "ottawa",
+      "lat": 45.465365,
+      "lng": -75.503534,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "winnipeg-downtown",
+      "name": "Downtown",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.893098,
+      "lng": -97.142839,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "winnipeg-exchange-district",
+      "name": "Exchange District",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.897568,
+      "lng": -97.138232,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "winnipeg-chinatown",
+      "name": "Chinatown",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.901747,
+      "lng": -97.138216,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "winnipeg-the-forks",
+      "name": "The Forks",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.890138,
+      "lng": -97.130424,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "winnipeg-st-boniface",
+      "name": "St. Boniface",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.885452,
+      "lng": -97.116188,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "winnipeg-osborne-village",
+      "name": "Osborne Village",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.878776,
+      "lng": -97.146116,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "winnipeg-corydon",
+      "name": "Corydon",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.873883,
+      "lng": -97.145029,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "winnipeg-river-heights",
+      "name": "River Heights",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.866141,
+      "lng": -97.188018,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "winnipeg-west-end",
+      "name": "West End",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.891901,
+      "lng": -97.168631,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "winnipeg-st-james",
+      "name": "St. James",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.89959,
+      "lng": -97.257625,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "winnipeg-pembina-hwy",
+      "name": "Pembina Hwy",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.809625,
+      "lng": -97.154132,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "winnipeg-kenaston",
+      "name": "Kenaston",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.859469,
+      "lng": -97.204325,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "winnipeg-tyndall-park",
+      "name": "Tyndall Park",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.93902,
+      "lng": -97.20744,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "winnipeg-st-vital",
+      "name": "St. Vital",
+      "city": "Winnipeg",
+      "metro": "winnipeg",
+      "lat": 49.843571,
+      "lng": -97.111118,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "hamilton-downtown",
+      "name": "Downtown",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.2555,
+      "lng": -79.863477,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "hamilton-james-street-north",
+      "name": "James Street North",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.263969,
+      "lng": -79.866083,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "hamilton-james-street-south",
+      "name": "James Street South",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.246962,
+      "lng": -79.87335,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "hamilton-hess-village",
+      "name": "Hess Village",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.258145,
+      "lng": -79.877744,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "hamilton-international-village",
+      "name": "International Village",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.254502,
+      "lng": -79.86295,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "hamilton-locke-street",
+      "name": "Locke Street",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.256188,
+      "lng": -79.886358,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "hamilton-westdale",
+      "name": "Westdale",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.261881,
+      "lng": -79.905921,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "hamilton-ottawa-street",
+      "name": "Ottawa Street",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.246624,
+      "lng": -79.817923,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "hamilton-concession-street",
+      "name": "Concession Street",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.244435,
+      "lng": -79.865857,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "hamilton-dundas",
+      "name": "Dundas",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.26619,
+      "lng": -79.954634,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "hamilton-stoney-creek",
+      "name": "Stoney Creek",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.216753,
+      "lng": -79.756762,
+      "radiusKm": 1
+    },
+    {
+      "id": "hamilton-ancaster",
+      "name": "Ancaster",
+      "city": "Hamilton",
+      "metro": "hamilton",
+      "lat": 43.225693,
+      "lng": -79.976692,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "london-on-downtown",
+      "name": "Downtown",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.982623,
+      "lng": -81.251985,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "london-on-old-east-village",
+      "name": "Old East Village",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.989622,
+      "lng": -81.228236,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "london-on-western-fair-district",
+      "name": "Western Fair District",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.991238,
+      "lng": -81.221228,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "london-on-wortley-village",
+      "name": "Wortley Village",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.972215,
+      "lng": -81.252876,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "london-on-masonville",
+      "name": "Masonville",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 43.020809,
+      "lng": -81.287445,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "london-on-hyde-park",
+      "name": "Hyde Park",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 43.000722,
+      "lng": -81.332911,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "london-on-byron",
+      "name": "Byron",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.956176,
+      "lng": -81.341063,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "london-on-london-north",
+      "name": "London North",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.989599,
+      "lng": -81.294041,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "london-on-london-south",
+      "name": "London South",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 42.963822,
+      "lng": -81.261181,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "london-on-london-east",
+      "name": "London East",
+      "city": "London",
+      "metro": "london-on",
+      "lat": 43.007516,
+      "lng": -81.208444,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "halifax-downtown",
+      "name": "Downtown",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.646175,
+      "lng": -63.572522,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "halifax-waterfront",
+      "name": "Waterfront",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.717436,
+      "lng": -63.673284,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "halifax-spring-garden",
+      "name": "Spring Garden",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.643618,
+      "lng": -63.577366,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "halifax-south-end",
+      "name": "South End",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.631833,
+      "lng": -63.580027,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "halifax-north-end",
+      "name": "North End",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.655034,
+      "lng": -63.59493,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "halifax-quinpool",
+      "name": "Quinpool",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.647128,
+      "lng": -63.596565,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "halifax-west-end",
+      "name": "West End",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.648185,
+      "lng": -63.617277,
+      "radiusKm": 1.6
+    },
+    {
+      "id": "halifax-fairview",
+      "name": "Fairview",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.65515,
+      "lng": -63.638457,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "halifax-clayton-park",
+      "name": "Clayton Park",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.659052,
+      "lng": -63.652739,
+      "radiusKm": 1.5
+    },
+    {
+      "id": "halifax-bayers-lake",
+      "name": "Bayers Lake",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.644445,
+      "lng": -63.67281,
+      "radiusKm": 1.6
+    },
+    {
+      "id": "halifax-bedford",
+      "name": "Bedford",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.73039,
+      "lng": -63.658236,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "halifax-downtown-dartmouth",
+      "name": "Downtown Dartmouth",
+      "city": "Halifax",
+      "metro": "halifax",
+      "lat": 44.667508,
+      "lng": -63.5686,
+      "radiusKm": 2.3
+    },
+    {
       "id": "victoria-downtown",
       "name": "Downtown",
       "city": "Victoria",
@@ -744,9 +1338,9 @@
       "name": "Oak Bay",
       "city": "Victoria",
       "metro": "victoria",
-      "lat": 48.437659,
-      "lng": -123.307679,
-      "radiusKm": 0.8
+      "lat": 48.426113,
+      "lng": -123.317073,
+      "radiusKm": 2.5
     },
     {
       "id": "victoria-quadra-village",
@@ -780,9 +1374,540 @@
       "name": "Royal Oak",
       "city": "Victoria",
       "metro": "victoria",
-      "lat": 48.491859,
-      "lng": -123.387866,
+      "lat": 48.497498,
+      "lng": -123.378839,
+      "radiusKm": 2.1
+    },
+    {
+      "id": "victoria-uptown",
+      "name": "Uptown",
+      "city": "Victoria",
+      "metro": "victoria",
+      "lat": 48.454999,
+      "lng": -123.376225,
       "radiusKm": 0.8
+    },
+    {
+      "id": "calgary-downtown",
+      "name": "Downtown",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.046496,
+      "lng": -114.050643,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "calgary-chinatown",
+      "name": "Chinatown",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.050654,
+      "lng": -114.062611,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "calgary-east-village",
+      "name": "East Village",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.046496,
+      "lng": -114.050643,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "calgary-beltline",
+      "name": "Beltline",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.040498,
+      "lng": -114.072593,
+      "radiusKm": 2
+    },
+    {
+      "id": "calgary-17th-avenue-sw",
+      "name": "17th Avenue SW",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.038196,
+      "lng": -114.07511,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "calgary-mission",
+      "name": "Mission",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.031758,
+      "lng": -114.06672,
+      "radiusKm": 0.6
+    },
+    {
+      "id": "calgary-marda-loop",
+      "name": "Marda Loop",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.023084,
+      "lng": -114.105036,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "calgary-inglewood",
+      "name": "Inglewood",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.038059,
+      "lng": -114.024822,
+      "radiusKm": 1.8
+    },
+    {
+      "id": "calgary-bridgeland",
+      "name": "Bridgeland",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.053801,
+      "lng": -114.04431,
+      "radiusKm": 1.7
+    },
+    {
+      "id": "calgary-kensington",
+      "name": "Kensington",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.054332,
+      "lng": -114.084903,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "calgary-north-hill",
+      "name": "North Hill",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.065391,
+      "lng": -114.101081,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "calgary-northeast",
+      "name": "Northeast",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 51.11771,
+      "lng": -113.966618,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "calgary-macleod-trail",
+      "name": "Macleod Trail",
+      "city": "Calgary",
+      "metro": "calgary",
+      "lat": 50.957181,
+      "lng": -114.070811,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "edmonton-downtown",
+      "name": "Downtown",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.54127,
+      "lng": -113.500453,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "edmonton-chinatown",
+      "name": "Chinatown",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.550847,
+      "lng": -113.491006,
+      "radiusKm": 0.7
+    },
+    {
+      "id": "edmonton-wihkwentowin-oliver",
+      "name": "Wîhkwêntôwin (Oliver)",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.542496,
+      "lng": -113.521641,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "edmonton-westmount",
+      "name": "Westmount",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.552213,
+      "lng": -113.540051,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "edmonton-old-strathcona",
+      "name": "Old Strathcona",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.515424,
+      "lng": -113.494611,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "edmonton-garneau",
+      "name": "Garneau",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.519643,
+      "lng": -113.514252,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "edmonton-ritchie",
+      "name": "Ritchie",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.513373,
+      "lng": -113.480675,
+      "radiusKm": 1
+    },
+    {
+      "id": "edmonton-alberta-avenue",
+      "name": "Alberta Avenue",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.568506,
+      "lng": -113.48521,
+      "radiusKm": 1.1
+    },
+    {
+      "id": "edmonton-mill-woods",
+      "name": "Mill Woods",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.460272,
+      "lng": -113.428148,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "edmonton-southside",
+      "name": "Southside",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.459749,
+      "lng": -113.507666,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "edmonton-north-edmonton",
+      "name": "North Edmonton",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.573415,
+      "lng": -113.514986,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "edmonton-windermere",
+      "name": "Windermere",
+      "city": "Edmonton",
+      "metro": "edmonton",
+      "lat": 53.423238,
+      "lng": -113.616779,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "saskatoon-downtown",
+      "name": "Downtown",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.130183,
+      "lng": -106.662345,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "saskatoon-river-landing",
+      "name": "River Landing",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.122882,
+      "lng": -106.66748,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "saskatoon-broadway",
+      "name": "Broadway",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.094804,
+      "lng": -106.655725,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "saskatoon-nutana",
+      "name": "Nutana",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.122251,
+      "lng": -106.651742,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "saskatoon-riversdale",
+      "name": "Riversdale",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.125109,
+      "lng": -106.677911,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "saskatoon-caswell-hill",
+      "name": "Caswell Hill",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.138566,
+      "lng": -106.676365,
+      "radiusKm": 0.9
+    },
+    {
+      "id": "saskatoon-city-park",
+      "name": "City Park",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.138616,
+      "lng": -106.652536,
+      "radiusKm": 1
+    },
+    {
+      "id": "saskatoon-8th-street",
+      "name": "8th Street",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.113826,
+      "lng": -106.626037,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "saskatoon-22nd-street-west",
+      "name": "22nd Street West",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.131186,
+      "lng": -106.680859,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "saskatoon-sutherland",
+      "name": "Sutherland",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.139476,
+      "lng": -106.605406,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "saskatoon-university-heights",
+      "name": "University Heights",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.154271,
+      "lng": -106.578229,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "saskatoon-stonebridge",
+      "name": "Stonebridge",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.078995,
+      "lng": -106.620846,
+      "radiusKm": 1.8
+    },
+    {
+      "id": "saskatoon-north-end",
+      "name": "North End",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.159217,
+      "lng": -106.661654,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "saskatoon-east-side",
+      "name": "East Side",
+      "city": "Saskatoon",
+      "metro": "saskatoon",
+      "lat": 52.116159,
+      "lng": -106.574526,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "regina-downtown",
+      "name": "Downtown",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.449679,
+      "lng": -104.612098,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "regina-warehouse-district",
+      "name": "Warehouse District",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.479784,
+      "lng": -104.595392,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "regina-cathedral",
+      "name": "Cathedral",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.445132,
+      "lng": -104.628795,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "regina-heritage",
+      "name": "Heritage",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.450367,
+      "lng": -104.60058,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "regina-north-central",
+      "name": "North Central",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.45803,
+      "lng": -104.631053,
+      "radiusKm": 1.3
+    },
+    {
+      "id": "regina-lakeview",
+      "name": "Lakeview",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.430062,
+      "lng": -104.62106,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "regina-harbour-landing",
+      "name": "Harbour Landing",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.410091,
+      "lng": -104.654374,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "regina-rochdale",
+      "name": "Rochdale",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.496748,
+      "lng": -104.683668,
+      "radiusKm": 0.5
+    },
+    {
+      "id": "regina-east-end",
+      "name": "East End",
+      "city": "Regina",
+      "metro": "regina",
+      "lat": 50.434267,
+      "lng": -104.561765,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "kitchener-downtown",
+      "name": "Downtown Kitchener",
+      "city": "Kitchener",
+      "metro": "kitchener-waterloo",
+      "lat": 43.4519,
+      "lng": -80.4892,
+      "radiusKm": 1.2
+    },
+    {
+      "id": "kitchener-waterloo-uptown-waterloo",
+      "name": "Uptown Waterloo",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.465664,
+      "lng": -80.52269,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "kitchener-waterloo-university-plaza-northdale",
+      "name": "University Plaza/Northdale",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.473733,
+      "lng": -80.534406,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "kitchener-waterloo-belmont-village",
+      "name": "Belmont Village",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.45334,
+      "lng": -80.517957,
+      "radiusKm": 1.4
+    },
+    {
+      "id": "kitchener-waterloo-highland-road-west",
+      "name": "Highland Road West",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.440198,
+      "lng": -80.505826,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "kitchener-waterloo-victoria-park",
+      "name": "Victoria Park",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.446107,
+      "lng": -80.499027,
+      "radiusKm": 0.8
+    },
+    {
+      "id": "kitchener-waterloo-galt-cambridge",
+      "name": "Galt (Cambridge)",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.358987,
+      "lng": -80.315247,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "kitchener-waterloo-preston-cambridge",
+      "name": "Preston (Cambridge)",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.394008,
+      "lng": -80.35551,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "kitchener-waterloo-hespeler-cambridge",
+      "name": "Hespeler (Cambridge)",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.415134,
+      "lng": -80.40581,
+      "radiusKm": 2.5
+    },
+    {
+      "id": "kitchener-waterloo-blair-cambridge",
+      "name": "Blair (Cambridge)",
+      "city": "Kitchener–Waterloo",
+      "metro": "kitchener-waterloo",
+      "lat": 43.383904,
+      "lng": -80.385387,
+      "radiusKm": 2.5
     }
   ]
 }

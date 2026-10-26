@@ -1,7 +1,21 @@
 {
   "city": "Victoria",
   "province": "BC",
-  "neighbourhoods": ["Downtown", "Old Town", "Chinatown", "Fernwood", "Cook Street Village", "James Bay", "Fairfield", "Oak Bay", "Quadra Village", "Jubilee", "Esquimalt", "Royal Oak"],
+  "neighbourhoods": [
+    "Downtown",
+    "Old Town",
+    "Chinatown",
+    "Fernwood",
+    "Cook Street Village",
+    "James Bay",
+    "Fairfield",
+    "Oak Bay",
+    "Quadra Village",
+    "Jubilee",
+    "Esquimalt",
+    "Royal Oak",
+    "Uptown"
+  ],
   "picks": [
     {
       "tradition": "japanese",
@@ -132,6 +146,32 @@
       "worthTheTrip": false,
       "price": 2,
       "source": "https://www.matadora.ca"
+    },
+    {
+      "tradition": "indian",
+      "name": "Kinu",
+      "address": "123-3600 Uptown Blvd",
+      "neighbourhood": "Uptown",
+      "order": "Kinu Chicken (Indo-Chinese orange chicken), pakora gnocchi",
+      "note": "Modern Indian share plates; lower level of Uptown, facing the Trans Canada Hwy.",
+      "porkCaution": false,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 3,
+      "source": "https://www.opentable.ca/r/kinu-victoria"
+    },
+    {
+      "tradition": "filipino",
+      "name": "Benjamin's Cafe & Restaurant",
+      "address": "614 Grenville Avenue",
+      "neighbourhood": "Esquimalt",
+      "order": "Bulalo (beef bone soup)",
+      "note": "Weekend Filipino buffet is the draw; much of it is pork.",
+      "porkCaution": true,
+      "listedHalal": false,
+      "worthTheTrip": false,
+      "price": 2,
+      "source": "https://www.thefilipinoexpat.com/championing-filipino-food-in-victoria-canada/"
     }
   ]
 }

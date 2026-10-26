@@ -291,7 +291,7 @@ public class ApiTests(ApiFactory api)
         Assert.All(page1.Items.Concat(page2.Items), i => Assert.True(i.DistanceKm <= 3));
         Assert.All(page1.Items, i => Assert.NotEmpty(i.Reasons));
 
-        var far = await c.GetFromJsonAsync<DiscoverBody>("/api/discover?lat=45.5&lng=-73.56&radiusKm=2&curatedOnly=true"); // Montréal
+        var far = await c.GetFromJsonAsync<DiscoverBody>("/api/discover?lat=46.49&lng=-80.99&radiusKm=2&curatedOnly=true"); // Sudbury: no picks
         Assert.Equal(0, far!.Total);
     }
 
