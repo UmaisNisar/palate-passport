@@ -30,6 +30,7 @@ const ARTICLE = {
   quebecois: "Quebec cuisine",
   "hong-kong": "Hong Kong cuisine",
   "south-indian": "South Indian cuisine",
+  gulf: "Eastern Arabian cuisine",
 }
 
 const REJECT = JSON.parse(readFileSync(resolve(here, "cuisine-photos.reject.json"), "utf8"))

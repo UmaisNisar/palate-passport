@@ -10,7 +10,7 @@ It grew out of the *Toronto Food Passport* page (kept in [`reference/`](referenc
 
 - **Discover:** a home screen that answers "what should I eat next?". It shows a ranked next stamp with its reasons spelled out, a cuisine of the day with classic dishes and nearby places, a passport summary, saved places and recent visits.
 - **Explore:** search plus filters for cuisine (parent cuisines include their regional traditions), region, country of origin, distance, budget, dietary needs, open now, new stamps only, editor's picks and saved. There is a list view and a MapLibre map, with server-side pagination.
-- **Passport:** a passport-style holder page (with an MRZ line), progress across 10 regions and 90 culinary traditions, and visa pages of custom SVG stamps. Each region has its own die shape and ink, and each cuisine has its own motif.
+- **Passport:** a passport-style holder page (with an MRZ line), progress across 10 regions and 94 culinary traditions, and visa pages of custom SVG stamps. Each region has its own die shape and ink, and each cuisine has its own motif.
 - **Stamping:** confirm the restaurant, date and dishes, then press the stamp. It lands with an ink animation and a haptic tick. Undo is available both in the sheet and in a toast. An optional journal review follows.
 - **Journal:** a timeline of visits grouped by month. It supports filters (cuisine, rating, year, search, shared only), edits to visits and reviews, private photos and deletion.
 - **Restaurant pages:** "what to order" is split by source: editor-checked, ordered by members, and cuisine classics that aren't confirmed on this menu. They also show hours parsed from OpenStreetMap, directions, your visits, and public member reviews.
@@ -77,6 +77,12 @@ Editor's picks for a city come from a research prompt whose JSON answer is saved
 cd web && node scripts/import-picks.mjs ../reference/picks/vancouver.json
 ```
 
+To add picks to a city without replacing its list (Toronto's original 47, say), use `--add`; a file without `neighbourhoods` leaves the city's presets alone, and a pick can carry its own `municipality` (Mississauga, Vaughan) for geocoding:
+
+```bash
+cd web && node scripts/import-picks.mjs --add ../reference/picks/toronto-middle-east.json
+```
+
 The importer matches each pick to its OpenStreetMap entry near the geocoded address (exact position, OSM id, and the hours, phone and website OSM lists), turns the city's neighbourhoods into presets, and reports anything it couldn't match. Unit numbers in any of the usual forms (`#108 – 4440 …`, `123-3600 …`, `204 B, 7171 …`, `… U19`, `…, 2nd Floor`) are stripped before geocoding, and numbered streets are tried both as "2nd Avenue" and "2 Avenue". It never invents hours: a pick OSM doesn't know keeps its address position and shows "hours not listed".
 
 ## Architecture
@@ -123,7 +129,7 @@ dotnet run --project server/src/PalatePassport.Api --launch-profile http
 cd web && npm install && npm run dev
 ```
 
-On first start the API seeds the 90 traditions and 47 editor's picks, then starts importing OpenStreetMap places for the covered cities in the background (switched off in Development: `Osm:Warmup`). Explore fills in over the first few minutes.
+On first start the API seeds the 94 traditions and 293 editor's picks, then starts importing OpenStreetMap places for the covered cities in the background (switched off in Development: `Osm:Warmup`). Explore fills in over the first few minutes.
 
 In development, password-reset emails are printed to the API console instead of being sent.
 

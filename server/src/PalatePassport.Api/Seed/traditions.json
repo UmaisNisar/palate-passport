@@ -2042,7 +2042,7 @@
       "slug": "egyptian",
       "name": "Egyptian",
       "parent": null,
-      "region": "africa",
+      "region": "middle-east",
       "countries": [
         "EG"
       ],
@@ -2077,6 +2077,178 @@
       ],
       "motif": "sun",
       "stampWord": "EGYPTIAN"
+    },
+    {
+      "slug": "gulf",
+      "name": "Gulf (Khaleeji)",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "SA",
+        "AE",
+        "QA",
+        "KW",
+        "BH",
+        "OM"
+      ],
+      "origin": "Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain & Oman",
+      "kind": "cross-border",
+      "intro": "Khaleeji cooking is shared across the Arabian Gulf: long-grain rice cooked in the broth of lamb, chicken or fish and scented with cardamom, saffron, baharat and loomi (dried black lime). Kabsa and machboos are the everyday feast, and every visit opens with cardamom coffee from a dallah and dates.",
+      "dishes": [
+        {
+          "name": "Kabsa",
+          "note": "Spiced rice with lamb or chicken, Saudi Arabia's national dish"
+        },
+        {
+          "name": "Machboos",
+          "note": "Rice cooked in the broth of its meat or fish, sharpened with dried black lime"
+        },
+        {
+          "name": "Harees",
+          "note": "Wheat and meat slow-cooked and beaten into a smooth porridge, a Ramadan staple"
+        },
+        {
+          "name": "Luqaimat",
+          "note": "Crisp fried dough balls drizzled with date syrup"
+        },
+        {
+          "name": "Saleeg",
+          "note": "Creamy rice cooked in broth and milk, from the Hejaz"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "saudi",
+        "saudi_arabian",
+        "emirati",
+        "qatari",
+        "kuwaiti",
+        "bahraini",
+        "omani",
+        "khaleeji",
+        "gulf"
+      ],
+      "motif": "teapot",
+      "stampWord": "KHALEEJI"
+    },
+    {
+      "slug": "jordanian",
+      "name": "Jordanian",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "JO"
+      ],
+      "origin": "Jordan",
+      "kind": "national",
+      "intro": "Jordanian cooking shares the Levant's mezze table but is built on Bedouin hospitality. Mansaf, lamb cooked in a sauce of jameed (fermented dried yogurt) and served over rice and thin shrak bread, is the national dish, eaten from one platter, and zarb is meat and vegetables cooked in a pit under the desert sand.",
+      "dishes": [
+        {
+          "name": "Mansaf",
+          "note": "Lamb in a tangy jameed yogurt sauce over rice and flatbread"
+        },
+        {
+          "name": "Zarb",
+          "note": "Meat and vegetables slow-cooked in an underground sand oven"
+        },
+        {
+          "name": "Galayet bandora",
+          "note": "Tomatoes stewed in olive oil with garlic and chili"
+        },
+        {
+          "name": "Maqluba",
+          "note": "Rice, fried vegetables and meat cooked in layers and inverted to serve"
+        },
+        {
+          "name": "Knafeh",
+          "note": "Warm cheese pastry under shredded dough, soaked in syrup"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "jordanian"
+      ],
+      "motif": "bowl",
+      "stampWord": "JORDANIAN"
+    },
+    {
+      "slug": "kurdish",
+      "name": "Kurdish",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "IQ",
+        "IR",
+        "TR",
+        "SY"
+      ],
+      "origin": "Kurdistan, where Iraq, Iran, Turkey & Syria meet",
+      "kind": "cross-border",
+      "intro": "Kurdish cooking comes from the mountains where Iraq, Iran, Turkey and Syria meet, and from a long herding life: lamb and chicken, bulgur and rice, yogurt and wild herbs. Dolma (yaprax) is the dish every family has its own way of making, and kutilk, bulgur dumplings stuffed with spiced meat, is a labour of love.",
+      "dishes": [
+        {
+          "name": "Dolma",
+          "note": "Vine leaves, onions and vegetables stuffed with spiced rice and simmered (yaprax)"
+        },
+        {
+          "name": "Kutilk",
+          "note": "Bulgur dumplings stuffed with spiced minced meat"
+        },
+        {
+          "name": "Shifta",
+          "note": "Fried patties of minced meat with herbs and tomato"
+        },
+        {
+          "name": "Qeysi",
+          "note": "Warm dried-apricot sauce served alongside meat and rice"
+        }
+      ],
+      "porkNote": null,
+      "osm": [
+        "kurdish"
+      ],
+      "motif": "mountain",
+      "stampWord": "KURDISH"
+    },
+    {
+      "slug": "cypriot",
+      "name": "Cypriot",
+      "parent": null,
+      "region": "middle-east",
+      "countries": [
+        "CY"
+      ],
+      "origin": "Cyprus",
+      "kind": "national",
+      "intro": "Cypriot cooking sits between Greek and Turkish traditions: halloumi grilled until golden, sheftalia sausages wrapped in caul fat, and kleftiko, lamb slow-baked with lemon and oregano in a sealed clay oven. A full meze can run to twenty small plates.",
+      "dishes": [
+        {
+          "name": "Halloumi",
+          "note": "Firm brined cheese grilled or fried until golden"
+        },
+        {
+          "name": "Kleftiko",
+          "note": "Lamb slow-baked with lemon and oregano in a sealed oven"
+        },
+        {
+          "name": "Sheftalia",
+          "note": "Grilled sausages of minced meat wrapped in caul fat"
+        },
+        {
+          "name": "Koupepia",
+          "note": "Vine leaves stuffed with rice and minced meat"
+        },
+        {
+          "name": "Afelia",
+          "note": "Pork braised in red wine with crushed coriander seed"
+        }
+      ],
+      "porkNote": "Pork is common in Greek Cypriot cooking (afelia, souvla, and sheftalia is often pork); halloumi and lamb kleftiko are pork-free.",
+      "osm": [
+        "cypriot"
+      ],
+      "motif": "cheese",
+      "stampWord": "CYPRIOT"
     },
     {
       "slug": "moroccan",
