@@ -6,6 +6,10 @@
 //     building can't be found (only its street) is left out and reported.
 //   - the city's neighbourhoods become area presets (geocoded; else the middle of their picks).
 // Usage: node scripts/import-picks.mjs ../reference/picks/vancouver.json
+//        node scripts/import-picks.mjs --add ../reference/picks/toronto-middle-east.json
+// --add keeps the city's other picks (a pick with the same name is replaced); without it the file
+// is the city's whole list. A file without "neighbourhoods" leaves the city's presets alone.
+// A pick may name its own "municipality" (Mississauga, Vaughan) when it isn't in the city proper.
 // Polite to the free services it uses: one geocode a second, one Overpass query per city,
 // identified User-Agent.
 import { readFileSync, writeFileSync } from "node:fs"
@@ -18,8 +22,9 @@ const UA = "PalatePassport/1.0 (+https://github.com/UmaisNisar/palate-passport)"
 const OVERPASS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 const today = new Date().toISOString().slice(0, 10)
 
-const file = process.argv[2]
-if (!file) throw new Error("usage: node scripts/import-picks.mjs <city.json>")
+const adding = process.argv.includes("--add")
+const file = process.argv.slice(2).find((a) => !a.startsWith("--"))
+if (!file) throw new Error("usage: node scripts/import-picks.mjs [--add] <city.json>")
 const input = JSON.parse(readFileSync(file, "utf8"))
 const areasFile = JSON.parse(readFileSync(`${SEED}/areas.json`, "utf8"))
 const curated = JSON.parse(readFileSync(`${SEED}/curated-restaurants.json`, "utf8"))
@@ -104,7 +109,8 @@ async function locate(p) {
   // Some cities name their streets "114 Street", others "2nd Avenue": try both spellings.
   const at = street(p.address)
   const plain = at.replace(/\b(\d+)(st|nd|rd|th)\b/gi, "$1")
-  const tries = [`${at}, ${input.city}, ${input.province}`, ...(plain !== at ? [`${plain}, ${input.city}, ${input.province}`] : []), `${at}, ${input.province}`, `${p.name}, ${input.city}, ${input.province}`]
+  const town = p.municipality ?? input.city
+  const tries = [`${at}, ${town}, ${input.province}`, ...(plain !== at ? [`${plain}, ${town}, ${input.province}`] : []), `${at}, ${input.province}`, `${p.name}, ${town}, ${input.province}`]
   let rough = null
   for (const q of tries) {
     const h = near(await geocode(q))
@@ -147,7 +153,9 @@ function findInOsm(pick, at) {
 
 const report = []
 const imported = []
-const seenKeys = new Set()
+const names = new Set(input.picks.map((p) => fold(p.name)))
+const kept = curated.filter((r) => !(r.key.startsWith(`${metro.id}/`) && (!adding || names.has(fold(r.name)))))
+const seenKeys = new Set(kept.map((r) => r.key))
 input.picks.forEach((p, i) => {
   const line = { name: p.name, tradition: p.tradition }
   if (!slugs.has(p.tradition)) return report.push({ ...line, result: `SKIPPED: unknown cuisine "${p.tradition}"` })
@@ -167,7 +175,7 @@ input.picks.forEach((p, i) => {
     name: p.name,
     address: p.address,
     neighbourhood: p.neighbourhood ?? null,
-    city: input.city,
+    city: p.municipality ?? input.city,
     lat: round(pos.lat),
     lng: round(pos.lng),
     coordSource: e ? "osm" : "address",
@@ -231,10 +239,11 @@ for (const name of input.neighbourhoods ?? []) {
 const before = areasFile.areas.filter((a) => a.metro === metro.id)
 const centre = areas.find((a) => /^downtown$/i.test(a.name)) ?? before[0]
 const cityAreas = [centre, ...areas.filter((a) => a !== centre && a.name !== centre?.name)].filter(Boolean)
-areasFile.areas = [...areasFile.areas.filter((a) => a.metro !== metro.id), ...cityAreas]
-const kept = curated.filter((r) => !r.key.startsWith(`${metro.id}/`))
-writeFileSync(`${SEED}/areas.json`, JSON.stringify(areasFile, null, 2) + "\n")
+if (input.neighbourhoods) {
+  areasFile.areas = [...areasFile.areas.filter((a) => a.metro !== metro.id), ...cityAreas]
+  writeFileSync(`${SEED}/areas.json`, JSON.stringify(areasFile, null, 2) + "\n")
+}
 writeFileSync(`${SEED}/curated-restaurants.json`, JSON.stringify([...kept, ...imported], null, 2) + "\n")
 
 console.table(report)
-console.log(`${input.city}: ${imported.length} of ${input.picks.length} picks (${imported.filter((r) => r.osmId).length} matched in OSM, ${imported.filter((r) => r.openingHours).length} with hours), ${cityAreas.length} neighbourhood presets.`)
+console.log(`${input.city}: ${imported.length} of ${input.picks.length} picks (${imported.filter((r) => r.osmId).length} matched in OSM, ${imported.filter((r) => r.openingHours).length} with hours), ${input.neighbourhoods ? `${cityAreas.length} neighbourhood presets` : "presets unchanged"}.`)
